@@ -3,25 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>İnternet Elinde — Taşınabilir Yapay Zeka v1.3</title>
+<title>İnternet Elinde — Taşınabilir Yapay Zeka v1.4</title>
 <style>
   :root {
-    --bg-main: #0f172a;
-    --bg-sidebar: #1e293b;
-    --bg-card: #1e293b;
-    --bg-hover: #334155;
-    --border: #334155;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --user-msg: #2563eb;
-    --ai-msg: #1e293b;
-    --code-bg: #0b1120;
-    --logo-filter: invert(0);
+    --bg-main: #0f172a; --bg-sidebar: #1e293b; --bg-card: #1e293b;
+    --bg-hover: #334155; --border: #334155; --text-main: #f8fafc;
+    --text-muted: #94a3b8; --accent: #3b82f6; --accent-hover: #2563eb;
+    --user-msg: #2563eb; --ai-msg: #1e293b; --code-bg: #0b1120; --logo-filter: invert(0);
   }
-
-  /* 6 Farklı Renk Paleti */
   [data-theme="amoled"] {
     --bg-main: #000000; --bg-sidebar: #0a0a0a; --bg-card: #121212;
     --bg-hover: #1f1f1f; --border: #262626; --text-main: #ffffff;
@@ -57,154 +46,174 @@
   body { background: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; transition: background 0.25s, color 0.25s; }
 
   /* Sol Menü */
-  .sidebar { width: 275px; background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px; transition: background 0.25s; }
-  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-  .brand-logo { width: 38px; height: 38px; object-fit: contain; filter: var(--logo-filter); transition: filter 0.25s; }
+  .sidebar { width: 280px; background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px; transition: background 0.25s; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .brand-logo { width: 36px; height: 36px; object-fit: contain; filter: var(--logo-filter); }
   .brand-info { display: flex; flex-direction: column; }
-  .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
-  .version-badge { background: #10b981; color: #064e3b; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
+  .brand-title { font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 6px; }
+  .version-badge { background: #10b981; color: #064e3b; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
   .brand-sub { font-size: 11px; color: var(--text-muted); }
 
-  .new-chat-btn { width: 100%; background: var(--accent); color: #ffffff; border: none; padding: 11px; border-radius: 12px; font-weight: 600; cursor: pointer; margin-bottom: 10px; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-  .new-chat-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  /* Seviye & Rozet Kartı */
+  .xp-card { background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 9px; cursor: pointer; transition: 0.2s; }
+  .xp-card:hover { border-color: var(--accent); }
+  .xp-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; }
+  .xp-rank { color: #f59e0b; }
+  .xp-bar-bg { width: 100%; height: 6px; background: var(--bg-hover); border-radius: 10px; overflow: hidden; }
+  .xp-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); width: 10%; transition: width 0.4s ease; }
+  .xp-badges-mini { display: flex; gap: 4px; margin-top: 5px; font-size: 11.5px; color: var(--text-muted); }
 
-  .sidebar-tools { display: flex; gap: 6px; margin-bottom: 12px; }
-  .side-mini-btn { flex: 1; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .new-chat-btn { width: 100%; background: var(--accent); color: #ffffff; border: none; padding: 9px; border-radius: 11px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: 0.2s; }
+  .new-chat-btn:hover { background: var(--accent-hover); }
+
+  .sidebar-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 10px; }
+  .side-mini-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 7px 6px; border-radius: 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
   .side-mini-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
   .side-mini-btn.active-rag { border-color: #10b981; color: #10b981; }
+  .side-mini-btn.friend-btn { border-color: #f59e0b; color: #f59e0b; grid-column: span 2; }
 
-  .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
-  .history-item { padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; justify-content: space-between; align-items: center; transition: 0.15s; }
+  .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 2px; }
+  .history-item { padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; justify-content: space-between; align-items: center; transition: 0.15s; }
   .history-item:hover, .history-item.active { background: var(--bg-hover); color: var(--text-main); }
   .del-chat { color: #ef4444; font-weight: bold; padding: 2px 6px; border-radius: 6px; opacity: 0.7; }
   .del-chat:hover { opacity: 1; background: rgba(239,68,68,0.15); }
 
-  .sidebar-footer { padding-top: 12px; border-top: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .sidebar-footer { padding-top: 9px; border-top: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; gap: 2px; }
   .dev-credit { font-size: 12px; font-weight: 700; color: var(--text-main); }
-  .offline-note { font-size: 11px; color: var(--text-muted); }
+  .offline-note { font-size: 10.5px; color: var(--text-muted); }
 
   /* Ana Ekran ve Üst Bar */
   .main { flex: 1; display: flex; flex-direction: column; height: 100vh; }
-  .topbar { background: var(--bg-sidebar); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .live-call-banner { background: linear-gradient(135deg, #065f46, #047857); color: #ecfdf5; padding: 9px 18px; display: none; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; border-bottom: 1px solid #10b981; }
+  .topbar { background: var(--bg-sidebar); border-bottom: 1px solid var(--border); padding: 9px 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   /* Modern Özel Açılır Menüler */
   .custom-dropdown { position: relative; user-select: none; }
-  .dropdown-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+  .dropdown-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
   .dropdown-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
-  .dropdown-arrow { font-size: 10px; opacity: 0.7; transition: transform 0.2s; }
+  .dropdown-arrow { font-size: 9px; opacity: 0.7; transition: transform 0.2s; }
   .custom-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
-  .dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 215px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 500; display: none; flex-direction: column; gap: 3px; animation: fadeDrop 0.16s ease; }
+  .dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 205px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 500; display: none; flex-direction: column; gap: 3px; animation: fadeDrop 0.16s ease; }
   .custom-dropdown.open .dropdown-menu { display: flex; }
-  .dropdown-option { padding: 9px 12px; border-radius: 9px; font-size: 13px; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: 0.15s; }
+  .dropdown-option { padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: 0.15s; }
   .dropdown-option:hover { background: var(--bg-hover); }
   .dropdown-option.selected { background: var(--accent); color: #ffffff; font-weight: 600; }
-  .color-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
+  .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
   @keyframes fadeDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
-  .top-actions { display: flex; gap: 8px; align-items: center; }
-  .action-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 500; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+  /* Görsel Stüdyo Anahtarı */
+  .img-gen-group { display: flex; align-items: center; gap: 4px; }
+  .img-gen-toggle { background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px; }
+  .img-gen-toggle:hover { border-color: var(--accent); color: var(--text-main); }
+  .img-gen-toggle.active { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; border-color: transparent; }
+
+  .top-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .action-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 4px; }
   .action-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
   .games-btn { background: linear-gradient(135deg, var(--accent), #8b5cf6); color: #ffffff; border: none; font-weight: 600; }
-  .games-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .rpg-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; border: none; font-weight: 600; }
+  .call-btn.live { background: #10b981; color: #064e3b; border-color: #10b981; font-weight: 700; }
 
   /* Sohbet Alanı */
-  .chat-box { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-  .welcome-screen { margin: auto; max-width: 700px; text-align: center; }
-  .welcome-screen h2 { font-size: 26px; margin-bottom: 8px; }
-  .welcome-screen p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
-  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; text-align: left; }
-  .prompt-card { background: var(--bg-card); border: 1px solid var(--border); padding: 15px; border-radius: 14px; cursor: pointer; transition: 0.2s; }
-  .prompt-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
-  .prompt-card h4 { font-size: 14px; margin-bottom: 4px; color: var(--accent); }
+  .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+  .welcome-screen { margin: auto; max-width: 740px; text-align: center; }
+  .welcome-screen h2 { font-size: 24px; margin-bottom: 8px; }
+  .welcome-screen p { color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px; }
+  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; text-align: left; }
+  .prompt-card { background: var(--bg-card); border: 1px solid var(--border); padding: 14px; border-radius: 13px; cursor: pointer; transition: 0.2s; }
+  .prompt-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .prompt-card h4 { font-size: 13.5px; margin-bottom: 4px; color: var(--accent); }
   .prompt-card span { font-size: 12px; color: var(--text-muted); }
 
   .msg-wrap { display: flex; flex-direction: column; max-width: 82%; }
   .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
   .msg-wrap.ai { align-self: flex-start; align-items: flex-start; }
 
-  .msg { padding: 14px 18px; border-radius: 16px; line-height: 1.65; font-size: 14.5px; word-wrap: break-word; width: 100%; }
+  .msg { padding: 13px 17px; border-radius: 16px; line-height: 1.65; font-size: 14.5px; word-wrap: break-word; width: 100%; }
   .msg.user { background: var(--user-msg); color: #ffffff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
   .msg.ai { background: var(--ai-msg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
 
-  /* Markdown Biçimlendirme & Kod Blokları */
+  /* Üretilen Görsel Kutusu */
+  .gen-image-box { margin-top: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 10px; display: inline-flex; flex-direction: column; gap: 8px; max-width: 440px; }
+  .gen-image-box img { width: 100%; max-width: 420px; border-radius: 10px; display: block; object-fit: cover; }
+  .gen-image-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); }
+  .dl-img-btn { background: var(--accent); color: #ffffff; border: none; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .img-loading-skeleton { width: 310px; height: 200px; border-radius: 12px; background: linear-gradient(90deg, var(--bg-main) 25%, var(--bg-hover) 50%, var(--bg-main) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; display: flex; align-items: center; justify-content: center; font-size: 12.5px; color: var(--text-muted); margin-top: 10px; border: 1px solid var(--border); }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Markdown & Kod Blokları */
   .msg.ai h1, .msg.ai h2, .msg.ai h3 { margin: 10px 0 6px; font-weight: 700; color: var(--accent); }
   .msg.ai h1 { font-size: 18px; } .msg.ai h2 { font-size: 16px; } .msg.ai h3 { font-size: 15px; }
-  .msg.ai p { margin-bottom: 8px; }
-  .msg.ai p:last-child { margin-bottom: 0; }
-  .msg.ai ul, .msg.ai ol { margin: 6px 0 10px 22px; }
-  .msg.ai li { margin-bottom: 4px; }
+  .msg.ai p { margin-bottom: 8px; } .msg.ai p:last-child { margin-bottom: 0; }
+  .msg.ai ul, .msg.ai ol { margin: 6px 0 10px 22px; } .msg.ai li { margin-bottom: 4px; }
   .msg.ai code.inline-code { background: var(--code-bg); padding: 2px 6px; border-radius: 6px; font-family: Consolas, monospace; font-size: 13px; border: 1px solid var(--border); }
   .code-block { background: var(--code-bg); border: 1px solid var(--border); border-radius: 12px; margin: 10px 0; overflow: hidden; }
   .code-header { background: var(--bg-hover); padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
-  .copy-code-btn { background: var(--accent); color: #ffffff; border: none; padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.15s; }
-  .copy-code-btn:hover { background: var(--accent-hover); }
-  .code-block pre { padding: 12px 14px; overflow-x: auto; font-family: Consolas, 'Courier New', monospace; font-size: 13px; line-height: 1.5; color: var(--text-main); margin: 0; }
+  .copy-code-btn { background: var(--accent); color: #ffffff; border: none; padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .code-block pre { padding: 12px 14px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13px; line-height: 1.5; color: var(--text-main); margin: 0; }
 
-  /* Yanıt Altı Araç Çubuğu (Sesli Dinle + Kopyala + Bilgi Rozeti) */
-  .msg-actions { display: flex; gap: 8px; margin-top: 6px; padding-left: 4px; align-items: center; }
-  .mini-tool-btn { background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 10px; border-radius: 8px; font-size: 11.5px; cursor: pointer; transition: 0.15s; display: flex; align-items: center; gap: 4px; }
+  .msg-actions { display: flex; gap: 6px; margin-top: 6px; padding-left: 4px; align-items: center; flex-wrap: wrap; }
+  .mini-tool-btn { background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; transition: 0.15s; display: flex; align-items: center; gap: 4px; }
   .mini-tool-btn:hover { border-color: var(--accent); color: var(--text-main); background: var(--bg-hover); }
   .rag-badge { font-size: 11px; color: #10b981; background: rgba(16,185,129,0.12); padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); }
 
   .msg-attachment { font-size: 12px; background: rgba(0,0,0,0.2); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; display: inline-block; }
-  .msg img { max-width: 260px; border-radius: 10px; display: block; margin-bottom: 8px; }
+  .msg img.user-upload { max-width: 260px; border-radius: 10px; display: block; margin-bottom: 8px; }
 
   /* Alt Giriş Alanı */
-  .input-area { background: var(--bg-sidebar); border-top: 1px solid var(--border); padding: 14px 20px; }
+  .input-area { background: var(--bg-sidebar); border-top: 1px solid var(--border); padding: 12px 18px; }
   .preview-bar { display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; max-width: 1000px; margin-left: auto; margin-right: auto; }
   .preview-chip { background: var(--bg-hover); padding: 6px 12px; border-radius: 10px; font-size: 12px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
   .preview-chip button { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; }
   .input-row { display: flex; gap: 8px; align-items: flex-end; max-width: 1000px; margin: 0 auto; }
-  .attach-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 11px 12px; border-radius: 12px; cursor: pointer; font-size: 13px; white-space: nowrap; transition: 0.2s; }
+  .attach-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 10px 12px; border-radius: 11px; cursor: pointer; font-size: 13px; white-space: nowrap; transition: 0.2s; }
   .attach-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
-  .mic-btn.recording { background: #ef4444; color: #ffffff; border-color: #ef4444; animation: pulseMic 1.1s infinite; }
-  @keyframes pulseMic { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
-
-  textarea { flex: 1; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 14px; resize: none; height: 44px; max-height: 150px; outline: none; transition: border-color 0.2s; }
+  .mic-btn.recording { background: #ef4444; color: #ffffff; border-color: #ef4444; }
+  textarea { flex: 1; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; font-size: 14px; resize: none; height: 42px; max-height: 150px; outline: none; }
   textarea:focus { border-color: var(--accent); }
-  .send-btn { background: var(--accent); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; min-width: 96px; }
+  .send-btn { background: var(--accent); color: #ffffff; border: none; padding: 10px 18px; border-radius: 11px; font-weight: 600; cursor: pointer; transition: 0.2s; min-width: 92px; }
   .send-btn:hover { background: var(--accent-hover); }
   .send-btn.stop-mode { background: #ef4444; }
-  .send-btn.stop-mode:hover { background: #dc2626; }
 
-  /* Güncelleme Bildirimi */
-  .update-toast { position: fixed; bottom: 85px; right: 24px; background: #065f46; border: 1px solid #10b981; color: #ecfdf5; padding: 14px 18px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); max-width: 360px; z-index: 999; display: none; animation: slideIn 0.3s ease; }
-  .update-toast h4 { font-size: 14px; margin-bottom: 4px; display: flex; justify-content: space-between; }
-  .update-toast p { font-size: 12.5px; line-height: 1.4; }
+  /* Bildirim & Modallar */
+  .update-toast { position: fixed; bottom: 80px; right: 20px; background: #065f46; border: 1px solid #10b981; color: #ecfdf5; padding: 13px 16px; border-radius: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); max-width: 350px; z-index: 999; display: none; }
+  .update-toast h4 { font-size: 13.5px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .update-toast p { font-size: 12px; line-height: 1.4; }
   .update-toast button { background: none; border: none; color: #a7f3d0; cursor: pointer; font-weight: bold; }
-  @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-  /* Genel Modal Stili (Oyunlar + Hafıza + Bilgi Paketi) */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
-  .modal-box { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 680px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 16px; max-height: 90vh; overflow-y: auto; }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-  .modal-header h3 { font-size: 18px; display: flex; align-items: center; gap: 8px; }
-  .close-modal { background: var(--bg-hover); border: none; color: var(--text-main); width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 14px; }
+  .modal-box { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 720px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .modal-header h3 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .close-modal { background: var(--bg-hover); border: none; color: var(--text-main); width: 30px; height: 30px; border-radius: 9px; cursor: pointer; font-weight: bold; }
+  .modal-input { width: 100%; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; font-size: 13px; outline: none; }
+  .modal-textarea { width: 100%; height: 115px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 11px; padding: 11px; font-size: 13px; resize: vertical; }
 
-  .modal-textarea { width: 100%; height: 140px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13.5px; resize: vertical; }
-  .rag-item { background: var(--bg-main); border: 1px solid var(--border); padding: 12px; border-radius: 12px; margin-bottom: 8px; }
-  .rag-item h4 { font-size: 13.5px; color: var(--accent); margin-bottom: 4px; }
-  .rag-item p { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
-
-  /* Mini Oyunlar Stilleri */
-  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
-  .game-card { background: var(--bg-main); border: 1px solid var(--border); padding: 16px; border-radius: 14px; cursor: pointer; transition: 0.2s; text-align: center; }
+  /* Özel Stiller: Piyano, Rozet, Oyunlar, Flashcard */
+  .piano-keys { display: flex; gap: 4px; justify-content: center; margin: 8px 0; }
+  .p-key { width: 40px; height: 120px; background: #f8fafc; color: #0f172a; border: 1px solid #94a3b8; border-radius: 0 0 8px 8px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; user-select: none; }
+  .p-key:active { background: #3b82f6; color: #fff; }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 9px; }
+  .badge-card { background: var(--bg-main); border: 1px solid var(--border); padding: 11px; border-radius: 11px; text-align: center; opacity: 0.45; }
+  .badge-card.unlocked { opacity: 1; border-color: #f59e0b; }
+  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .game-card { background: var(--bg-main); border: 1px solid var(--border); padding: 14px; border-radius: 13px; cursor: pointer; transition: 0.2s; text-align: center; }
   .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .game-card .g-icon { font-size: 28px; margin-bottom: 6px; display: block; }
-  .game-card h4 { font-size: 14px; margin-bottom: 4px; }
-  .game-card p { font-size: 11.5px; color: var(--text-muted); }
-  .game-stage { display: none; flex-direction: column; align-items: center; gap: 12px; }
+  .game-card .g-icon { font-size: 26px; margin-bottom: 5px; display: block; }
+  .game-stage { display: none; flex-direction: column; align-items: center; gap: 10px; }
   .game-toolbar { width: 100%; display: flex; justify-content: space-between; align-items: center; }
   canvas.game-canvas { background: #090d16; border: 2px solid var(--border); border-radius: 12px; }
-  .ttt-grid { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; }
-  .ttt-cell { width: 84px; height: 84px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; font-size: 32px; font-weight: 800; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .mem-grid { display: grid; grid-template-columns: repeat(4, 68px); gap: 8px; }
-  .mem-card { width: 68px; height: 68px; background: var(--accent); border-radius: 12px; font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+  .ttt-grid { display: grid; grid-template-columns: repeat(3, 82px); gap: 8px; }
+  .ttt-cell { width: 82px; height: 82px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 11px; font-size: 30px; font-weight: 800; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; }
+  .mem-card { width: 66px; height: 66px; background: var(--accent); border-radius: 11px; font-size: 25px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
   .mem-card.open { background: var(--bg-main); border: 1px solid var(--border); }
-  .g2048-grid { display: grid; grid-template-columns: repeat(4, 68px); gap: 8px; background: var(--bg-main); padding: 10px; border-radius: 14px; border: 1px solid var(--border); }
-  .g2048-cell { width: 68px; height: 68px; border-radius: 10px; background: var(--bg-hover); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
-  .reflex-box { width: 100%; height: 220px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; cursor: pointer; user-select: none; text-align: center; padding: 20px; color: white; }
+  .g2048-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; background: var(--bg-main); padding: 10px; border-radius: 13px; border: 1px solid var(--border); }
+  .g2048-cell { width: 66px; height: 66px; border-radius: 9px; background: var(--bg-hover); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; }
+  .reflex-box { width: 100%; height: 200px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; cursor: pointer; user-select: none; text-align: center; padding: 18px; color: white; }
+  .flashcard-box { background: var(--bg-main); border: 2px solid var(--accent); border-radius: 15px; padding: 26px; text-align: center; cursor: pointer; min-height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.2s; }
+  .promo-banner { background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(16,185,129,0.18)); border: 1px solid #f59e0b; border-radius: 13px; padding: 12px 14px; }
 </style>
 </head>
 <body>
@@ -214,17 +223,29 @@
     <div class="brand">
       <img id="brandLogoImg" class="brand-logo" alt="İnternet Elinde Logo">
       <div class="brand-info">
-        <div class="brand-title">İnternet Elinde <span class="version-badge">v1.3</span></div>
+        <div class="brand-title">İnternet Elinde <span class="version-badge">v1.4</span></div>
         <span class="brand-sub">Taşınabilir Yapay Zeka</span>
       </div>
     </div>
 
+    <!-- Seviye & Rozet Kartı -->
+    <div class="xp-card" onclick="rozetModalAc()" title="Başarım Rozetlerini ve Seviyeni Gör">
+      <div class="xp-top">
+        <span class="xp-rank" id="xpRankText">🏆 Seviye 1: Çırak Kaşif</span>
+        <span style="color:var(--text-muted);" id="xpPointsText">0 XP</span>
+      </div>
+      <div class="xp-bar-bg"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+      <div class="xp-badges-mini" id="xpMiniBadges">🔒 Rozet kazanmak için keşfet!</div>
+    </div>
+
     <button class="new-chat-btn" onclick="yeniSohbet()">+ Yeni Sohbet</button>
 
-    <!-- Kişisel Hafıza & Bilgi Paketi Butonları -->
     <div class="sidebar-tools">
-      <button class="side-mini-btn" onclick="hafizaModalAc()" title="Kişisel Hafıza ve Tercihler">🧠 Hafızam</button>
-      <button class="side-mini-btn active-rag" id="ragBtn" onclick="bilgiPaketiModalAc()" title="Çevrimdışı Hazır Bilgi Paketi">📦 Bilgi Paketi</button>
+      <button class="side-mini-btn" onclick="hafizaModalAc()">🧠 Hafızam</button>
+      <button class="side-mini-btn active-rag" onclick="bilgiPaketiModalAc()">📦 Bilgi Paketi</button>
+      <button class="side-mini-btn" onclick="kasaModalAc()">🔐 Gizli Kasa</button>
+      <button class="side-mini-btn" onclick="pomodoroModalAc()">⏱️ Pomodoro</button>
+      <button class="side-mini-btn friend-btn" onclick="arkadasModalAc()">🌐 Arkadaşlar & %10 İndirim</button>
     </div>
 
     <div class="history-list" id="historyList"></div>
@@ -237,55 +258,84 @@
 
   <!-- Ana İçerik -->
   <div class="main">
+    <div class="live-call-banner" id="liveCallBanner">
+      <span>📞 Canlı Sesli Görüşme Aktif — Konuşmanız bitince otomatik yanıtlanır ve okunur.</span>
+      <button class="action-btn" style="background:#ef4444; color:#fff; border:none;" onclick="canliGorusmeDegistir()">⏹ Görüşmeyi Bitir</button>
+    </div>
+
     <div class="topbar">
       <div class="controls">
         <!-- Model Seçici -->
         <div class="custom-dropdown" id="modelDropdown">
           <button class="dropdown-btn" onclick="toggleDropdown('modelDropdown')">
-            <span id="modelLabel">⚡ Gemma 3 4B (Hızlı + Görsel)</span>
+            <span id="modelLabel">⚡ Gemma 3 4B</span>
             <span class="dropdown-arrow">▼</span>
           </button>
           <div class="dropdown-menu">
-            <div class="dropdown-option selected" data-val="gemma3:4b" onclick="selectOption('model', 'gemma3:4b', '⚡ Gemma 3 4B (Hızlı + Görsel)', this)">⚡ Gemma 3 4B (Hızlı + Görsel)</div>
-            <div class="dropdown-option" data-val="gemma2:9b" onclick="selectOption('model', 'gemma2:9b', '⚖️ Gemma 2 9B (Dengeli)', this)">⚖️ Gemma 2 9B (Dengeli)</div>
-            <div class="dropdown-option" data-val="gemma3:12b" onclick="selectOption('model', 'gemma3:12b', '🚀 Gemma 3 12B (Pro + Görsel)', this)">🚀 Gemma 3 12B (Pro + Görsel)</div>
+            <div class="dropdown-option selected" onclick="selectOption('model', 'gemma3:4b', '⚡ Gemma 3 4B', this)">⚡ Gemma 3 4B (Hızlı + Görsel)</div>
+            <div class="dropdown-option" onclick="selectOption('model', 'gemma2:9b', '⚖️ Gemma 2 9B', this)">⚖️ Gemma 2 9B (Dengeli)</div>
+            <div class="dropdown-option" onclick="selectOption('model', 'gemma3:12b', '🚀 Gemma 3 12B', this)">🚀 Gemma 3 12B (Pro + Görsel)</div>
           </div>
         </div>
 
-        <!-- Uzmanlık Modu Seçici -->
+        <!-- Uzmanlık Modu -->
         <div class="custom-dropdown" id="personaDropdown">
           <button class="dropdown-btn" onclick="toggleDropdown('personaDropdown')">
-            <span id="personaLabel">🧠 Mod: Genel Asistan</span>
+            <span id="personaLabel">🧠 Genel</span>
             <span class="dropdown-arrow">▼</span>
           </button>
           <div class="dropdown-menu">
-            <div class="dropdown-option selected" data-val="genel" onclick="selectOption('persona', 'genel', '🧠 Mod: Genel Asistan', this)">🧠 Mod: Genel Asistan</div>
-            <div class="dropdown-option" data-val="hukuk" onclick="selectOption('persona', 'hukuk', '⚖️ Mod: Hukuk & Dilekçe', this)">⚖️ Mod: Hukuk & Dilekçe</div>
-            <div class="dropdown-option" data-val="kod" onclick="selectOption('persona', 'kod', '💻 Mod: Yazılım Mimarı', this)">💻 Mod: Yazılım Mimarı</div>
-            <div class="dropdown-option" data-val="akademik" onclick="selectOption('persona', 'akademik', '📚 Mod: Özet & Çeviri', this)">📚 Mod: Özet & Çeviri</div>
+            <div class="dropdown-option selected" onclick="selectOption('persona', 'genel', '🧠 Genel', this)">🧠 Mod: Genel Asistan</div>
+            <div class="dropdown-option" onclick="selectOption('persona', 'hukuk', '⚖️ Hukuk', this)">⚖️ Mod: Hukuk & Dilekçe</div>
+            <div class="dropdown-option" onclick="selectOption('persona', 'kod', '💻 Yazılım', this)">💻 Mod: Yazılım Mimarı</div>
+            <div class="dropdown-option" onclick="selectOption('persona', 'akademik', '📚 Akademik', this)">📚 Mod: Özet & Çeviri</div>
           </div>
         </div>
 
-        <!-- 6 Renk Paleti Seçici -->
+        <!-- Tema Seçici -->
         <div class="custom-dropdown" id="themeDropdown">
           <button class="dropdown-btn" onclick="toggleDropdown('themeDropdown')">
-            <span id="themeLabel">🎨 Tema: Gece Mavisi</span>
+            <span id="themeLabel">🎨 Tema</span>
             <span class="dropdown-arrow">▼</span>
           </button>
           <div class="dropdown-menu">
-            <div class="dropdown-option selected" data-val="midnight" onclick="temaDegistir('midnight', '🎨 Tema: Gece Mavisi', this)"><span>Gece Mavisi</span><span class="color-dot" style="background:#0f172a"></span></div>
-            <div class="dropdown-option" data-val="amoled" onclick="temaDegistir('amoled', '🎨 Tema: Saf Siyah', this)"><span>Saf Siyah (AMOLED)</span><span class="color-dot" style="background:#000000"></span></div>
-            <div class="dropdown-option" data-val="light" onclick="temaDegistir('light', '🎨 Tema: Gün Işığı', this)"><span>Gün Işığı (Açık)</span><span class="color-dot" style="background:#f8fafc"></span></div>
-            <div class="dropdown-option" data-val="emerald" onclick="temaDegistir('emerald', '🎨 Tema: Zümrüt Yeşili', this)"><span>Zümrüt Yeşili</span><span class="color-dot" style="background:#10b981"></span></div>
-            <div class="dropdown-option" data-val="purple" onclick="temaDegistir('purple', '🎨 Tema: Mor Gece', this)"><span>Mor Gece</span><span class="color-dot" style="background:#8b5cf6"></span></div>
-            <div class="dropdown-option" data-val="sepia" onclick="temaDegistir('sepia', '🎨 Tema: Sıcak Sepya', this)"><span>Sıcak Sepya</span><span class="color-dot" style="background:#d6c7b2"></span></div>
+            <div class="dropdown-option selected" onclick="temaDegistir('midnight', '🎨 Gece Mavisi', this)"><span>Gece Mavisi</span><span class="color-dot" style="background:#0f172a"></span></div>
+            <div class="dropdown-option" onclick="temaDegistir('amoled', '🎨 Saf Siyah', this)"><span>Saf Siyah (AMOLED)</span><span class="color-dot" style="background:#000000"></span></div>
+            <div class="dropdown-option" onclick="temaDegistir('light', '🎨 Gün Işığı', this)"><span>Gün Işığı (Açık)</span><span class="color-dot" style="background:#f8fafc"></span></div>
+            <div class="dropdown-option" onclick="temaDegistir('emerald', '🎨 Zümrüt', this)"><span>Zümrüt Yeşili</span><span class="color-dot" style="background:#10b981"></span></div>
+            <div class="dropdown-option" onclick="temaDegistir('purple', '🎨 Mor Gece', this)"><span>Mor Gece</span><span class="color-dot" style="background:#8b5cf6"></span></div>
+            <div class="dropdown-option" onclick="temaDegistir('sepia', '🎨 Sepya', this)"><span>Sıcak Sepya</span><span class="color-dot" style="background:#d6c7b2"></span></div>
+          </div>
+        </div>
+
+        <!-- Görsel Stüdyo Anahtarı + Stil -->
+        <div class="img-gen-group">
+          <button class="img-gen-toggle" id="imgGenToggleBtn" onclick="gorselUretimDegistir()">🎨 Görsel: Kapalı</button>
+          <div class="custom-dropdown" id="styleDropdown" style="display:none;">
+            <button class="dropdown-btn" onclick="toggleDropdown('styleDropdown')">
+              <span id="styleLabel">🎬 Sinematik</span>
+              <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu">
+              <div class="dropdown-option selected" onclick="selectOption('style', 'cinematic photorealistic 8k', '🎬 Sinematik', this)">🎬 Sinematik Gerçekçi</div>
+              <div class="dropdown-option" onclick="selectOption('style', 'anime studio ghibli vibrant art', '🎌 Anime', this)">🎌 Anime / Çizgi Roman</div>
+              <div class="dropdown-option" onclick="selectOption('style', 'cyberpunk neon futuristic city', '🌃 Siberpunk', this)">🌃 Siberpunk Neon</div>
+              <div class="dropdown-option" onclick="selectOption('style', 'classic oil painting masterpiece', '🖼️ Yağlı Boya', this)">🖼️ Yağlı Boya Tablo</div>
+              <div class="dropdown-option" onclick="selectOption('style', '3d pixar disney animation style', '🧸 3D Pixar', this)">🧸 3D Pixar Tarzı</div>
+              <div class="dropdown-option" onclick="selectOption('style', 'detailed pencil charcoal sketch', '✏️ Kara Kalem', this)">✏️ Kara Kalem Çizim</div>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="top-actions">
-        <button class="action-btn games-btn" onclick="oyunModalAc()">🎮 Mini Oyunlar</button>
-        <button class="action-btn" onclick="sohbetiIndir()">💾 Sohbeti İndir</button>
+        <button class="action-btn call-btn" id="callToggleBtn" onclick="canliGorusmeDegistir()">📞 Canlı</button>
+        <button class="action-btn rpg-btn" onclick="rpgModalAc()">🎭 RPG</button>
+        <button class="action-btn" onclick="synthModalAc()">🎹 Müzik</button>
+        <button class="action-btn" onclick="grafikModalAc()">📊 Grafik</button>
+        <button class="action-btn" onclick="sinavModalAc()">🎓 Sınav</button>
+        <button class="action-btn games-btn" onclick="oyunModalAc()">🎮 Oyunlar</button>
+        <button class="action-btn" onclick="raporModalAc()">📑 Dışa Aktar</button>
       </div>
     </div>
 
@@ -297,63 +347,275 @@
         <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="gorselSecildi(event)">
         <input type="file" id="docInput" accept=".txt,.md,.csv,.json,.py,.cpp,.c,.html,.js,.css,.xml,.log" style="display:none" onchange="belgeSecildi(event)">
 
-        <button class="attach-btn" onclick="document.getElementById('imgInput').click()" title="Görsel Ekle">📷</button>
-        <button class="attach-btn" onclick="document.getElementById('docInput').click()" title="Dosya Ekle">📄</button>
-        <button class="attach-btn mic-btn" id="micBtn" onclick="sesliSoruBaslat()" title="Sesli Soru Sor (Mikrofon)">🎤</button>
+        <button class="attach-btn" onclick="document.getElementById('imgInput').click()" title="Görsel Yükle">📷</button>
+        <button class="attach-btn" onclick="document.getElementById('docInput').click()" title="Dosya Yükle">📄</button>
+        <button class="attach-btn mic-btn" id="micBtn" onclick="sesliSoruBaslat()" title="Sesli Soru Sor">🎤</button>
 
         <textarea id="promptInput" placeholder="Mesajınızı yazın veya mikrofona tıklayıp konuşun..." onkeydown="tusKontrol(event)"></textarea>
         <button class="send-btn" id="sendBtn" onclick="aksiyonButonu()">Gönder</button>
       </div>
     </div>
   </div>
-
-  <!-- Güncelleme Bildirimi -->
+<!-- Güncelleme Bildirimi -->
   <div class="update-toast" id="updateToast">
-    <h4><span>🎉 İnternet Elinde v1.3 Yüklendi!</span> <button onclick="bildirimiKapat()">✕</button></h4>
-    <p><strong>Sesli Soru & Dinleme</strong>, <strong>Markdown & Kod Kopyalama</strong>, <strong>Kişisel Hafıza</strong> ve <strong>Hazır Bilgi Paketi</strong> eklendi!</p>
+    <h4><span>🎉 İnternet Elinde v1.4 Yüklendi!</span> <button onclick="bildirimiKapat()">✕</button></h4>
+    <p>Görsel Stüdyo, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa, Çok Oyunculu Oyun ve %10 Arkadaş İndirimi eklendi!</p>
   </div>
 
-  <!-- Kişisel Hafıza Modalı -->
+  <!-- 1. Arkadaşlar, Çok Oyunculu Düello & %10 İndirim Modalı -->
+  <div class="modal-overlay" id="friendModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🌐 Arkadaş Ağı, Çok Oyunculu Oyun & %10 İndirim</h3>
+        <button class="close-modal" onclick="document.getElementById('friendModal').style.display='none'">✕</button>
+      </div>
+
+      <!-- %10 İndirim Kampanya Kartı -->
+      <div class="promo-banner">
+        <div style="font-weight:800; font-size:14px; color:#f59e0b; margin-bottom:4px;">🎁 Arkadaşını Getirene 1 Kereliğe Mahsus %10 İndirim!</div>
+        <p style="font-size:12.5px; line-height:1.45; margin-bottom:8px;">Arkadaşına <strong>İnternet Elinde</strong> flash belleği aldıran mevcut kullanıcılara 1 kereliğe mahsus <strong>%10 indirim</strong> tanımlanır. Senin kişisel davet kodun:</p>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="myInviteCode" class="modal-input" readonly style="font-weight:800; color:#10b981; max-width:210px;">
+          <button class="action-btn" onclick="davetKoduKopyala()">📋 Davet Mesajını Kopyala</button>
+        </div>
+      </div>
+
+      <!-- Kendi Profil Kartın (Çevrimdışı / Çevrimiçi) -->
+      <div style="background:var(--bg-main); border:1px solid var(--border); padding:12px; border-radius:12px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">🪪 Senin Oyuncu & Arkadaş Kimliğin</div>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <input type="text" id="myNicknameInput" class="modal-input" placeholder="Takma Adın (Örn: Yavuz)" onchange="takmaAdKaydet()">
+          <button class="action-btn" onclick="arkadasKartiKopyala()">📤 Kart Kodumu Kopyala</button>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted);">İnternetsiz ortamda bile Kart Kodunu WhatsApp/USB ile arkadaşına atarak skorlarını ve rozetlerini kıyaslayabilirsin.</div>
+      </div>
+
+      <!-- Arkadaş Kartı Ekle & Liderlik Tablosu -->
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="friendCodeInput" class="modal-input" placeholder="Arkadaşının Kart Kodunu (IE-KART-...) buraya yapıştır...">
+        <button class="new-chat-btn" style="width:auto; margin:0; padding:0 16px;" onclick="arkadasKartEkle()">+ Ekle</button>
+      </div>
+      <div id="friendsLeaderboard" style="max-height:170px; overflow-y:auto;"></div>
+
+      <!-- Çok Oyunculu Karşılıklı XOX Düellosu -->
+      <div style="background:var(--bg-main); border:1px solid var(--accent); padding:12px; border-radius:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-weight:700; font-size:13.5px;">⚔️ Arkadaşınla Karşılıklı XOX Düellosu (Hamle Kodlu)</span>
+          <button class="action-btn" onclick="mpXoxSifirla()">🔄 Yeni Maç</button>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:center;">
+          <div class="ttt-grid" id="mpXoxGrid"></div>
+          <div style="flex:1; min-width:210px; display:flex; flex-direction:column; gap:7px;">
+            <div id="mpXoxStatus" style="font-size:13px; font-weight:700; color:#10b981;">Hamleni yap ve oluşan kodu arkadaşına gönder!</div>
+            <input type="text" id="mpMoveOut" class="modal-input" readonly placeholder="Hamle yaptığında kod burada oluşur...">
+            <button class="action-btn" onclick="mpHamleKopyala()">📋 Hamle Kodunu Kopyala</button>
+            <div style="display:flex; gap:5px;">
+              <input type="text" id="mpMoveIn" class="modal-input" placeholder="Arkadaşının hamle kodunu yapıştır...">
+              <button class="action-btn" onclick="mpHamleYukle()">📥 Uygula</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. İnteraktif RPG Macera Oyunu Modalı -->
+  <div class="modal-overlay" id="rpgModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎭 Yapay Zeka İle İnteraktif RPG Macera</h3>
+        <button class="close-modal" onclick="document.getElementById('rpgModal').style.display='none'">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">Bir evren seçin; yapay zeka hikâyeyi başlatsın ve her adımda vereceğiniz kararlarla macerayı şekillendirin. (Üst menüden <strong>Görsel: Açık</strong> yaparsanız sahneleri de çizer!)</p>
+      <div class="game-grid">
+        <div class="game-card" onclick="rpgBaslat('Zombi Kıyameti: Terk edilmiş bir hastanede uyanıyorsun ve dışarıdan sesler geliyor.')"><span class="g-icon">🧟</span><h4>Zombi Kıyameti</h4><p>Hayatta kalma ve kaynak yönetimi</p></div>
+        <div class="game-card" onclick="rpgBaslat('Osmanlı Casusluk Görevi: 16. yüzyıl İstanbulunda gizli bir fermanın peşindesin.')"><span class="g-icon">🗡️</span><h4>Tarihi Casusluk</h4><p>Entrika, zeka ve gizli görevler</p></div>
+        <div class="game-card" onclick="rpgBaslat('Derin Uzay İstasyonu: Mürettebat kayıp ve yapay zeka çekirdeği alarm veriyor.')"><span class="g-icon">🚀</span><h4>Uzay İstasyonu</h4><p>Bilim kurgu ve gizem çözme</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Synthesizer & Lo-Fi Müzik Üreticisi Modalı -->
+  <div class="modal-overlay" id="synthModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎹 Çevrimdışı Synthesizer & Lo-Fi Müzik Stüdyosu</h3>
+        <button class="close-modal" onclick="document.getElementById('synthModal').style.display='none'">✕</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; background:var(--bg-main); padding:12px; border-radius:12px; border:1px solid var(--border);">
+        <div>
+          <div style="font-weight:700; font-size:14px;">🎧 Odaklanma & Lo-Fi Arka Plan Melodisi</div>
+          <div style="font-size:12px; color:var(--text-muted);">Harici dosya gerektirmeden tarayıcı ses motoruyla canlı üretilir.</div>
+        </div>
+        <button class="new-chat-btn" id="lofiToggleBtn" style="width:auto; margin:0; padding:9px 16px;" onclick="lofiDegistir()">▶️ Lo-Fi Başlat</button>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">Dijital Piyano Tuşları (Tıklayarak Çal)</div>
+        <div class="piano-keys">
+          <div class="p-key" onclick="notaCal(261.63)">DO</div>
+          <div class="p-key" onclick="notaCal(293.66)">RE</div>
+          <div class="p-key" onclick="notaCal(329.63)">Mİ</div>
+          <div class="p-key" onclick="notaCal(349.23)">FA</div>
+          <div class="p-key" onclick="notaCal(392.00)">SOL</div>
+          <div class="p-key" onclick="notaCal(440.00)">LA</div>
+          <div class="p-key" onclick="notaCal(493.88)">Sİ</div>
+          <div class="p-key" onclick="notaCal(523.25)">DO+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Yerel Veri & Grafik Stüdyosu Modalı -->
+  <div class="modal-overlay" id="chartModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📊 Yerel Veri & Grafik Stüdyosu</h3>
+        <button class="close-modal" onclick="document.getElementById('chartModal').style.display='none'">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted);">Her satıra <strong>Etiket, Değer</strong> şeklinde veri girin (Örn: <code>Ocak, 120</code>) veya CSV yapıştırın; anında grafik çizip PNG olarak indirin.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:8px;">
+          <input type="text" id="chartTitleInput" class="modal-input" value="Aylık Satış Grafiği">
+          <textarea id="chartDataInput" class="modal-textarea" style="height:150px;">Ocak, 45
+Şubat, 72
+Mart, 60
+Nisan, 95
+Mayıs, 130</textarea>
+          <div style="display:flex; gap:6px;">
+            <button class="new-chat-btn" style="margin:0;" onclick="grafikCiz('bar')">📊 Sütun Çiz</button>
+            <button class="action-btn" onclick="grafikCiz('line')">📈 Çizgi</button>
+            <button class="action-btn" onclick="grafikIndir()">💾 PNG İndir</button>
+          </div>
+        </div>
+        <div style="flex:1; min-width:260px; display:flex; align-items:center; justify-content:center; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:10px;">
+          <canvas id="studioChartCanvas" width="320" height="230"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Akıllı Sınav & 3D Flashcard Modalı -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎓 Akıllı Sınav & Flashcard (Bilgi Kartı) Üreticisi</h3>
+        <button class="close-modal" onclick="document.getElementById('quizModal').style.display='none'">✕</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="quizTopicInput" class="modal-input" placeholder="Konu yazın (Örn: Osmanlı Kuruluş Dönemi, C++ Pointerlar, İngilizce Fiiller)">
+        <button class="new-chat-btn" id="genQuizBtn" style="width:auto; margin:0; padding:0 16px;" onclick="flashcardUret()">✨ Kart Üret</button>
+      </div>
+      <div id="flashcardStage" style="display:none; flex-direction:column; gap:10px;">
+        <div class="flashcard-box" onclick="flashcardCevir()">
+          <div id="fcSideBadge" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:8px;">SORU (Cevabı görmek için tıkla)</div>
+          <div id="fcContentText" style="font-size:16px; font-weight:600; line-height:1.5;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="action-btn" onclick="flashcardDegistir(-1)">← Önceki</button>
+          <span id="fcCounter" style="font-size:13px; font-weight:700;">1 / 5</span>
+          <button class="action-btn" onclick="flashcardDegistir(1)">Sonraki →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. AES-256 Şifreli Gizli Kasa Modalı -->
+  <div class="modal-overlay" id="vaultModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔐 AES-256 Şifreli Çevrimdışı Gizli Kasa</h3>
+        <button class="close-modal" onclick="document.getElementById('vaultModal').style.display='none'">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted);">Metinleriniz tarayıcının Web Crypto AES-GCM motoruyla belirlediğiniz ana parolaya göre şifrelenir. Parola olmadan çözülemez.</p>
+      <input type="password" id="vaultPassInput" class="modal-input" placeholder="Ana Kasa Parolanızı Girin...">
+      <textarea id="vaultTextInput" class="modal-textarea" placeholder="Şifrelenecek gizli notlarınız, hesap bilgileriniz..."></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="action-btn" onclick="kasaCoz()">🔓 Kasayı Aç (Çöz)</button>
+        <button class="new-chat-btn" style="width:auto; margin:0; padding:9px 18px;" onclick="kasaSifreleKaydet()">🔒 Şifrele ve Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Odaklanma & Pomodoro Modalı -->
+  <div class="modal-overlay" id="pomoModal">
+    <div class="modal-box" style="max-width:460px; text-align:center;">
+      <div class="modal-header">
+        <h3>⏱️ Odaklanma & Pomodoro Merkezi</h3>
+        <button class="close-modal" onclick="document.getElementById('pomoModal').style.display='none'">✕</button>
+      </div>
+      <div id="pomoTimerDisplay" style="font-size:52px; font-weight:800; color:var(--accent); letter-spacing:2px; margin:10px 0;">25:00</div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button class="new-chat-btn" id="pomoStartBtn" style="width:auto; margin:0; padding:10px 20px;" onclick="pomoBaslatDurdur()">▶️ Başlat</button>
+        <button class="action-btn" onclick="pomoSifirla(25)">25 Dk Çalışma</button>
+        <button class="action-btn" onclick="pomoSifirla(5)">5 Dk Mola</button>
+      </div>
+      <input type="text" id="pomoGoalInput" class="modal-input" placeholder="Bu oturumdaki hedefin nedir? (Örn: Algoritma ödevini bitir)">
+    </div>
+  </div>
+
+  <!-- 8. Profesyonel PDF / Word Rapor Dışa Aktarma Modalı -->
+  <div class="modal-overlay" id="exportModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>📑 Profesyonel Belge Dışa Aktar</h3>
+        <button class="close-modal" onclick="document.getElementById('exportModal').style.display='none'">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">Aktif sohbetinizi kurumsal başlık ve sayfa düzeniyle istediğiniz formatta kaydedin:</p>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="new-chat-btn" style="margin:0;" onclick="pdfYazdirCikti()">🖨️ PDF Belgesi Olarak Kaydet / Yazdır</button>
+        <button class="action-btn" style="justify-content:center; padding:11px;" onclick="wordIndir()">📘 Microsoft Word (.doc) Olarak İndir</button>
+        <button class="action-btn" style="justify-content:center; padding:11px;" onclick="sohbetiIndir()">📄 Düz Metin (.txt) Olarak İndir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Başarım Rozetleri Modalı -->
+  <div class="modal-overlay" id="badgeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🏆 Başarım Rozetleri & Seviye Durumu</h3>
+        <button class="close-modal" onclick="document.getElementById('badgeModal').style.display='none'">✕</button>
+      </div>
+      <div class="badge-grid" id="badgeListGrid"></div>
+    </div>
+  </div>
+
+  <!-- 10. Kişisel Hafıza Modalı -->
   <div class="modal-overlay" id="memoryModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🧠 Uzun Vadeli Kişisel Hafıza & Profil</h3>
         <button class="close-modal" onclick="document.getElementById('memoryModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">Buraya yazdığınız bilgiler tarayıcınızda kalıcı olarak saklanır ve açtığınız her yeni sohbette yapay zeka sizi bu bilgilere göre tanıyarak yanıt verir.</p>
-      <textarea id="memoryInput" class="modal-textarea" placeholder="Örnek: Benim adım Ahmet, makine mühendisiyim. Yanıtları her zaman kısa, teknik ve maddeler halinde ver."></textarea>
+      <textarea id="memoryInput" class="modal-textarea" placeholder="Örnek: Benim adım Ahmet, yanıtları kısa ve maddeler halinde ver."></textarea>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="action-btn" onclick="hafizaTemizle()">🗑️ Temizle</button>
-        <button class="new-chat-btn" style="width:auto; margin:0; padding:10px 20px;" onclick="hafizaKaydet()">💾 Hafızayı Kaydet</button>
+        <button class="new-chat-btn" style="width:auto; margin:0; padding:10px 20px;" onclick="hafizaKaydet()">💾 Kaydet</button>
       </div>
     </div>
   </div>
 
-  <!-- Hazır Bilgi Paketi (Çevrimdışı RAG) Modalı -->
+  <!-- 11. Hazır Bilgi Paketi Modalı -->
   <div class="modal-overlay" id="ragModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>📦 Çevrimdışı Hazır Bilgi Paketi (RAG)</h3>
         <button class="close-modal" onclick="document.getElementById('ragModal').style.display='none'">✕</button>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:12px; border-radius:12px; border:1px solid var(--border);">
-        <div>
-          <div style="font-size:13.5px; font-weight:700;" id="ragStatusText">Bilgi Paketi Aktif (0 Kayıt)</div>
-          <div style="font-size:11.5px; color:var(--text-muted);">İnternet olduğunda GitHub'dan otomatik güncellenir, çevrimdışı modda sorularda kullanılır.</div>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:10px; border-radius:11px; border:1px solid var(--border);">
+        <span style="font-size:13px; font-weight:700;" id="ragStatusText">Bilgi Paketi Aktif</span>
         <button class="action-btn" onclick="bilgiPaketiSenkronizeEt(true)">🔄 Şimdi Güncelle</button>
       </div>
-      <div id="ragListContainer" style="max-height:280px; overflow-y:auto;"></div>
-      <div style="border-top:1px solid var(--border); padding-top:12px;">
-        <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">+ Kendi Özel Bilgi Notunu Ekle:</div>
-        <input type="text" id="customRagTitle" placeholder="Başlık / Anahtar Kelimeler (Örn: Şirket Wi-Fi, 2026 Vergi Oranı)" style="width:100%; background:var(--bg-main); color:var(--text-main); border:1px solid var(--border); padding:9px 12px; border-radius:10px; margin-bottom:6px; font-size:13px;">
-        <textarea id="customRagText" placeholder="Yapay zekanın bilmesini istediğiniz güncel bilgiyi buraya yazın..." style="width:100%; height:70px; background:var(--bg-main); color:var(--text-main); border:1px solid var(--border); padding:9px 12px; border-radius:10px; font-size:13px; margin-bottom:8px;"></textarea>
-        <button class="new-chat-btn" style="margin:0; padding:9px;" onclick="ozelBilgiEkle()">+ Bilgi Paketine Ekle</button>
+      <div id="ragListContainer" style="max-height:220px; overflow-y:auto;"></div>
+      <div style="border-top:1px solid var(--border); padding-top:10px;">
+        <input type="text" id="customRagTitle" class="modal-input" placeholder="Başlık / Anahtar Kelimeler" style="margin-bottom:6px;">
+        <textarea id="customRagText" class="modal-textarea" style="height:65px; margin-bottom:6px;" placeholder="Özel bilgi notu..."></textarea>
+        <button class="new-chat-btn" style="margin:0; padding:8px;" onclick="ozelBilgiEkle()">+ Bilgi Paketine Ekle</button>
       </div>
     </div>
   </div>
 
-  <!-- 6 Mini Oyun Penceresi -->
+  <!-- 12. 6 Mini Oyun Penceresi -->
   <div class="modal-overlay" id="gamesModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -363,10 +625,10 @@
       <div class="game-grid" id="gameMenu">
         <div class="game-card" onclick="oyunBaslat('snake')"><span class="g-icon">🐍</span><h4>Neon Yılan</h4><p>Yön tuşlarıyla yemleri topla</p></div>
         <div class="game-card" onclick="oyunBaslat('ttt')"><span class="g-icon">❌⭕</span><h4>Yapay Zeka XOX</h4><p>Bilgisayara karşı strateji</p></div>
-        <div class="game-card" onclick="oyunBaslat('breakout')"><span class="g-icon">🧱</span><h4>Blok Kırma</h4><p>Fare ile topu sektir, tuğlaları kır</p></div>
+        <div class="game-card" onclick="oyunBaslat('breakout')"><span class="g-icon">🧱</span><h4>Blok Kırma</h4><p>Fare ile topu sektir</p></div>
         <div class="game-card" onclick="oyunBaslat('memory')"><span class="g-icon">🧠</span><h4>Hafıza Kartları</h4><p>Eşleşen sembolleri bul</p></div>
-        <div class="game-card" onclick="oyunBaslat('g2048')"><span class="g-icon">🔢</span><h4>2048 Bulmaca</h4><p>Yön tuşlarıyla sayıları birleştir</p></div>
-        <div class="game-card" onclick="oyunBaslat('reflex')"><span class="g-icon">⚡</span><h4>Refleks Testi</h4><p>Yeşil olduğu an tıkla (ms)</p></div>
+        <div class="game-card" onclick="oyunBaslat('g2048')"><span class="g-icon">🔢</span><h4>2048 Bulmaca</h4><p>Sayıları birleştir</p></div>
+        <div class="game-card" onclick="oyunBaslat('reflex')"><span class="g-icon">⚡</span><h4>Refleks Testi</h4><p>Yeşil olduğu an tıkla</p></div>
       </div>
       <div class="game-stage" id="gameStage">
         <div class="game-toolbar">
@@ -377,13 +639,11 @@
       </div>
     </div>
   </div>
-
 <script>
   const OLLAMA_API = "http://127.0.0.1:11434/api/chat";
   const GITHUB_RAG_URL = "https://raw.githubusercontent.com/yakca1695-ui/offline-ai-guncelleme/main/bilgi_paketi.json";
-  const SURUM = "1.3";
+  const SURUM = "1.4";
 
-  // USB-Beyin Logosu
   function logoOlustur() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
       <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -405,51 +665,63 @@
 
   const PERSONA_PROMPTS = {
     genel: "Sen kullanıcının bilgisayarında tamamen çevrimdışı çalışan, güvenilir ve yardımsever bir yapay zeka asistanısın. Yanıtlarını Türkçe, açık, düzenli ve Markdown biçiminde ver.",
-    hukuk: "Sen kıdemli bir hukuk danışmanı ve resmi yazışma uzmanısın. Türkiye Cumhuriyeti mevzuatına uygun dil kullanarak dilekçe taslakları hazırla, sözleşme maddelerini analiz et ve hukuki riskleri maddeler halinde açıkla.",
-    kod: "Sen uzman bir yazılım mimarısın. Temiz, güvenli, optimize edilmiş kod yaz; kodları mutlaka ```dil ... ``` blokları içinde ver ve çözümleri adım adım açıkla.",
-    akademik: "Sen akademik editör ve profesyonel çevirmensin. Uzun metinleri ana hatlarıyla özetle, anahtar kavramları çıkar veya metinleri akıcı ve doğal bir dille çevir."
+    hukuk: "Sen kıdemli bir hukuk danışmanı ve resmi yazışma uzmanısın. Türkiye Cumhuriyeti mevzuatına uygun dil kullanarak dilekçe taslakları hazırla, sözleşme maddelerini analiz et.",
+    kod: "Sen uzman bir yazılım mimarısın. Temiz, güvenli, optimize edilmiş kod yaz; kodları mutlaka ```dil ... ``` blokları içinde ver.",
+    akademik: "Sen akademik editör ve profesyonel çevirmensin. Uzun metinleri özetle, anahtar kavramları çıkar veya akıcı çeviri yap."
   };
 
-  // Varsayılan Dahili Bilgi Paketi (İnternetsiz ortamda bile hazır gelir)
   const VARSAYILAN_BILGI_PAKETI = [
     {
-      baslik: "İnternet Elinde Sistemi Hakkında",
-      anahtar: "internet elinde kim geliştirdi yapımcı sürüm özellikler",
-      icerik: "İnternet Elinde, Yavuz Akça tarafından geliştirilen tamamen çevrimdışı çalışabilen taşınabilir bir yapay zeka istasyonudur. Gemma 3 ve Gemma 2 modellerini kullanır, görsel ve belge analizi yapabilir."
-    },
-    {
-      baslik: "2026 Türkiye Güncel Asgari Ücret ve Genel Bilgiler",
-      anahtar: "2026 yılı güncel bilgiler türkiye",
-      icerik: "Sistem 2026 yılı itibarıyla güncellenmiştir. Kullanıcı güncel mevzuat, dilekçe veya belge analizlerini dosya yükleme özelliğini kullanarak saniyeler içinde yaptırabilir."
+      baslik: "İnternet Elinde Sistemi & %10 İndirim Kampanyası",
+      anahtar: "internet elinde kim geliştirdi indirim davet kodu arkadaş",
+      icerik: "İnternet Elinde, Yavuz Akça tarafından geliştirilen taşınabilir yapay zeka istasyonudur. Arkadaşına flash bellek aldıran mevcut kullanıcılara davet kodlarını paylaşmaları halinde 1 kereliğe mahsus %10 indirim tanımlanır."
     }
+  ];
+
+  const ROZETLER = [
+    { id: "ilk_mesaj", icon: "💬", ad: "İlk Kıvılcım", aciklama: "İlk yapay zeka sohbetini başlattın", hedefXp: 10 },
+    { id: "sanatci", icon: "🎨", ad: "Dijital Ressam", aciklama: "Görsel Stüdyo ile görsel ürettin", hedefXp: 40 },
+    { id: "oyuncu", icon: "🎮", ad: "Çevrimdışı Oyuncu", aciklama: "Mini oyunları keşfettin", hedefXp: 80 },
+    { id: "bilgin", icon: "🎓", ad: "Bilgi Avcısı", aciklama: "150 XP seviyesine ulaştın", hedefXp: 150 },
+    { id: "usta", icon: "👑", ad: "Siber Usta", aciklama: "300 XP ile usta rütbesine eriştin", hedefXp: 300 }
   ];
 
   let seciliModel = "gemma3:4b";
   let seciliPersona = "genel";
+  let seciliStil = "cinematic photorealistic 8k";
+  let gorselUretimAktif = false;
+  let canliGorusmeAktif = false;
+
   let sohbetler = JSON.parse(localStorage.getItem("offline_ai_chats") || "[]");
   let kisiselHafiza = localStorage.getItem("offline_ai_memory") || "";
   let bilgiPaketi = JSON.parse(localStorage.getItem("offline_ai_rag") || "null") || VARSAYILAN_BILGI_PAKETI;
+  let kullaniciXp = parseInt(localStorage.getItem("offline_ai_xp") || "0", 10);
+  let arkadaslar = JSON.parse(localStorage.getItem("offline_ai_friends") || "[]");
+  let benimKodum = localStorage.getItem("offline_ai_invite_code");
+  if (!benimKodum) {
+    benimKodum = "IE-DAVET-" + Math.floor(1000 + Math.random() * 9000);
+    localStorage.setItem("offline_ai_invite_code", benimKodum);
+  }
+  let takmaAd = localStorage.getItem("offline_ai_nick") || "Kaşif_" + benimKodum.slice(-4);
+
   let aktifSohbetId = null;
-  let seciliGorselBase64 = null;
-  let seciliGorselAd = null;
-  let seciliBelgeIcerik = null;
-  let seciliBelgeAd = null;
-  let uretiliyor = false;
-  let aktifController = null;
+  let seciliGorselBase64 = null, seciliGorselAd = null;
+  let seciliBelgeIcerik = null, seciliBelgeAd = null;
+  let uretiliyor = false, aktifController = null;
 
   window.onload = () => {
     logoOlustur();
     const kayitliTema = localStorage.getItem("offline_ai_theme") || "midnight";
     const temaAdlari = {
-      midnight: "🎨 Tema: Gece Mavisi", amoled: "🎨 Tema: Saf Siyah",
-      light: "🎨 Tema: Gün Işığı", emerald: "🎨 Tema: Zümrüt Yeşili",
-      purple: "🎨 Tema: Mor Gece", sepia: "🎨 Tema: Sıcak Sepya"
+      midnight: "🎨 Gece Mavisi", amoled: "🎨 Saf Siyah", light: "🎨 Gün Işığı",
+      emerald: "🎨 Zümrüt", purple: "🎨 Mor Gece", sepia: "🎨 Sepya"
     };
     document.documentElement.setAttribute("data-theme", kayitliTema);
-    document.getElementById("themeLabel").textContent = temaAdlari[kayitliTema] || "🎨 Tema: Gece Mavisi";
+    document.getElementById("themeLabel").textContent = temaAdlari[kayitliTema] || "🎨 Tema";
 
-    // Arka planda internet varsa GitHub'dan bilgi_paketi.json dosyasını sessizce günceller
+    xpGuncelle(0);
     bilgiPaketiSenkronizeEt(false);
+    mpXoxCiz();
 
     if (localStorage.getItem("offline_ai_seen_version") !== SURUM) {
       document.getElementById("updateToast").style.display = "block";
@@ -458,143 +730,206 @@
     else yeniSohbet();
   };
 
-  // ==================== 5. HAZIR BİLGİ PAKETİ (ÇEVRİMDIŞI RAG) ====================
-  async function bilgiPaketiSenkronizeEt(bildirimGoster) {
+  // ==================== XP & BAŞARIM ROZETLERİ ====================
+  function xpGuncelle(eklenen) {
+    kullaniciXp += eklenen;
+    localStorage.setItem("offline_ai_xp", kullaniciXp);
+    let seviye = Math.floor(kullaniciXp / 50) + 1;
+    let rutbe = seviye === 1 ? "Çırak Kaşif" : seviye === 2 ? "Veri Avcısı" : seviye <= 4 ? "Teknoloji Uzmanı" : "Siber Usta";
+    document.getElementById("xpRankText").textContent = `🏆 Seviye ${seviye}: ${rutbe}`;
+    document.getElementById("xpPointsText").textContent = `${kullaniciXp} XP`;
+    document.getElementById("xpBarFill").style.width = `${Math.min(100, (kullaniciXp % 50) * 2)}%`;
+
+    const acilanlar = ROZETLER.filter(r => kullaniciXp >= r.hedefXp);
+    document.getElementById("xpMiniBadges").innerHTML = acilanlar.length > 0
+      ? acilanlar.map(r => `<span title="${r.ad}">${r.icon}</span>`).join(" ") + ` (${acilanlar.length}/${ROZETLER.length} Rozet)`
+      : "🔒 Rozet kazanmak için sohbet et veya oyun oyna!";
+  }
+  function rozetModalAc() {
+    const grid = document.getElementById("badgeListGrid");
+    grid.innerHTML = ROZETLER.map(r => {
+      const acik = kullaniciXp >= r.hedefXp;
+      return `<div class="badge-card ${acik ? 'unlocked' : ''}">
+        <div style="font-size:28px; margin-bottom:5px;">${acik ? r.icon : '🔒'}</div>
+        <div style="font-weight:700; font-size:13.5px;">${r.ad}</div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">${r.aciklama}</div>
+        <div style="font-size:11px; color:#f59e0b; margin-top:5px; font-weight:700;">${acik ? '✅ Kazanıldı' : r.hedefXp + ' XP Gerekli'}</div>
+      </div>`;
+    }).join("");
+    document.getElementById("badgeModal").style.display = "flex";
+  }
+
+  // ==================== ARKADAŞLAR, %10 İNDİRİM & ÇOK OYUNCULU XOX ====================
+  let mpTahta = ["", "", "", "", "", "", "", "", ""];
+  let mpSira = "X";
+
+  function arkadasModalAc() {
+    document.getElementById("myInviteCode").value = benimKodum;
+    document.getElementById("myNicknameInput").value = takmaAd;
+    arkadasListesiCiz();
+    mpXoxCiz();
+    document.getElementById("friendModal").style.display = "flex";
+  }
+  function takmaAdKaydet() {
+    takmaAd = document.getElementById("myNicknameInput").value.trim() || takmaAd;
+    localStorage.setItem("offline_ai_nick", takmaAd);
+  }
+  function davetKoduKopyala() {
+    const mesaj = `İnternet Elinde taşınabilir yapay zeka flash belleğini alırken benim davet kodumu (${benimKodum}) ilet, arkadaşına flash alanlara özel 1 kereliğe mahsus %10 indirim fırsatından yararlan!`;
+    navigator.clipboard.writeText(mesaj);
+    alert("✅ %10 indirim davet mesajın ve kodun panoya kopyalandı!");
+  }
+  function arkadasKartiKopyala() {
+    const kartVeri = { ad: takmaAd, kod: benimKodum, xp: kullaniciXp };
+    const sifreli = "IE-KART-" + btoa(unescape(encodeURIComponent(JSON.stringify(kartVeri))));
+    navigator.clipboard.writeText(sifreli);
+    alert("✅ Arkadaş Kartı Kodun kopyalandı! Arkadaşına gönderdiğinde seni listesine ekleyebilir.");
+  }
+  function arkadasKartEkle() {
+    const raw = document.getElementById("friendCodeInput").value.trim();
+    if (!raw.startsWith("IE-KART-")) return alert("⚠️ Geçersiz kart kodu! Kod 'IE-KART-' ile başlamalıdır.");
     try {
-      const res = await fetch(GITHUB_RAG_URL + "?t=" + Date.now());
-      if (res.ok) {
-        const uzakVeri = await res.json();
-        if (Array.isArray(uzakVeri) && uzakVeri.length > 0) {
-          const ozelNotlar = bilgiPaketi.filter(x => x.ozel === true);
-          bilgiPaketi = [...uzakVeri, ...ozelNotlar];
-          localStorage.setItem("offline_ai_rag", JSON.stringify(bilgiPaketi));
-          if (bildirimGoster) { alert("✅ Güncel bilgi paketi GitHub üzerinden başarıyla indirildi!"); bilgiPaketiListele(); }
-        }
-      } else if (bildirimGoster) {
-        alert("ℹ️ GitHub deposunda henüz 'bilgi_paketi.json' bulunamadı, mevcut yerel paket kullanılıyor.");
-      }
+      const obj = JSON.parse(decodeURIComponent(escape(atob(raw.replace("IE-KART-", "")))));
+      arkadaslar = arkadaslar.filter(a => a.kod !== obj.kod);
+      arkadaslar.push(obj);
+      localStorage.setItem("offline_ai_friends", JSON.stringify(arkadaslar));
+      document.getElementById("friendCodeInput").value = "";
+      arkadasListesiCiz();
+      xpGuncelle(15);
     } catch {
-      if (bildirimGoster) alert("⚠️ İnternet bağlantısı yok. Çevrimdışı yerel bilgi paketi aktif.");
+      alert("⚠️ Kart kodu okunamadı.");
+    }
+  }
+  function arkadasListesiCiz() {
+    const liste = [{ ad: takmaAd + " (Sen)", kod: benimKodum, xp: kullaniciXp }, ...arkadaslar].sort((a, b) => b.xp - a.xp);
+    document.getElementById("friendsLeaderboard").innerHTML = liste.map((k, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); border:1px solid var(--border); padding:8px 12px; border-radius:10px; margin-bottom:5px; font-size:12.5px;">
+        <span><strong>#${i + 1} ${escapeHtml(k.ad)}</strong> <span style="color:var(--text-muted); font-size:11px;">(${k.kod})</span></span>
+        <span style="color:#f59e0b; font-weight:800;">${k.xp} XP</span>
+      </div>`).join("");
+  }
+
+  function mpXoxCiz() {
+    const grid = document.getElementById("mpXoxGrid");
+    grid.innerHTML = "";
+    mpTahta.forEach((v, i) => {
+      const c = document.createElement("div");
+      c.className = "ttt-cell";
+      c.textContent = v;
+      c.style.color = v === "X" ? "#3b82f6" : "#f59e0b";
+      c.onclick = () => {
+        if (mpTahta[i]) return;
+        mpTahta[i] = mpSira;
+        mpSira = mpSira === "X" ? "O" : "X";
+        mpXoxCiz();
+        const kod = "IE-HAMLE-" + btoa(JSON.stringify({ t: mpTahta, s: mpSira }));
+        document.getElementById("mpMoveOut").value = kod;
+        document.getElementById("mpXoxStatus").textContent = `Hamle yapıldı! Şimdi kodu kopyalayıp arkadaşına at (Sıra: ${mpSira})`;
+      };
+      grid.appendChild(c);
+    });
+  }
+  function mpXoxSifirla() { mpTahta = ["", "", "", "", "", "", "", "", ""]; mpSira = "X"; document.getElementById("mpMoveOut").value = ""; mpXoxCiz(); }
+  function mpHamleKopyala() {
+    const val = document.getElementById("mpMoveOut").value;
+    if (!val) return alert("Önce tahtada bir hamle yapın.");
+    navigator.clipboard.writeText(val);
+    alert("✅ Hamle kodu kopyalandı! Arkadaşına gönder.");
+  }
+  function mpHamleYukle() {
+    const raw = document.getElementById("mpMoveIn").value.trim();
+    if (!raw.startsWith("IE-HAMLE-")) return alert("⚠️ Geçersiz hamle kodu.");
+    try {
+      const data = JSON.parse(atob(raw.replace("IE-HAMLE-", "")));
+      mpTahta = data.t; mpSira = data.s;
+      document.getElementById("mpMoveIn").value = "";
+      mpXoxCiz();
+      document.getElementById("mpXoxStatus").textContent = `Arkadaşının hamlesi yüklendi! Sıra sende (${mpSira})`;
+    } catch { alert("⚠️ Hamle kodu çözülemedi."); }
+  }
+
+  // ==================== GÖRSEL STÜDYO (6 SANAT STİLİ) ====================
+  function gorselUretimDegistir() {
+    gorselUretimAktif = !gorselUretimAktif;
+    const btn = document.getElementById("imgGenToggleBtn");
+    const styleDrop = document.getElementById("styleDropdown");
+    const input = document.getElementById("promptInput");
+    if (gorselUretimAktif) {
+      if (!navigator.onLine) alert("⚠️ Görsel üretimi için internet bağlantısı gereklidir.");
+      btn.classList.add("active");
+      btn.textContent = "🎨 Görsel: Açık";
+      styleDrop.style.display = "block";
+      input.placeholder = "Çizilmesini istediğiniz sahneyi yazın... (Seçili sanat stilinde üretilir)";
+    } else {
+      btn.classList.remove("active");
+      btn.textContent = "🎨 Görsel: Kapalı";
+      styleDrop.style.display = "none";
+      input.placeholder = "Mesajınızı yazın veya mikrofona tıklayıp konuşun...";
     }
   }
 
-  function bilgiPaketiModalAc() {
-    bilgiPaketiListele();
-    document.getElementById("ragModal").style.display = "flex";
+  async function ingilizcePromptUret(turkceMetin) {
+    try {
+      const res = await fetch(OLLAMA_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: seciliModel,
+          messages: [
+            { role: "system", content: "Translate the user's Turkish image request into a vivid English image generation prompt (max 20 words). Output ONLY the English prompt." },
+            { role: "user", content: turkceMetin }
+          ],
+          stream: false
+        })
+      });
+      const data = await res.json();
+      if (data && data.message && data.message.content) {
+        return data.message.content.replace(/["\n]/g, " ").trim() + ", " + seciliStil;
+      }
+    } catch {}
+    return turkceMetin + ", " + seciliStil;
   }
 
-  function bilgiPaketiListele() {
-    document.getElementById("ragStatusText").textContent = `Bilgi Paketi Aktif (${bilgiPaketi.length} Kayıt Yüklü)`;
-    const cont = document.getElementById("ragListContainer");
-    cont.innerHTML = "";
-    bilgiPaketi.forEach((item, idx) => {
-      const div = document.createElement("div");
-      div.className = "rag-item";
-      div.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h4>${escapeHtml(item.baslik)} ${item.ozel ? '<span style="font-size:10px; background:#10b981; color:#064e3b; padding:1px 6px; border-radius:6px;">Özel Not</span>' : ''}</h4>
-          ${item.ozel ? `<button onclick="ozelBilgiSil(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold;">✕</button>` : ''}
-        </div>
-        <p>${escapeHtml(item.icerik)}</p>`;
-      cont.appendChild(div);
-    });
+  // ==================== CANLI SESLİ GÖRÜŞME & DİKTE ====================
+  let tanimaAktif = false, recognition = null;
+  function canliGorusmeDegistir() {
+    canliGorusmeAktif = !canliGorusmeAktif;
+    const btn = document.getElementById("callToggleBtn");
+    const banner = document.getElementById("liveCallBanner");
+    if (canliGorusmeAktif) {
+      btn.classList.add("live"); btn.textContent = "📞 Canlı: Açık";
+      banner.style.display = "flex";
+      sesliSoruBaslat();
+    } else {
+      btn.classList.remove("live"); btn.textContent = "📞 Canlı";
+      banner.style.display = "none";
+      if (recognition) recognition.stop();
+      window.speechSynthesis.cancel();
+    }
   }
-
-  function ozelBilgiEkle() {
-    const baslik = document.getElementById("customRagTitle").value.trim();
-    const icerik = document.getElementById("customRagText").value.trim();
-    if (!baslik || !icerik) return alert("Lütfen başlık ve bilgi metnini doldurun.");
-    bilgiPaketi.unshift({ baslik, anahtar: baslik.toLowerCase(), icerik, ozel: true });
-    localStorage.setItem("offline_ai_rag", JSON.stringify(bilgiPaketi));
-    document.getElementById("customRagTitle").value = "";
-    document.getElementById("customRagText").value = "";
-    bilgiPaketiListele();
-  }
-
-  function ozelBilgiSil(idx) {
-    bilgiPaketi.splice(idx, 1);
-    localStorage.setItem("offline_ai_rag", JSON.stringify(bilgiPaketi));
-    bilgiPaketiListele();
-  }
-
-  function ilgiliBilgiBul(soru) {
-    const kelimeler = soru.toLowerCase().replace(/[^a-zçğıöşü0-9 ]/g, "").split(/\s+/).filter(k => k.length > 2);
-    if (kelimeler.length === 0) return null;
-    let enIyiEslesme = null;
-    let maxPuan = 0;
-
-    bilgiPaketi.forEach(item => {
-      const havuz = (item.baslik + " " + (item.anahtar || "") + " " + item.icerik).toLowerCase();
-      let puan = 0;
-      kelimeler.forEach(k => { if (havuz.includes(k)) puan++; });
-      if (puan > maxPuan) { maxPuan = puan; enIyiEslesme = item; }
-    });
-    return maxPuan >= 1 ? enIyiEslesme : null;
-  }
-
-  // ==================== 4. UZUN VADELİ KİŞİSEL HAFIZA ====================
-  function hafizaModalAc() {
-    document.getElementById("memoryInput").value = kisiselHafiza;
-    document.getElementById("memoryModal").style.display = "flex";
-  }
-  function hafizaKaydet() {
-    kisiselHafiza = document.getElementById("memoryInput").value.trim();
-    localStorage.setItem("offline_ai_memory", kisiselHafiza);
-    document.getElementById("memoryModal").style.display = "none";
-  }
-  function hafizaTemizle() {
-    kisiselHafiza = "";
-    localStorage.removeItem("offline_ai_memory");
-    document.getElementById("memoryInput").value = "";
-  }
-
-  // ==================== 2. SESLİ SORU SORMA VE SESLİ DİNLEME ====================
-  let tanimaAktif = false;
-  let recognition = null;
 
   function sesliSoruBaslat() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      alert("Tarayıcınız sesli dikte özelliğini desteklemiyor. Lütfen Microsoft Edge veya Google Chrome kullanın.");
-      return;
-    }
+    if (!SpeechRec) return alert("Tarayıcınız sesli dikteyi desteklemiyor. Edge veya Chrome kullanın.");
     const micBtn = document.getElementById("micBtn");
-    if (tanimaAktif && recognition) {
-      recognition.stop();
-      return;
-    }
+    if (tanimaAktif && recognition) { recognition.stop(); return; }
     recognition = new SpeechRec();
     recognition.lang = "tr-TR";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => {
-      tanimaAktif = true;
-      micBtn.classList.add("recording");
-      micBtn.textContent = "🛑";
-    };
+    recognition.onstart = () => { tanimaAktif = true; micBtn.classList.add("recording"); micBtn.textContent = "🛑"; };
     recognition.onresult = (event) => {
       const metin = event.results[0][0].transcript;
       const input = document.getElementById("promptInput");
       input.value = (input.value ? input.value + " " : "") + metin;
-      input.focus();
+      if (canliGorusmeAktif) mesajGonder();
     };
-    recognition.onerror = () => {
-      tanimaAktif = false;
-      micBtn.classList.remove("recording");
-      micBtn.textContent = "🎤";
-    };
-    recognition.onend = () => {
-      tanimaAktif = false;
-      micBtn.classList.remove("recording");
-      micBtn.textContent = "🎤";
-    };
+    recognition.onerror = () => { tanimaAktif = false; micBtn.classList.remove("recording"); micBtn.textContent = "🎤"; };
+    recognition.onend = () => { tanimaAktif = false; micBtn.classList.remove("recording"); micBtn.textContent = "🎤"; };
     recognition.start();
   }
 
-  function yanitiSesliOku(btn, indeks) {
-    if (!("speechSynthesis" in window)) return alert("Tarayıcınız sesli okuma desteklemiyor.");
-    if (window.speechSynthesis.speaking) {
+  function yanitiSesliOku(btn, indeks, otomatikMi = false) {
+    if (!("speechSynthesis" in window)) return;
+    if (window.speechSynthesis.speaking && !otomatikMi) {
       window.speechSynthesis.cancel();
       document.querySelectorAll(".tts-btn").forEach(b => b.textContent = "🔊 Dinle");
       return;
@@ -603,119 +938,315 @@
     if (!aktif || !aktif.mesajlar[indeks]) return;
     const temizMetin = aktif.mesajlar[indeks].content.replace(/```[\s\S]*?```/g, " Kod bloğu. ").replace(/[#*`_]/g, "");
     const utter = new SpeechSynthesisUtterance(temizMetin);
-    utter.lang = "tr-TR";
-    utter.rate = 1.05;
-    btn.textContent = "⏹ Durdur";
-    utter.onend = () => { btn.textContent = "🔊 Dinle"; };
+    utter.lang = "tr-TR"; utter.rate = 1.05;
+    if (btn) btn.textContent = "⏹ Durdur";
+    utter.onend = () => {
+      if (btn) btn.textContent = "🔊 Dinle";
+      if (canliGorusmeAktif) setTimeout(() => sesliSoruBaslat(), 400);
+    };
     window.speechSynthesis.speak(utter);
   }
 
-  function yanitiKopyala(btn, indeks) {
-    const aktif = sohbetler.find(s => s.id === aktifSohbetId);
-    if (!aktif || !aktif.mesajlar[indeks]) return;
-    navigator.clipboard.writeText(aktif.mesajlar[indeks].content);
-    btn.textContent = "✅ Kopyalandı";
-    setTimeout(() => { btn.textContent = "📋 Kopyala"; }, 1500);
+  // ==================== RPG MACERA OYUNU ====================
+  function rpgModalAc() { document.getElementById("rpgModal").style.display = "flex"; }
+  function rpgBaslat(senaryo) {
+    document.getElementById("rpgModal").style.display = "none";
+    yeniSohbet();
+    document.getElementById("promptInput").value = `Sen bir interaktif RPG Oyun Yöneticisisin (Dungeon Master). Şu senaryoyu başlat, atmosferi betimle ve bana ne yapacağımı soran 3 seçenek (A, B, C) sun: ${senaryo}`;
+    mesajGonder();
   }
 
-  // ==================== 3. MARKDOWN & KOD KOPYALAMA AYRIŞTIRICI ====================
+  // ==================== SYNTHESIZER & LO-FI MÜZİK ====================
+  let audioCtx = null, lofiTimer = null, lofiCalisiyor = false;
+  function synthModalAc() { document.getElementById("synthModal").style.display = "flex"; }
+  function notaCal(freq, sure = 0.5, tip = "triangle") {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = tip; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + sure);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + sure);
+  }
+  function lofiDegistir() {
+    const btn = document.getElementById("lofiToggleBtn");
+    if (lofiCalisiyor) {
+      clearInterval(lofiTimer); lofiCalisiyor = false;
+      btn.textContent = "▶️ Lo-Fi Başlat";
+    } else {
+      const akorlar = [261.63, 329.63, 392.00, 493.88, 220.00, 261.63, 329.63, 392.00];
+      let adim = 0;
+      lofiCalisiyor = true; btn.textContent = "⏹ Durdur";
+      lofiTimer = setInterval(() => {
+        notaCal(akorlar[adim % akorlar.length], 1.1, "sine");
+        adim++;
+      }, 650);
+    }
+  }
+
+  // ==================== VERİ & GRAFİK STÜDYOSU ====================
+  function grafikModalAc() { document.getElementById("chartModal").style.display = "flex"; grafikCiz("bar"); }
+  function grafikCiz(tip) {
+    const canvas = document.getElementById("studioChartCanvas");
+    const ctx = canvas.getContext("2d");
+    const baslik = document.getElementById("chartTitleInput").value || "Grafik";
+    const satirlar = document.getElementById("chartDataInput").value.trim().split("\n").map(s => s.split(",")).filter(p => p.length >= 2);
+    ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px sans-serif"; ctx.fillText(baslik, 14, 22);
+    if (satirlar.length === 0) return;
+
+    const degerler = satirlar.map(s => parseFloat(s[1]) || 0);
+    const maxVal = Math.max(...degerler, 1);
+    const barW = Math.floor((canvas.width - 50) / satirlar.length) - 10;
+
+    satirlar.forEach((s, i) => {
+      const val = parseFloat(s[1]) || 0;
+      const h = Math.round((val / maxVal) * 145);
+      const x = 30 + i * (barW + 10);
+      const y = 195 - h;
+      if (tip === "bar") {
+        ctx.fillStyle = "#3b82f6"; ctx.fillRect(x, y, barW, h);
+      } else {
+        ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(x + barW / 2, y, 5, 0, Math.PI * 2); ctx.fill();
+        if (i > 0) {
+          const prevH = Math.round(((parseFloat(satirlar[i - 1][1]) || 0) / maxVal) * 145);
+          ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(30 + (i - 1) * (barW + 10) + barW / 2, 195 - prevH); ctx.lineTo(x + barW / 2, y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "#94a3b8"; ctx.font = "10px sans-serif";
+      ctx.fillText(s[0].trim().slice(0, 6), x, 212);
+      ctx.fillStyle = "#ffffff"; ctx.fillText(val, x, y - 5);
+    });
+  }
+  function grafikIndir() {
+    const a = document.createElement("a");
+    a.download = "internet-elinde-grafik.png";
+    a.href = document.getElementById("studioChartCanvas").toDataURL("image/png");
+    a.click();
+  }
+
+  // ==================== AKILLI SINAV & FLASHCARD ====================
+  let kartlar = [], kartIndex = 0, kartArka = false;
+  function sinavModalAc() { document.getElementById("quizModal").style.display = "flex"; }
+  async function flashcardUret() {
+    const konu = document.getElementById("quizTopicInput").value.trim();
+    if (!konu) return alert("Lütfen bir konu yazın.");
+    const btn = document.getElementById("genQuizBtn");
+    btn.textContent = "⏳ Üretiliyor..."; btn.disabled = true;
+    try {
+      const res = await fetch(OLLAMA_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: seciliModel,
+          messages: [{ role: "user", content: `"${konu}" konusuyla ilgili 5 adet soru-cevap bilgi kartı hazırla. Sadece şu formatta yaz (her satırda Soru | Cevap olsun): Soru 1 | Cevap 1` }],
+          stream: false
+        })
+      });
+      const data = await res.json();
+      const satirlar = data.message.content.split("\n").filter(l => l.includes("|"));
+      kartlar = satirlar.map(s => { const p = s.split("|"); return { soru: p[0].replace(/^[-*\d.)\s]+/, "").trim(), cevap: p[1].trim() }; });
+      if (kartlar.length > 0) {
+        kartIndex = 0; kartArka = false;
+        document.getElementById("flashcardStage").style.display = "flex";
+        flashcardGoster();
+        xpGuncelle(20);
+      }
+    } catch { alert("⚠️ Yerel model yanıt vermedi."); }
+    btn.textContent = "✨ Kart Üret"; btn.disabled = false;
+  }
+  function flashcardGoster() {
+    const k = kartlar[kartIndex];
+    document.getElementById("fcSideBadge").textContent = kartArka ? "✅ CEVAP (Soruya dönmek için tıkla)" : "❓ SORU (Cevabı görmek için tıkla)";
+    document.getElementById("fcContentText").textContent = kartArka ? k.cevap : k.soru;
+    document.getElementById("fcCounter").textContent = `${kartIndex + 1} / ${kartlar.length}`;
+  }
+  function flashcardCevir() { kartArka = !kartArka; flashcardGoster(); }
+  function flashcardDegistir(yon) { kartIndex = (kartIndex + yon + kartlar.length) % kartlar.length; kartArka = false; flashcardGoster(); }
+
+  // ==================== AES-256 ŞİFRELİ GİZLİ KASA ====================
+  function kasaModalAc() { document.getElementById("vaultModal").style.display = "flex"; }
+  async function aesAnahtarTuret(parola) {
+    const enc = new TextEncoder();
+    const keyMat = await crypto.subtle.importKey("raw", enc.encode(parola), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: enc.encode("InternetElindeSalt"), iterations: 100000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function kasaSifreleKaydet() {
+    const parola = document.getElementById("vaultPassInput").value;
+    const metin = document.getElementById("vaultTextInput").value;
+    if (!parola || !metin) return alert("Parola ve gizli metin girin.");
+    const key = await aesAnahtarTuret(parola);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const sifreli = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(metin));
+    localStorage.setItem("offline_ai_vault", JSON.stringify({ iv: Array.from(iv), data: Array.from(new Uint8Array(sifreli)) }));
+    document.getElementById("vaultTextInput").value = "";
+    alert("🔒 Metniniz AES-256 ile şifrelenip kasaya kilitlendi!");
+  }
+  async function kasaCoz() {
+    const parola = document.getElementById("vaultPassInput").value;
+    const kayit = JSON.parse(localStorage.getItem("offline_ai_vault") || "null");
+    if (!parola || !kayit) return alert("Kayıtlı kasa bulunamadı veya parola girilmedi.");
+    try {
+      const key = await aesAnahtarTuret(parola);
+      const cozulmus = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(kayit.iv) }, key, new Uint8Array(kayit.data));
+      document.getElementById("vaultTextInput").value = new TextDecoder().decode(cozulmus);
+    } catch { alert("❌ Hatalı ana parola!"); }
+  }
+
+  // ==================== POMODORO MERKEZİ ====================
+  let pomoSaniye = 1500, pomoTimer = null, pomoAktif = false;
+  function pomodoroModalAc() { document.getElementById("pomoModal").style.display = "flex"; }
+  function pomoSifirla(dk) { clearInterval(pomoTimer); pomoAktif = false; pomoSaniye = dk * 60; document.getElementById("pomoStartBtn").textContent = "▶️ Başlat"; pomoEkranGuncelle(); }
+  function pomoEkranGuncelle() {
+    const m = String(Math.floor(pomoSaniye / 60)).padStart(2, "0");
+    const s = String(pomoSaniye % 60).padStart(2, "0");
+    document.getElementById("pomoTimerDisplay").textContent = `${m}:${s}`;
+  }
+  function pomoBaslatDurdur() {
+    const btn = document.getElementById("pomoStartBtn");
+    if (pomoAktif) { clearInterval(pomoTimer); pomoAktif = false; btn.textContent = "▶️ Devam Et"; }
+    else {
+      pomoAktif = true; btn.textContent = "⏸ Duraklat";
+      pomoTimer = setInterval(() => {
+        if (pomoSaniye > 0) { pomoSaniye--; pomoEkranGuncelle(); }
+        else { clearInterval(pomoTimer); pomoAktif = false; notaCal(523.25, 1); xpGuncelle(25); alert("🎉 Pomodoro süresi tamamlandı! +25 XP kazandın."); }
+      }, 1000);
+    }
+  }
+
+  // ==================== PDF / WORD / TXT RAPOR ÇIKTISI ====================
+  function raporModalAc() { document.getElementById("exportModal").style.display = "flex"; }
+  function wordIndir() {
+    const aktif = sohbetler.find(s => s.id === aktifSohbetId);
+    if (!aktif || aktif.mesajlar.length === 0) return alert("İndirilecek sohbet yok.");
+    let html = `<html><head><meta charset='utf-8'></head><body><h1>İnternet Elinde — Yapay Zeka Raporu</h1><hr>`;
+    aktif.mesajlar.forEach(m => { html += `<p><b>${m.role === 'user' ? 'Kullanıcı' : 'Yapay Zeka'}:</b><br>${escapeHtml(m.content).replace(/\n/g, '<br>')}</p><hr>`; });
+    html += `</body></html>`;
+    const blob = new Blob([html], { type: "application/msword" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${aktif.baslik || "rapor"}.doc`; a.click();
+  }
+  function pdfYazdirCikti() { document.getElementById("exportModal").style.display = "none"; window.print(); }
+  function sohbetiIndir() {
+    const aktif = sohbetler.find(s => s.id === aktifSohbetId);
+    if (!aktif || aktif.mesajlar.length === 0) return alert("İndirilecek mesaj yok.");
+    let icerik = `=== İNTERNET ELİNDE — SOHBET KAYDI ===\n\n`;
+    aktif.mesajlar.forEach(m => { icerik += `[${m.role === "user" ? "KULLANICI" : "YAPAY ZEKA"}]:\n${m.content}\n\n`; });
+    const blob = new Blob([icerik], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${aktif.baslik || "sohbet"}.txt`; a.click();
+  }
+
+  // ==================== RAG, HAFIZA, MARKDOWN & SOHBET MOTORU ====================
+  async function bilgiPaketiSenkronizeEt(bildirim) {
+    try {
+      const res = await fetch(GITHUB_RAG_URL + "?t=" + Date.now());
+      if (res.ok) {
+        const uzak = await res.json();
+        if (Array.isArray(uzak) && uzak.length > 0) {
+          const ozeller = bilgiPaketi.filter(x => x.ozel === true);
+          bilgiPaketi = [...uzak, ...ozeller];
+          localStorage.setItem("offline_ai_rag", JSON.stringify(bilgiPaketi));
+          if (bildirim) { alert("✅ Güncel bilgi paketi indirildi!"); bilgiPaketiListele(); }
+        }
+      }
+    } catch { if (bildirim) alert("⚠️ İnternet bağlantısı yok."); }
+  }
+  function bilgiPaketiModalAc() { bilgiPaketiListele(); document.getElementById("ragModal").style.display = "flex"; }
+  function bilgiPaketiListele() {
+    document.getElementById("ragStatusText").textContent = `Bilgi Paketi Aktif (${bilgiPaketi.length} Kayıt)`;
+    document.getElementById("ragListContainer").innerHTML = bilgiPaketi.map((item, idx) => `
+      <div class="rag-item">
+        <div style="display:flex; justify-content:space-between;"><h4>${escapeHtml(item.baslik)}</h4>
+        ${item.ozel ? `<button onclick="ozelBilgiSil(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>` : ''}</div>
+        <p>${escapeHtml(item.icerik)}</p>
+      </div>`).join("");
+  }
+  function ozelBilgiEkle() {
+    const baslik = document.getElementById("customRagTitle").value.trim(), icerik = document.getElementById("customRagText").value.trim();
+    if (!baslik || !icerik) return;
+    bilgiPaketi.unshift({ baslik, anahtar: baslik.toLowerCase(), icerik, ozel: true });
+    localStorage.setItem("offline_ai_rag", JSON.stringify(bilgiPaketi));
+    document.getElementById("customRagTitle").value = ""; document.getElementById("customRagText").value = "";
+    bilgiPaketiListele();
+  }
+  function ozelBilgiSil(idx) { bilgiPaketi.splice(idx, 1); localStorage.setItem("offline_ai_rag", JSON.stringify(bilgiPaketi)); bilgiPaketiListele(); }
+  function ilgiliBilgiBul(soru) {
+    const kelimeler = soru.toLowerCase().replace(/[^a-zçğıöşü0-9 ]/g, "").split(/\s+/).filter(k => k.length > 2);
+    let enIyi = null, maxPuan = 0;
+    bilgiPaketi.forEach(item => {
+      const havuz = (item.baslik + " " + (item.anahtar || "") + " " + item.icerik).toLowerCase();
+      let puan = 0; kelimeler.forEach(k => { if (havuz.includes(k)) puan++; });
+      if (puan > maxPuan) { maxPuan = puan; enIyi = item; }
+    });
+    return maxPuan >= 1 ? enIyi : null;
+  }
+
+  function hafizaModalAc() { document.getElementById("memoryInput").value = kisiselHafiza; document.getElementById("memoryModal").style.display = "flex"; }
+  function hafizaKaydet() { kisiselHafiza = document.getElementById("memoryInput").value.trim(); localStorage.setItem("offline_ai_memory", kisiselHafiza); document.getElementById("memoryModal").style.display = "none"; }
+  function hafizaTemizle() { kisiselHafiza = ""; localStorage.removeItem("offline_ai_memory"); document.getElementById("memoryInput").value = ""; }
+
   function markdownCevir(rawText) {
     if (!rawText) return "";
     let kodBloklari = [];
     let text = rawText.replace(/```([a-zA-Z0-9+#-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
       const id = kodBloklari.length;
-      const dilEtiketi = lang ? lang.toUpperCase() : "KOD";
-      kodBloklari.push(`
-        <div class="code-block">
-          <div class="code-header">
-            <span>${escapeHtml(dilEtiketi)}</span>
-            <button class="copy-code-btn" onclick="kodBlokKopyala(this)">📋 Kopyala</button>
-          </div>
-          <pre><code>${escapeHtml(code.trim())}</code></pre>
-        </div>`);
+      kodBloklari.push(`<div class="code-block"><div class="code-header"><span>${escapeHtml(lang ? lang.toUpperCase() : "KOD")}</span><button class="copy-code-btn" onclick="kodBlokKopyala(this)">📋 Kopyala</button></div><pre><code>${escapeHtml(code.trim())}</code></pre></div>`);
       return `@@CODEBLOCK_${id}@@`;
     });
-
-    text = escapeHtml(text);
-    text = text.replace(/^### (.*$)/gm, "<h3>$1</h3>");
-    text = text.replace(/^## (.*$)/gm, "<h2>$1</h2>");
-    text = text.replace(/^# (.*$)/gm, "<h1>$1</h1>");
-    text = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-    text = text.replace(/\*(.*?)\*/g, "<em>$1</em>");
-    text = text.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
-    text = text.replace(/^\s*[-*]\s+(.*$)/gm, "<li>$1</li>");
-    text = text.replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
-    text = text.replace(/\n/g, "<br>");
-
-    kodBloklari.forEach((blok, i) => {
-      text = text.replace(`@@CODEBLOCK_${i}@@`, blok);
-    });
+    text = escapeHtml(text).replace(/^### (.*$)/gm, "<h3>$1</h3>").replace(/^## (.*$)/gm, "<h2>$1</h2>").replace(/^# (.*$)/gm, "<h1>$1</h1>").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\*(.*?)\*/g, "<em>$1</em>").replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>').replace(/\n/g, "<br>");
+    kodBloklari.forEach((b, i) => { text = text.replace(`@@CODEBLOCK_${i}@@`, b); });
     return text;
   }
+  function kodBlokKopyala(btn) { navigator.clipboard.writeText(btn.closest(".code-block").querySelector("code").textContent); btn.textContent = "✅ Kopyalandı!"; setTimeout(() => { btn.textContent = "📋 Kopyala"; }, 1500); }
+  function yanitiKopyala(btn, idx) { const aktif = sohbetler.find(s => s.id === aktifSohbetId); if (aktif && aktif.mesajlar[idx]) { navigator.clipboard.writeText(aktif.mesajlar[idx].content); btn.textContent = "✅ Kopyalandı"; setTimeout(() => { btn.textContent = "📋 Kopyala"; }, 1500); } }
 
-  function kodBlokKopyala(btn) {
-    const codeText = btn.closest(".code-block").querySelector("code").textContent;
-    navigator.clipboard.writeText(codeText);
-    btn.textContent = "✅ Kopyalandı!";
-    setTimeout(() => { btn.textContent = "📋 Kopyala"; }, 1600);
-  }
-
-  // ==================== ARAYÜZ & DROPDOWN KONTROLLERİ ====================
-  function toggleDropdown(id) {
-    document.querySelectorAll(".custom-dropdown").forEach(d => { if (d.id !== id) d.classList.remove("open"); });
-    document.getElementById(id).classList.toggle("open");
-  }
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".custom-dropdown")) {
-      document.querySelectorAll(".custom-dropdown").forEach(d => d.classList.remove("open"));
-    }
-  });
-  function selectOption(tip, val, label, el) {
-    if (tip === "model") { seciliModel = val; document.getElementById("modelLabel").textContent = label; }
-    else if (tip === "persona") { seciliPersona = val; document.getElementById("personaLabel").textContent = label; }
-    el.parentElement.querySelectorAll(".dropdown-option").forEach(o => o.classList.remove("selected"));
+  function toggleDropdown(id) { document.querySelectorAll(".custom-dropdown").forEach(d => { if (d.id !== id) d.classList.remove("open"); }); document.getElementById(id).classList.toggle("open"); }
+  window.addEventListener("click", (e) => { if (!e.target.closest(".custom-dropdown")) document.querySelectorAll(".custom-dropdown").forEach(d => d.classList.remove("open")); });
+  function selectOption(type, val, label, el) {
+    if (type === "model") { seciliModel = val; document.getElementById("modelLabel").textContent = label; }
+    else if (type === "persona") { seciliPersona = val; document.getElementById("personaLabel").textContent = label; }
+    else if (type === "style") { seciliStil = val; document.getElementById("styleLabel").textContent = label; }
+    el.parentElement.querySelectorAll(".dropdown-option").forEach(opt => opt.classList.remove("selected"));
     el.classList.add("selected");
     el.closest(".custom-dropdown").classList.remove("open");
   }
   function temaDegistir(tema, label, el) {
     document.documentElement.setAttribute("data-theme", tema);
-    localStorage.setItem("offline_ai_theme", tema);
     document.getElementById("themeLabel").textContent = label;
-    el.parentElement.querySelectorAll(".dropdown-option").forEach(o => o.classList.remove("selected"));
-    el.classList.add("selected");
-    el.closest(".custom-dropdown").classList.remove("open");
+    localStorage.setItem("offline_ai_theme", tema);
+    if (el) { el.parentElement.querySelectorAll(".dropdown-option").forEach(opt => opt.classList.remove("selected")); el.classList.add("selected"); el.closest(".custom-dropdown").classList.remove("open"); }
   }
-  function bildirimiKapat() {
-    document.getElementById("updateToast").style.display = "none";
-    localStorage.setItem("offline_ai_seen_version", SURUM);
-  }
+  function bildirimiKapat() { document.getElementById("updateToast").style.display = "none"; localStorage.setItem("offline_ai_seen_version", SURUM); }
+  function hazirSoru(metin) { document.getElementById("promptInput").value = metin; mesajGonder(); }
 
   function yeniSohbet() {
     if (uretiliyor) uretimiDurdur();
     const id = Date.now().toString();
     sohbetler.unshift({ id, baslik: "Yeni Sohbet", mesajlar: [] });
-    kaydet();
-    sohbetSec(id);
+    kaydet(); sohbetSec(id);
   }
   function sohbetSec(id) {
     if (uretiliyor) uretimiDurdur();
-    aktifSohbetId = id;
-    gecmisiCiz();
-    mesajlariCiz();
+    aktifSohbetId = id; gecmisiCiz();
+    const aktif = sohbetler.find(s => s.id === id);
+    const chatBox = document.getElementById("chatBox");
+    chatBox.innerHTML = "";
+    if (!aktif || aktif.mesajlar.length === 0) {
+      chatBox.innerHTML = `<div class="welcome-screen"><h2>İnternet Elinde v1.4</h2><p>Görsel Stüdyo, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa ve Çok Oyunculu Oyun İstasyonu</p>
+        <div class="prompt-grid">
+          <div class="prompt-card" onclick="hazirSoru('Bana günümüz teknolojisiyle ilgili çarpıcı bir bilgi ver.')"><h4>⚡ Hızlı Bilgi</h4><span>Çevrimdışı yapay zekaya soru sor</span></div>
+          <div class="prompt-card" onclick="rpgModalAc()"><h4>🎭 RPG Macera Oyna</h4><span>Seçenekli hikâye dünyasına gir</span></div>
+          <div class="prompt-card" onclick="arkadasModalAc()"><h4>🎁 %10 İndirim & Arkadaşlar</h4><span>Davet kodunu paylaş, arkadaş ekle</span></div>
+          <div class="prompt-card" onclick="sinavModalAc()"><h4>🎓 Akıllı Sınav & Kartlar</h4><span>İstediğin konudan test kartı üret</span></div>
+        </div></div>`;
+      return;
+    }
+    aktif.mesajlar.forEach((m, idx) => baloncukEkle(m.role, m.content, m.image, m.docName, idx, m.ragSource, m.genImageUrl));
   }
-  function sohbetSil(e, id) {
-    e.stopPropagation();
-    sohbetler = sohbetler.filter(s => s.id !== id);
-    kaydet();
-    if (sohbetler.length === 0) yeniSohbet();
-    else if (aktifSohbetId === id) sohbetSec(sohbetler[0].id);
-    else gecmisiCiz();
-  }
-  function kaydet() { localStorage.setItem("offline_ai_chats", JSON.stringify(sohbetler)); }
-
+  function sohbetSil(e, id) { e.stopPropagation(); sohbetler = sohbetler.filter(s => s.id !== id); kaydet(); if (sohbetler.length > 0) sohbetSec(sohbetler[0].id); else yeniSohbet(); }
   function gecmisiCiz() {
-    const list = document.getElementById("historyList");
-    list.innerHTML = "";
+    const list = document.getElementById("historyList"); list.innerHTML = "";
     sohbetler.forEach(s => {
       const div = document.createElement("div");
       div.className = "history-item" + (s.id === aktifSohbetId ? " active" : "");
@@ -724,457 +1255,274 @@
       list.appendChild(div);
     });
   }
-
-  function mesajlariCiz() {
-    const box = document.getElementById("chatBox");
-    const aktif = sohbetler.find(s => s.id === aktifSohbetId);
-    box.innerHTML = "";
-
-    if (!aktif || aktif.mesajlar.length === 0) {
-      box.innerHTML = `
-        <div class="welcome-screen">
-          <h2>İnternet Elinde <span style="color:#10b981;">v1.3</span></h2>
-          <p>Sesli soru sorun, belgeleri özetletin, kişisel hafızanızı kaydedin veya oyun molası verin.</p>
-          <div class="prompt-grid">
-            <div class="prompt-card" onclick="sablonKullan('Aşağıdaki konuyu resmi ve ikna edici bir dilekçe formatında taslak haline getir: ')">
-              <h4>⚖️ Dilekçe Taslağı</h4><span>Resmi kurum veya talep dilekçesi oluşturun</span>
-            </div>
-            <div class="prompt-card" onclick="sablonKullan('Aşağıdaki metni dil bilgisi ve üslup açısından daha profesyonel hale getir: ')">
-              <h4>✍️ Metin İyileştirme</h4><span>E-posta veya raporları kurumsal dile çevirin</span>
-            </div>
-            <div class="prompt-card" onclick="sablonKullan('Yüklediğim veya aşağıda paylaştığım koddaki hataları bul ve optimize et: ')">
-              <h4>💻 Kod Analizi</h4><span>Hata ayıklama ve performans önerileri alın</span>
-            </div>
-            <div class="prompt-card" onclick="sablonKullan('Aşağıdaki metnin en önemli noktalarını 5 madde halinde özetle: ')">
-              <h4>📑 Hızlı Özet</h4><span>Uzun notları saniyeler içinde özetleyin</span>
-            </div>
-          </div>
-        </div>`;
-      return;
-    }
-
-    aktif.mesajlar.forEach((m, idx) => {
-      const wrap = document.createElement("div");
-      wrap.className = "msg-wrap " + (m.role === "user" ? "user" : "ai");
-
-      const div = document.createElement("div");
-      div.className = "msg " + (m.role === "user" ? "user" : "ai");
-      let html = "";
-      if (m.imagePreview) html += `<img src="${m.imagePreview}">`;
-      if (m.docName) html += `<div class="msg-attachment">📄 Ekli Dosya: ${escapeHtml(m.docName)}</div><br>`;
-
-      if (m.role === "user") {
-        html += escapeHtml(m.displayContent || m.content);
-      } else {
-        html += markdownCevir(m.content);
-      }
-      div.innerHTML = html;
-      wrap.appendChild(div);
-
-      if (m.role === "assistant" && m.content) {
-        const actions = document.createElement("div");
-        actions.className = "msg-actions";
-        actions.innerHTML = `
-          <button class="mini-tool-btn tts-btn" onclick="yanitiSesliOku(this, ${idx})">🔊 Dinle</button>
-          <button class="mini-tool-btn" onclick="yanitiKopyala(this, ${idx})">📋 Kopyala</button>
-          ${m.ragUsed ? `<span class="rag-badge">📦 Bilgi Paketi: ${escapeHtml(m.ragUsed)}</span>` : ""}
-        `;
-        wrap.appendChild(actions);
-      }
-      box.appendChild(wrap);
-    });
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function sablonKullan(metin) {
-    const input = document.getElementById("promptInput");
-    input.value = metin;
-    input.focus();
-  }
+  function kaydet() { localStorage.setItem("offline_ai_chats", JSON.stringify(sohbetler)); gecmisiCiz(); }
 
   function gorselSecildi(e) {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
+    if (seciliModel === "gemma2:9b") selectOption("model", "gemma3:4b", "⚡ Gemma 3 4B", document.querySelector("#modelDropdown .dropdown-option"));
     const reader = new FileReader();
-    reader.onload = () => { seciliGorselBase64 = reader.result.split(",")[1]; seciliGorselAd = file.name; onizlemeGuncelle(); };
-    reader.readAsDataURL(file);
-    e.target.value = "";
+    reader.onload = () => { seciliGorselAd = file.name; seciliGorselBase64 = reader.result.split(",")[1]; onizlemeGuncelle(); };
+    reader.readAsDataURL(file); e.target.value = "";
   }
   function belgeSecildi(e) {
-    const file = e.target.files[0];
-    if (!file) return;
+    const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => { seciliBelgeIcerik = reader.result; seciliBelgeAd = file.name; onizlemeGuncelle(); };
-    reader.readAsText(file, "UTF-8");
-    e.target.value = "";
+    reader.onload = () => { seciliBelgeAd = file.name; seciliBelgeIcerik = reader.result.slice(0, 15000); onizlemeGuncelle(); };
+    reader.readAsText(file); e.target.value = "";
   }
   function onizlemeGuncelle() {
-    const bar = document.getElementById("previewBar");
-    bar.innerHTML = "";
-    if (seciliGorselAd) bar.innerHTML += `<div class="preview-chip">📷 ${escapeHtml(seciliGorselAd)} <button onclick="gorselKaldir()">✕</button></div>`;
-    if (seciliBelgeAd) bar.innerHTML += `<div class="preview-chip">📄 ${escapeHtml(seciliBelgeAd)} <button onclick="belgeKaldir()">✕</button></div>`;
+    const bar = document.getElementById("previewBar"); bar.innerHTML = "";
+    if (seciliGorselAd) bar.innerHTML += `<div class="preview-chip">📷 ${escapeHtml(seciliGorselAd)} <button onclick="seciliGorselAd=null;seciliGorselBase64=null;onizlemeGuncelle()">✕</button></div>`;
+    if (seciliBelgeAd) bar.innerHTML += `<div class="preview-chip">📄 ${escapeHtml(seciliBelgeAd)} <button onclick="seciliBelgeAd=null;seciliBelgeIcerik=null;onizlemeGuncelle()">✕</button></div>`;
   }
-  function gorselKaldir() { seciliGorselBase64 = null; seciliGorselAd = null; onizlemeGuncelle(); }
-  function belgeKaldir() { seciliBelgeIcerik = null; seciliBelgeAd = null; onizlemeGuncelle(); }
 
-  function tusKontrol(e) {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      if (uretiliyor) { uretimiDurdur(); setTimeout(() => mesajGonder(), 60); }
-      else mesajGonder();
+  function baloncukEkle(role, text, imgBase64 = null, docName = null, msgIndex = null, ragSource = null, genImageUrl = null) {
+    const chatBox = document.getElementById("chatBox");
+    const welcome = chatBox.querySelector(".welcome-screen"); if (welcome) welcome.remove();
+    const wrap = document.createElement("div"); wrap.className = "msg-wrap " + role;
+    const div = document.createElement("div"); div.className = "msg " + role;
+    if (imgBase64) { const img = document.createElement("img"); img.className = "user-upload"; img.src = "data:image/jpeg;base64," + imgBase64; div.appendChild(img); }
+    if (docName) { const badge = document.createElement("div"); badge.className = "msg-attachment"; badge.textContent = "📄 Ekli Dosya: " + docName; div.appendChild(badge); }
+    const contentDiv = document.createElement("div"); contentDiv.className = "msg-content";
+    if (role === "ai") contentDiv.innerHTML = markdownCevir(text); else contentDiv.textContent = text;
+    div.appendChild(contentDiv);
+
+    if (genImageUrl) {
+      const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
+      imgBox.innerHTML = `<img src="${genImageUrl}" alt="Yapay Zeka Görseli"><div class="gen-image-footer"><span>🎨 Yapay Zeka Stüdyo</span><a href="${genImageUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+      div.appendChild(imgBox);
     }
+
+    wrap.appendChild(div);
+    if (role === "ai") {
+      const actions = document.createElement("div"); actions.className = "msg-actions";
+      actions.innerHTML = `<button class="mini-tool-btn tts-btn" onclick="yanitiSesliOku(this, ${msgIndex})">🔊 Dinle</button><button class="mini-tool-btn" onclick="yanitiKopyala(this, ${msgIndex})">📋 Kopyala</button>${ragSource ? `<span class="rag-badge">📦 Bilgi Paketi: ${escapeHtml(ragSource)}</span>` : ''}`;
+      wrap.appendChild(actions);
+    }
+    chatBox.appendChild(wrap); chatBox.scrollTop = chatBox.scrollHeight;
+    return { contentDiv, div, wrap };
   }
-  function aksiyonButonu() {
-    if (uretiliyor) uretimiDurdur();
-    else mesajGonder();
-  }
-  function uretimiDurdur() {
-    if (aktifController) { aktifController.abort(); aktifController = null; }
-    uretiliyor = false;
-    butonDurumGuncelle(false);
-    kaydet();
-    mesajlariCiz();
-  }
-  function butonDurumGuncelle(durum) {
-    const btn = document.getElementById("sendBtn");
-    if (durum) { btn.textContent = "⏹ Durdur"; btn.classList.add("stop-mode"); }
+
+  function tusKontrol(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); aksiyonButonu(); } }
+  function aksiyonButonu() { if (uretiliyor) uretimiDurdur(); else mesajGonder(); }
+  function uretimiDurdur() { if (aktifController) { aktifController.abort(); aktifController = null; } butonDurumuAyarla(false); }
+  function butonDurumuAyarla(calisiyor) {
+    uretiliyor = calisiyor; const btn = document.getElementById("sendBtn");
+    if (calisiyor) { btn.textContent = "⏹ Durdur"; btn.classList.add("stop-mode"); }
     else { btn.textContent = "Gönder"; btn.classList.remove("stop-mode"); }
   }
 
   async function mesajGonder() {
-    if (uretiliyor) uretimiDurdur();
     const input = document.getElementById("promptInput");
     const metin = input.value.trim();
-    if (!metin && !seciliGorselBase64 && !seciliBelgeIcerik) return;
+    if ((!metin && !seciliGorselBase64 && !seciliBelgeIcerik) || uretiliyor) return;
 
     const aktif = sohbetler.find(s => s.id === aktifSohbetId);
-    let modeleGidecekMetin = metin;
-    if (seciliBelgeIcerik) {
-      modeleGidecekMetin = `[EKLİ BELGE: ${seciliBelgeAd}]\n\`\`\`\n${seciliBelgeIcerik.slice(0, 25000)}\n\`\`\`\n\nKullanıcı Talebi: ${metin || "Bu belgeyi analiz et ve özetle."}`;
-    }
+    if (aktif.mesajlar.length === 0) aktif.baslik = (metin || seciliBelgeAd || "Görsel Analizi").slice(0, 28);
 
-    // Hazır Bilgi Paketi (RAG) Taraması
+    const gorselB64 = seciliGorselBase64, belgeIcerik = seciliBelgeIcerik, belgeAd = seciliBelgeAd;
+    const gorselCizilsinMi = gorselUretimAktif && navigator.onLine && metin.length > 0;
+
+    aktif.mesajlar.push({ role: "user", content: metin, image: gorselB64, docName: belgeAd });
+    baloncukEkle("user", metin, gorselB64, belgeAd);
+    xpGuncelle(10);
+
+    input.value = ""; seciliGorselBase64 = null; seciliGorselAd = null; seciliBelgeIcerik = null; seciliBelgeAd = null;
+    onizlemeGuncelle(); butonDurumuAyarla(true);
+
     const eslesenBilgi = ilgiliBilgiBul(metin);
+    let sistemKomutu = PERSONA_PROMPTS[seciliPersona];
+    if (kisiselHafiza) sistemKomutu += `\n\n[KULLANICI HAKKINDA KALICI HAFIZA]:\n${kisiselHafiza}`;
+    if (eslesenBilgi) sistemKomutu += `\n\n[GÜNCEL HAZIR BİLGİ PAKETİ]:\nBaşlık: ${eslesenBilgi.baslik}\nBilgi: ${eslesenBilgi.icerik}\nYanıtında bu güncel bilgiyi temel al.`;
 
-    const kullaniciMesaji = {
-      role: "user",
-      content: modeleGidecekMetin,
-      displayContent: metin || (seciliBelgeAd ? `${seciliBelgeAd} belgesini incele.` : "Bu görseli analiz et."),
-      docName: seciliBelgeAd,
-      imagePreview: seciliGorselBase64 ? `data:image/jpeg;base64,${seciliGorselBase64}` : null,
-      images: seciliGorselBase64 ? [seciliGorselBase64] : undefined
-    };
+    const apiMesajlari = [{ role: "system", content: sistemKomutu }];
+    aktif.mesajlar.forEach((m, i) => {
+      let icerik = m.content;
+      if (i === aktif.mesajlar.length - 1 && belgeIcerik) icerik = `Ekli dosya (${belgeAd}) içeriği:\n"""\n${belgeIcerik}\n"""\n\nSoru: ${metin || "Bu dosyayı özetle ve analiz et."}`;
+      const msgObj = { role: m.role === "ai" ? "assistant" : "user", content: icerik };
+      if (m.image) msgObj.images = [m.image];
+      apiMesajlari.push(msgObj);
+    });
 
-    if (aktif.mesajlar.length === 0) {
-      aktif.baslik = (metin || seciliBelgeAd || "Görsel Analizi").slice(0, 28);
-    }
-
-    aktif.mesajlar.push(kullaniciMesaji);
-    input.value = "";
-    gorselKaldir();
-    belgeKaldir();
-    gecmisiCiz();
-    mesajlariCiz();
-
-    const aiMesaj = { role: "assistant", content: "", ragUsed: eslesenBilgi ? eslesenBilgi.baslik : null };
-    aktif.mesajlar.push(aiMesaj);
-    mesajlariCiz();
-
-    const box = document.getElementById("chatBox");
-    const sonBalon = box.lastElementChild.querySelector(".msg");
-
+    const yeniAiIndeks = aktif.mesajlar.length;
+    const aiElemanlar = baloncukEkle("ai", "⏳ Düşünüyor...", null, null, yeniAiIndeks, eslesenBilgi ? eslesenBilgi.baslik : null);
+    let tamYanit = "";
     aktifController = new AbortController();
-    uretiliyor = true;
-    butonDurumGuncelle(true);
-
-    // Sistem İstemine Kişisel Hafıza ve Eşleşen Bilgi Paketi Enjeksiyonu
-    let sistemIstemi = PERSONA_PROMPTS[seciliPersona];
-    if (kisiselHafiza) {
-      sistemIstemi += `\n\n[KULLANICININ KİŞİSEL HAFIZA VE TERCİH PROFİLİ]:\n${kisiselHafiza}`;
-    }
-    if (eslesenBilgi) {
-      sistemIstemi += `\n\n[HAZIR BİLGİ PAKETİ KAYDI - ${eslesenBilgi.baslik}]:\n${eslesenBilgi.icerik}\n(Yanıt verirken bu güncel kayıttaki bilgileri dikkate al.)`;
-    }
-
-    const apiMesajlari = [
-      { role: "system", content: sistemIstemi },
-      ...aktif.mesajlar.slice(0, -1).map(m => {
-        const obj = { role: m.role, content: m.content };
-        if (m.images) obj.images = m.images;
-        return obj;
-      })
-    ];
 
     try {
       const response = await fetch(OLLAMA_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ model: seciliModel, messages: apiMesajlari, stream: true }),
         signal: aktifController.signal
       });
-
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-
       while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const satirlar = decoder.decode(value, { stream: true }).split("\n");
-        for (const satir of satirlar) {
-          if (!satir.trim()) continue;
+        const { done, value } = await reader.read(); if (done) break;
+        const lines = decoder.decode(value, { stream: true }).split("\n");
+        for (const line of lines) {
+          if (!line.trim()) continue;
           try {
-            const json = JSON.parse(satir);
+            const json = JSON.parse(line);
             if (json.message && json.message.content) {
-              aiMesaj.content += json.message.content;
-              sonBalon.innerHTML = markdownCevir(aiMesaj.content);
-              box.scrollTop = box.scrollHeight;
+              tamYanit += json.message.content;
+              aiElemanlar.contentDiv.innerHTML = markdownCevir(tamYanit);
+              document.getElementById("chatBox").scrollTop = document.getElementById("chatBox").scrollHeight;
             }
           } catch {}
         }
       }
     } catch (err) {
-      if (err.name === "AbortError") {
-        aiMesaj.content += "\n\n[⏹ Yanıt kullanıcı tarafından durduruldu]";
-      } else {
-        aiMesaj.content = "⚠️ Yapay zeka motoruna bağlanılamadı. Lütfen arka plan motorunun açık olduğundan emin olun.";
-      }
+      if (err.name === "AbortError") tamYanit += "\n\n*(Durduruldu)*";
+      else tamYanit = "⚠️ Yerel yapay zeka servisi başlatılıyor. 5 saniye bekleyip tekrar Gönder'e basın.";
+      aiElemanlar.contentDiv.innerHTML = markdownCevir(tamYanit);
     }
 
-    uretiliyor = false;
-    aktifController = null;
-    butonDurumGuncelle(false);
-    kaydet();
-    mesajlariCiz();
+    let uretilenGorselUrl = null;
+    if (gorselCizilsinMi) {
+      const skeleton = document.createElement("div");
+      skeleton.className = "img-loading-skeleton";
+      skeleton.textContent = "🎨 Seçili sanat stilinde görsel çiziliyor...";
+      aiElemanlar.div.appendChild(skeleton);
+      const enPrompt = await ingilizcePromptUret(metin);
+      uretilenGorselUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enPrompt)}?width=768&height=512&nologo=true&seed=${Date.now()}`;
+      skeleton.remove();
+      const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
+      imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Yapay Zeka Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+      aiElemanlar.div.appendChild(imgBox);
+      xpGuncelle(20);
+    }
+
+    aktif.mesajlar.push({ role: "ai", content: tamYanit, ragSource: eslesenBilgi ? eslesenBilgi.baslik : null, genImageUrl: uretilenGorselUrl });
+    kaydet(); butonDurumuAyarla(false); aktifController = null;
+    if (canliGorusmeAktif) yanitiSesliOku(null, yeniAiIndeks, true);
   }
 
-  function sohbetiIndir() {
-    const aktif = sohbetler.find(s => s.id === aktifSohbetId);
-    if (!aktif || aktif.mesajlar.length === 0) { alert("İndirilecek aktif bir sohbet bulunamadı."); return; }
-    let metin = `İNTERNET ELİNDE - SOHBET KAYDI\nGeliştirici: Yavuz Akça | Tarih: ${new Date().toLocaleString("tr-TR")}\n==================================================\n\n`;
-    aktif.mesajlar.forEach(m => {
-      const kim = m.role === "user" ? "KULLANICI" : "YAPAY ZEKA";
-      metin += `[${kim}]:\n${m.displayContent || m.content}\n\n--------------------------------------------------\n\n`;
-    });
-    const blob = new Blob([metin], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${aktif.baslik.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ ]/g, "_")}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
+  function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   // ==================== 6 MİNİ OYUN MOTORU ====================
-  let aktifOyunInterval = null;
-  let aktifKeyHandler = null;
-
-  function oyunModalAc() { document.getElementById("gamesModal").style.display = "flex"; oyunMenuyeDon(); }
+  let activeGameInterval = null, activeKeyHandler = null;
+  function oyunModalAc() { document.getElementById("gamesModal").style.display = "flex"; oyunMenuyeDon(); xpGuncelle(15); }
   function oyunModalKapat() { oyunTemizle(); document.getElementById("gamesModal").style.display = "none"; }
-  function oyunTemizle() {
-    if (aktifOyunInterval) { clearInterval(aktifOyunInterval); aktifOyunInterval = null; }
-    if (aktifKeyHandler) { document.removeEventListener("keydown", aktifKeyHandler); aktifKeyHandler = null; }
-  }
-  function oyunMenuyeDon() {
-    oyunTemizle();
-    document.getElementById("modalTitle").textContent = "🎮 Çevrimdışı Oyun Merkezi (6 Oyun)";
-    document.getElementById("gameMenu").style.display = "grid";
-    document.getElementById("gameStage").style.display = "none";
-    document.getElementById("gameContainer").innerHTML = "";
-  }
-
+  function oyunMenuyeDon() { oyunTemizle(); document.getElementById("gameStage").style.display = "none"; document.getElementById("gameMenu").style.display = "grid"; }
+  function oyunTemizle() { if (activeGameInterval) { clearInterval(activeGameInterval); activeGameInterval = null; } if (activeKeyHandler) { window.removeEventListener("keydown", activeKeyHandler); activeKeyHandler = null; } document.getElementById("gameContainer").innerHTML = ""; }
   function oyunBaslat(tur) {
-    oyunTemizle();
-    document.getElementById("gameMenu").style.display = "none";
-    document.getElementById("gameStage").style.display = "flex";
-    const cont = document.getElementById("gameContainer");
-    const status = document.getElementById("gameStatus");
-    cont.innerHTML = "";
-
-    if (tur === "snake") {
-      document.getElementById("modalTitle").textContent = "🐍 Neon Yılan (Yön Tuşları)";
-      const cv = document.createElement("canvas");
-      cv.width = 360; cv.height = 360; cv.className = "game-canvas";
-      cont.appendChild(cv);
-      const ctx = cv.getContext("2d");
-      let snake = [{x:180,y:180}], dx = 20, dy = 0, skor = 0;
-      let food = {x: 100, y: 100};
-      status.textContent = "Skor: 0";
-      aktifKeyHandler = (e) => {
-        if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) e.preventDefault();
-        if (e.key === "ArrowUp" && dy === 0) { dx = 0; dy = -20; }
-        if (e.key === "ArrowDown" && dy === 0) { dx = 0; dy = 20; }
-        if (e.key === "ArrowLeft" && dx === 0) { dx = -20; dy = 0; }
-        if (e.key === "ArrowRight" && dx === 0) { dx = 20; dy = 0; }
-      };
-      document.addEventListener("keydown", aktifKeyHandler);
-      aktifOyunInterval = setInterval(() => {
-        const head = {x: snake[0].x + dx, y: snake[0].y + dy};
-        if (head.x < 0 || head.x >= 360 || head.y < 0 || head.y >= 360 || snake.some(s => s.x === head.x && s.y === head.y)) {
-          status.textContent = `Oyun Bitti! Skor: ${skor}`; clearInterval(aktifOyunInterval); return;
-        }
-        snake.unshift(head);
-        if (head.x === food.x && head.y === food.y) {
-          skor += 10; status.textContent = "Skor: " + skor;
-          food = {x: Math.floor(Math.random()*18)*20, y: Math.floor(Math.random()*18)*20};
-        } else snake.pop();
-        ctx.fillStyle = "#090d16"; ctx.fillRect(0,0,360,360);
-        ctx.fillStyle = "#ef4444"; ctx.fillRect(food.x+2, food.y+2, 16, 16);
-        ctx.fillStyle = "#10b981"; snake.forEach(s => ctx.fillRect(s.x+1, s.y+1, 18, 18));
-      }, 110);
-    }
-    else if (tur === "ttt") {
-      document.getElementById("modalTitle").textContent = "❌⭕ Yapay Zeka XOX";
-      let board = Array(9).fill(""), bitti = false;
-      status.textContent = "Sıra Sende (X)";
-      const grid = document.createElement("div"); grid.className = "ttt-grid";
-      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      const kontrol = (b, p) => wins.some(w => w.every(i => b[i] === p));
-      const ciz = () => {
-        grid.innerHTML = "";
-        board.forEach((v, i) => {
-          const btn = document.createElement("button"); btn.className = "ttt-cell"; btn.textContent = v;
-          btn.style.color = v === "X" ? "#3b82f6" : "#ef4444";
-          btn.onclick = () => {
-            if (v || bitti) return;
-            board[i] = "X";
-            if (kontrol(board, "X")) { status.textContent = "🎉 Kazandın!"; bitti = true; ciz(); return; }
-            if (!board.includes("")) { status.textContent = "🤝 Berabere!"; bitti = true; ciz(); return; }
-            const bos = board.map((val, idx) => val === "" ? idx : null).filter(x => x !== null);
-            board[bos[Math.floor(Math.random() * bos.length)]] = "O";
-            if (kontrol(board, "O")) { status.textContent = "🤖 Yapay Zeka Kazandı!"; bitti = true; }
-            ciz();
-          };
-          grid.appendChild(btn);
-        });
-      };
-      ciz(); cont.appendChild(grid);
-    }
-    else if (tur === "breakout") {
-      document.getElementById("modalTitle").textContent = "🧱 Blok Kırma (Fareyi Hareket Ettir)";
-      const cv = document.createElement("canvas"); cv.width = 420; cv.height = 320; cv.className = "game-canvas";
-      cont.appendChild(cv);
-      const ctx = cv.getContext("2d");
-      let x = 210, y = 260, dx = 3, dy = -3, paddleX = 170, skor = 0;
-      const bricks = [];
-      for(let c=0; c<6; c++) for(let r=0; r<4; r++) bricks.push({x: c*66+15, y: r*24+25, s:1});
-      status.textContent = "Skor: 0";
-      cv.onmousemove = (e) => {
-        const rect = cv.getBoundingClientRect();
-        paddleX = Math.max(0, Math.min(340, e.clientX - rect.left - 40));
-      };
-      aktifOyunInterval = setInterval(() => {
-        ctx.fillStyle = "#090d16"; ctx.fillRect(0,0,420,320);
-        bricks.forEach(b => {
-          if(b.s) {
-            ctx.fillStyle = "#3b82f6"; ctx.fillRect(b.x, b.y, 58, 16);
-            if(x > b.x && x < b.x+58 && y > b.y && y < b.y+16) { dy = -dy; b.s = 0; skor += 10; status.textContent = "Skor: " + skor; }
-          }
-        });
-        ctx.fillStyle = "#10b981"; ctx.fillRect(paddleX, 300, 80, 10);
-        ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI*2); ctx.fillStyle = "#f8fafc"; ctx.fill();
-        if(x+dx > 413 || x+dx < 7) dx = -dx;
-        if(y+dy < 7) dy = -dy;
-        else if(y+dy > 295) {
-          if(x > paddleX && x < paddleX+80) dy = -dy;
-          else { status.textContent = "Top Düştü! Skor: " + skor; clearInterval(aktifOyunInterval); }
-        }
-        x += dx; y += dy;
-      }, 16);
-    }
-    else if (tur === "memory") {
-      document.getElementById("modalTitle").textContent = "🧠 Hafıza Kartları";
-      const ikonlar = ["🚀","⚡","🔥","💎","🎯","🛸","🍀","🎲"];
-      let kartlar = [...ikonlar, ...ikonlar].sort(() => Math.random() - 0.5);
-      let acik = [], eslesen = 0, hamle = 0;
-      status.textContent = "Hamle: 0";
-      const grid = document.createElement("div"); grid.className = "mem-grid";
-      kartlar.forEach((ikon) => {
-        const c = document.createElement("div"); c.className = "mem-card"; c.textContent = "?";
-        c.onclick = () => {
-          if (acik.length === 2 || c.classList.contains("open")) return;
-          c.classList.add("open"); c.textContent = ikon; acik.push({c, ikon});
-          if (acik.length === 2) {
-            hamle++; status.textContent = "Hamle: " + hamle;
-            if (acik[0].ikon === acik[1].ikon) {
-              eslesen += 2; acik = [];
-              if (eslesen === 16) status.textContent = `🎉 Tebrikler! ${hamle} hamlede tamamlandı!`;
-            } else {
-              setTimeout(() => { acik.forEach(x => { x.c.classList.remove("open"); x.c.textContent = "?"; }); acik = []; }, 650);
-            }
-          }
+    oyunTemizle(); document.getElementById("gameMenu").style.display = "none"; document.getElementById("gameStage").style.display = "flex";
+    if (tur === "snake") baslatSnake(); else if (tur === "ttt") baslatTTT(); else if (tur === "breakout") baslatBreakout();
+    else if (tur === "memory") baslatMemory(); else if (tur === "g2048") baslat2048(); else if (tur === "reflex") baslatReflex();
+  }
+  function baslatSnake() {
+    const c = document.createElement("canvas"); c.width = 340; c.height = 340; c.className = "game-canvas";
+    document.getElementById("gameContainer").appendChild(c);
+    const ctx = c.getContext("2d"); let snake = [{ x: 160, y: 160 }], dx = 20, dy = 0, food = { x: 80, y: 80 }, score = 0;
+    document.getElementById("gameStatus").textContent = "Skor: 0";
+    activeKeyHandler = (e) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) e.preventDefault();
+      if (e.key === "ArrowUp" && dy === 0) { dx = 0; dy = -20; }
+      if (e.key === "ArrowDown" && dy === 0) { dx = 0; dy = 20; }
+      if (e.key === "ArrowLeft" && dx === 0) { dx = -20; dy = 0; }
+      if (e.key === "ArrowRight" && dx === 0) { dx = 20; dy = 0; }
+    };
+    window.addEventListener("keydown", activeKeyHandler);
+    activeGameInterval = setInterval(() => {
+      const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+      if (head.x < 0 || head.x >= 340 || head.y < 0 || head.y >= 340 || snake.some(s => s.x === head.x && s.y === head.y)) {
+        clearInterval(activeGameInterval); document.getElementById("gameStatus").textContent = "Oyun Bitti! Skor: " + score; return;
+      }
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) { score += 10; document.getElementById("gameStatus").textContent = "Skor: " + score; food = { x: Math.floor(Math.random() * 17) * 20, y: Math.floor(Math.random() * 17) * 20 }; }
+      else snake.pop();
+      ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 340, 340);
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(food.x + 2, food.y + 2, 16, 16);
+      snake.forEach((s, i) => { ctx.fillStyle = i === 0 ? "#10b981" : "#34d399"; ctx.fillRect(s.x + 1, s.y + 1, 18, 18); });
+    }, 115);
+  }
+  function baslatTTT() {
+    let board = ["", "", "", "", "", "", "", "", ""], over = false;
+    document.getElementById("gameStatus").textContent = "Sıra Sende (X)";
+    const grid = document.createElement("div"); grid.className = "ttt-grid"; document.getElementById("gameContainer").appendChild(grid);
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const check = (p) => wins.some(w => w.every(i => board[i] === p));
+    const render = () => {
+      grid.innerHTML = "";
+      board.forEach((val, idx) => {
+        const cell = document.createElement("div"); cell.className = "ttt-cell"; cell.textContent = val; cell.style.color = val === "X" ? "#3b82f6" : "#f59e0b";
+        cell.onclick = () => {
+          if (over || board[idx]) return;
+          board[idx] = "X"; render();
+          if (check("X")) { over = true; document.getElementById("gameStatus").textContent = "🎉 Kazandın!"; return; }
+          if (!board.includes("")) { over = true; document.getElementById("gameStatus").textContent = "🤝 Berabere!"; return; }
+          const empty = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+          board[empty[Math.floor(Math.random() * empty.length)]] = "O"; render();
+          if (check("O")) { over = true; document.getElementById("gameStatus").textContent = "🤖 Yapay Zeka Kazandı!"; }
         };
-        grid.appendChild(c);
+        grid.appendChild(cell);
       });
-      cont.appendChild(grid);
-    }
-    else if (tur === "g2048") {
-      document.getElementById("modalTitle").textContent = "🔢 2048 Bulmaca (Yön Tuşları)";
-      let b = Array(16).fill(0);
-      const ekle = () => { const bos = b.map((v,i)=>v===0?i:null).filter(x=>x!==null); if(bos.length) b[bos[Math.floor(Math.random()*bos.length)]] = Math.random()<0.9?2:4; };
-      ekle(); ekle();
-      const grid = document.createElement("div"); grid.className = "g2048-grid";
-      const ciz = () => {
-        grid.innerHTML = "";
-        b.forEach(v => {
-          const d = document.createElement("div"); d.className = "g2048-cell"; d.textContent = v || "";
-          if(v) d.style.background = `hsl(${Math.log2(v)*28}, 70%, 42%)`, d.style.color = "#fff";
-          grid.appendChild(d);
-        });
-        status.textContent = "En Yüksek Blok: " + Math.max(...b);
-      };
-      const kaydir = (arr) => {
-        let f = arr.filter(x=>x);
-        for(let i=0; i<f.length-1; i++) if(f[i]===f[i+1]) { f[i]*=2; f[i+1]=0; }
-        f = f.filter(x=>x);
-        while(f.length<4) f.push(0);
-        return f;
-      };
-      aktifKeyHandler = (e) => {
-        if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) return;
-        e.preventDefault();
-        let eski = b.join(",");
-        for(let i=0; i<4; i++) {
-          if(e.key==="ArrowLeft") { let r = kaydir(b.slice(i*4,i*4+4)); b.splice(i*4,4,...r); }
-          if(e.key==="ArrowRight") { let r = kaydir(b.slice(i*4,i*4+4).reverse()).reverse(); b.splice(i*4,4,...r); }
-          if(e.key==="ArrowUp") { let c = kaydir([b[i],b[i+4],b[i+8],b[i+12]]); [0,4,8,12].forEach((o,idx)=>b[i+o]=c[idx]); }
-          if(e.key==="ArrowDown") { let c = kaydir([b[i],b[i+4],b[i+8],b[i+12]].reverse()).reverse(); [0,4,8,12].forEach((o,idx)=>b[i+o]=c[idx]); }
-        }
-        if(eski !== b.join(",")) { ekle(); ciz(); }
-      };
-      document.addEventListener("keydown", aktifKeyHandler);
-      ciz(); cont.appendChild(grid);
-    }
-    else if (tur === "reflex") {
-      document.getElementById("modalTitle").textContent = "⚡ Refleks & Hız Testi";
-      status.textContent = "Hazır olduğunda kutuya tıkla";
-      const box = document.createElement("div"); box.className = "reflex-box";
-      box.style.background = "#2563eb"; box.textContent = "Başlamak için Tıkla\n(Ekran YEŞİL olduğunda en hızlı şekilde bas!)";
-      let durum = "bekle", baslangic = 0, timer = null;
-      box.onclick = () => {
-        if (durum === "bekle" || durum === "sonuc") {
-          durum = "hazir"; box.style.background = "#dc2626"; box.textContent = "Kırmızı... Yeşil olmasını bekle!";
-          timer = setTimeout(() => {
-            durum = "yesil"; baslangic = performance.now();
-            box.style.background = "#16a34a"; box.textContent = "ŞİMDİ TIKLA!";
-          }, 1500 + Math.random()*2500);
-        } else if (durum === "hazir") {
-          clearTimeout(timer); durum = "sonuc"; box.style.background = "#d97706";
-          box.textContent = "Çok erken tıkladın! Tekrar denemek için tıkla.";
-        } else if (durum === "yesil") {
-          const ms = Math.round(performance.now() - baslangic);
-          durum = "sonuc"; box.style.background = "#2563eb";
-          status.textContent = `Son Skor: ${ms} ms`;
-          box.textContent = `⚡ Tepki Süren: ${ms} ms!\nTekrar denemek için tıkla.`;
+    };
+    render();
+  }
+  function baslatBreakout() {
+    const c = document.createElement("canvas"); c.width = 360; c.height = 300; c.className = "game-canvas"; document.getElementById("gameContainer").appendChild(c);
+    const ctx = c.getContext("2d"); let x = 180, y = 240, dx = 2.5, dy = -2.5, paddleX = 140, score = 0;
+    const bricks = []; for (let r = 0; r < 3; r++) for (let col = 0; col < 5; col++) bricks.push({ x: col * 68 + 14, y: r * 24 + 28, alive: true });
+    c.onmousemove = (e) => { const rect = c.getBoundingClientRect(); paddleX = Math.max(0, Math.min(280, e.clientX - rect.left - 40)); };
+    document.getElementById("gameStatus").textContent = "Skor: 0";
+    activeGameInterval = setInterval(() => {
+      ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 360, 300);
+      bricks.forEach(b => { if (b.alive) { ctx.fillStyle = "#8b5cf6"; ctx.fillRect(b.x, b.y, 60, 16); if (x > b.x && x < b.x + 60 && y > b.y && y < b.y + 16) { dy = -dy; b.alive = false; score += 10; document.getElementById("gameStatus").textContent = "Skor: " + score; } } });
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(paddleX, 280, 80, 10);
+      ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+      if (x + dx > 353 || x + dx < 7) dx = -dx;
+      if (y + dy < 7) dy = -dy;
+      else if (y + dy > 274) { if (x > paddleX && x < paddleX + 80) dy = -dy; else { clearInterval(activeGameInterval); document.getElementById("gameStatus").textContent = "Bitti! Skor: " + score; } }
+      x += dx; y += dy;
+    }, 16);
+  }
+  function baslatMemory() {
+    const icons = ["🚀","🚀","🧠","🧠","⚡","⚡","💎","💎","🔥","🔥","🎯","🎯","🛸","🛸","🎲","🎲"].sort(() => Math.random() - 0.5);
+    const grid = document.createElement("div"); grid.className = "mem-grid"; document.getElementById("gameContainer").appendChild(grid);
+    let openCards = [], matched = 0; document.getElementById("gameStatus").textContent = "Eşleşen: 0 / 8";
+    icons.forEach((icon) => {
+      const card = document.createElement("div"); card.className = "mem-card"; card.textContent = "?";
+      card.onclick = () => {
+        if (card.classList.contains("open") || openCards.length === 2) return;
+        card.classList.add("open"); card.textContent = icon; openCards.push({ card, icon });
+        if (openCards.length === 2) {
+          if (openCards[0].icon === openCards[1].icon) { matched++; document.getElementById("gameStatus").textContent = `Eşleşen: ${matched} / 8`; openCards = []; }
+          else { setTimeout(() => { openCards.forEach(o => { o.card.classList.remove("open"); o.card.textContent = "?"; }); openCards = []; }, 600); }
         }
       };
-      cont.appendChild(box);
-    }
+      grid.appendChild(card);
+    });
+  }
+  function baslat2048() {
+    let board = Array(16).fill(0);
+    const addTile = () => { const empty = board.map((v, i) => v === 0 ? i : null).filter(v => v !== null); if (empty.length) board[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4; };
+    addTile(); addTile();
+    const grid = document.createElement("div"); grid.className = "g2048-grid"; document.getElementById("gameContainer").appendChild(grid);
+    const draw = () => { grid.innerHTML = ""; board.forEach(v => { const cell = document.createElement("div"); cell.className = "g2048-cell"; cell.textContent = v || ""; if (v) cell.style.background = v >= 64 ? "#f59e0b" : "#3b82f6"; grid.appendChild(cell); }); document.getElementById("gameStatus").textContent = "En Yüksek: " + Math.max(...board); };
+    draw();
+    const slide = (row) => { let arr = row.filter(v => v); for (let i = 0; i < arr.length - 1; i++) if (arr[i] === arr[i + 1]) { arr[i] *= 2; arr[i + 1] = 0; } arr = arr.filter(v => v); while (arr.length < 4) arr.push(0); return arr; };
+    activeKeyHandler = (e) => {
+      if (!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) return;
+      e.preventDefault(); const old = board.toString();
+      if (e.key === "ArrowLeft") for (let r = 0; r < 4; r++) { const s = slide(board.slice(r * 4, r * 4 + 4)); for (let c = 0; c < 4; c++) board[r * 4 + c] = s[c]; }
+      if (e.key === "ArrowRight") for (let r = 0; r < 4; r++) { const s = slide(board.slice(r * 4, r * 4 + 4).reverse()).reverse(); for (let c = 0; c < 4; c++) board[r * 4 + c] = s[c]; }
+      if (e.key === "ArrowUp") for (let c = 0; c < 4; c++) { const s = slide([board[c], board[c + 4], board[c + 8], board[c + 12]]); for (let r = 0; r < 4; r++) board[r * 4 + c] = s[r]; }
+      if (e.key === "ArrowDown") for (let c = 0; c < 4; c++) { const s = slide([board[c], board[c + 4], board[c + 8], board[c + 12]].reverse()).reverse(); for (let r = 0; r < 4; r++) board[r * 4 + c] = s[r]; }
+      if (old !== board.toString()) { addTile(); draw(); }
+    };
+    window.addEventListener("keydown", activeKeyHandler);
+  }
+  function baslatReflex() {
+    const box = document.createElement("div"); box.className = "reflex-box"; box.style.background = "#dc2626"; box.textContent = "Kırmızı... Yeşil Olmasını Bekle!";
+    document.getElementById("gameContainer").appendChild(box); document.getElementById("gameStatus").textContent = "Hazırlan...";
+    let ready = false, startTime = 0;
+    const t = setTimeout(() => { ready = true; startTime = Date.now(); box.style.background = "#10b981"; box.textContent = "ŞİMDİ TIKLA!"; }, 1500 + Math.random() * 2500);
+    box.onclick = () => {
+      if (!ready) { clearTimeout(t); box.style.background = "#f59e0b"; box.textContent = "Çok Erken Tıkladın! Tekrar Dene."; }
+      else { const ms = Date.now() - startTime; box.style.background = "#3b82f6"; box.textContent = `⚡ Tepki Süren: ${ms} ms`; document.getElementById("gameStatus").textContent = `Sonuç: ${ms} ms`; ready = false; }
+    };
   }
 </script>
 </body>
