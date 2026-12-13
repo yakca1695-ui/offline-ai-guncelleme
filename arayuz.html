@@ -854,7 +854,7 @@ Mayıs, 130</textarea>
       btn.classList.add("active");
       btn.textContent = "🎨 Görsel: Açık";
       styleDrop.style.display = "block";
-      input.placeholder = "Çizilmesini istediğiniz sahneyi yazın... (Örn: arı, dağ evi, spor araba)";
+      input.placeholder = "Görselini görmek istediğiniz sahneyi yazın... (Örn: arı, dağ evi, spor araba)";
     } else {
       btn.classList.remove("active");
       btn.textContent = "🎨 Görsel: Kapalı";
@@ -863,26 +863,39 @@ Mayıs, 130</textarea>
     }
   }
 
-  async function ingilizceAnahtarUret(turkceMetin) {
+  async function wikimediaGorselBul(turkceMetin) {
     try {
-      const res = await fetch(OLLAMA_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: seciliModel,
-          messages: [
-            { role: "system", content: "Translate the user's Turkish words into 1 to 3 simple English nouns for image search (e.g. 'arı çiz' -> 'bee', 'ormanda ev' -> 'forest,cabin'). Output ONLY the English words separated by commas." },
-            { role: "user", content: turkceMetin }
-          ],
-          stream: false
-        })
-      });
+      let aramaTerimi = turkceMetin;
+      try {
+        const trRes = await fetch(OLLAMA_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: seciliModel,
+            messages: [
+              { role: "system", content: "Translate the Turkish subject into 1 or 2 English nouns (e.g. 'arı çiz' -> 'honey bee', 'dağ evi' -> 'mountain cabin'). Output ONLY the English words." },
+              { role: "user", content: turkceMetin }
+            ],
+            stream: false
+          })
+        });
+        const trData = await trRes.json();
+        if (trData?.message?.content) aramaTerimi = trData.message.content.replace(/[^a-zA-Z0-9 ]/g, "").trim();
+      } catch {}
+
+      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(aramaTerimi + " filetype:bitmap")}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=768&format=json&origin=*`;
+      const res = await fetch(apiUrl);
       const data = await res.json();
-      if (data && data.message && data.message.content) {
-        return data.message.content.replace(/[^a-zA-Z, ]/g, "").trim().replace(/\s+/g, ",");
+      const pages = data?.query?.pages;
+      if (pages) {
+        const list = Object.values(pages).filter(p => p.imageinfo && p.imageinfo[0]?.thumburl);
+        if (list.length > 0) {
+          const secilen = list[Math.floor(Math.random() * list.length)];
+          return secilen.imageinfo[0].thumburl;
+        }
       }
     } catch {}
-    return "nature";
+    return null;
   }
 
   let tanimaAktif = false, recognition = null;
@@ -1372,17 +1385,18 @@ Mayıs, 130</textarea>
     if (gorselCizilsinMi) {
       const skeleton = document.createElement("div");
       skeleton.className = "img-loading-skeleton";
-      skeleton.textContent = "🎨 Stüdyo görseli oluşturuluyor...";
+      skeleton.textContent = "🎨 Stüdyo görseli aranıyor...";
       aiElemanlar.div.appendChild(skeleton);
 
-      const anahtarKelimeler = await ingilizceAnahtarUret(metin);
-      uretilenGorselUrl = `https://loremflickr.com/768/512/${encodeURIComponent(anahtarKelimeler)}?lock=${Date.now() % 10000}`;
+      uretilenGorselUrl = await wikimediaGorselBul(metin);
 
       skeleton.remove();
-      const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-      imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
-      aiElemanlar.div.appendChild(imgBox);
-      xpGuncelle(20);
+      if (uretilenGorselUrl) {
+        const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
+        imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+        aiElemanlar.div.appendChild(imgBox);
+        xpGuncelle(20);
+      }
     }
 
     aktif.mesajlar.push({ role: "ai", content: tamYanit, ragSource: eslesenBilgi ? eslesenBilgi.baslik : null, genImageUrl: uretilenGorselUrl });
