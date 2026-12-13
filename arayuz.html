@@ -730,7 +730,6 @@ Mayıs, 130</textarea>
     else yeniSohbet();
   };
 
-  // ==================== XP & BAŞARIM ROZETLERİ ====================
   function xpGuncelle(eklenen) {
     kullaniciXp += eklenen;
     localStorage.setItem("offline_ai_xp", kullaniciXp);
@@ -759,7 +758,6 @@ Mayıs, 130</textarea>
     document.getElementById("badgeModal").style.display = "flex";
   }
 
-  // ==================== ARKADAŞLAR, %10 İNDİRİM & ÇOK OYUNCULU XOX ====================
   let mpTahta = ["", "", "", "", "", "", "", "", ""];
   let mpSira = "X";
 
@@ -783,11 +781,11 @@ Mayıs, 130</textarea>
     const kartVeri = { ad: takmaAd, kod: benimKodum, xp: kullaniciXp };
     const sifreli = "IE-KART-" + btoa(unescape(encodeURIComponent(JSON.stringify(kartVeri))));
     navigator.clipboard.writeText(sifreli);
-    alert("✅ Arkadaş Kartı Kodun kopyalandı! Arkadaşına gönderdiğinde seni listesine ekleyebilir.");
+    alert("✅ Arkadaş Kartı Kodun kopyalandı!");
   }
   function arkadasKartEkle() {
     const raw = document.getElementById("friendCodeInput").value.trim();
-    if (!raw.startsWith("IE-KART-")) return alert("⚠️ Geçersiz kart kodu! Kod 'IE-KART-' ile başlamalıdır.");
+    if (!raw.startsWith("IE-KART-")) return alert("⚠️ Geçersiz kart kodu!");
     try {
       const obj = JSON.parse(decodeURIComponent(escape(atob(raw.replace("IE-KART-", "")))));
       arkadaslar = arkadaslar.filter(a => a.kod !== obj.kod);
@@ -796,9 +794,7 @@ Mayıs, 130</textarea>
       document.getElementById("friendCodeInput").value = "";
       arkadasListesiCiz();
       xpGuncelle(15);
-    } catch {
-      alert("⚠️ Kart kodu okunamadı.");
-    }
+    } catch { alert("⚠️ Kart kodu okunamadı."); }
   }
   function arkadasListesiCiz() {
     const liste = [{ ad: takmaAd + " (Sen)", kod: benimKodum, xp: kullaniciXp }, ...arkadaslar].sort((a, b) => b.xp - a.xp);
@@ -824,7 +820,7 @@ Mayıs, 130</textarea>
         mpXoxCiz();
         const kod = "IE-HAMLE-" + btoa(JSON.stringify({ t: mpTahta, s: mpSira }));
         document.getElementById("mpMoveOut").value = kod;
-        document.getElementById("mpXoxStatus").textContent = `Hamle yapıldı! Şimdi kodu kopyalayıp arkadaşına at (Sıra: ${mpSira})`;
+        document.getElementById("mpXoxStatus").textContent = `Hamle yapıldı! Kodu arkadaşına at (Sıra: ${mpSira})`;
       };
       grid.appendChild(c);
     });
@@ -834,7 +830,7 @@ Mayıs, 130</textarea>
     const val = document.getElementById("mpMoveOut").value;
     if (!val) return alert("Önce tahtada bir hamle yapın.");
     navigator.clipboard.writeText(val);
-    alert("✅ Hamle kodu kopyalandı! Arkadaşına gönder.");
+    alert("✅ Hamle kodu kopyalandı!");
   }
   function mpHamleYukle() {
     const raw = document.getElementById("mpMoveIn").value.trim();
@@ -844,11 +840,10 @@ Mayıs, 130</textarea>
       mpTahta = data.t; mpSira = data.s;
       document.getElementById("mpMoveIn").value = "";
       mpXoxCiz();
-      document.getElementById("mpXoxStatus").textContent = `Arkadaşının hamlesi yüklendi! Sıra sende (${mpSira})`;
+      document.getElementById("mpXoxStatus").textContent = `Hamle yüklendi! Sıra sende (${mpSira})`;
     } catch { alert("⚠️ Hamle kodu çözülemedi."); }
   }
 
-  // ==================== GÖRSEL STÜDYO (6 SANAT STİLİ) ====================
   function gorselUretimDegistir() {
     gorselUretimAktif = !gorselUretimAktif;
     const btn = document.getElementById("imgGenToggleBtn");
@@ -859,7 +854,7 @@ Mayıs, 130</textarea>
       btn.classList.add("active");
       btn.textContent = "🎨 Görsel: Açık";
       styleDrop.style.display = "block";
-      input.placeholder = "Çizilmesini istediğiniz sahneyi yazın... (Seçili sanat stilinde üretilir)";
+      input.placeholder = "Çizilmesini istediğiniz sahneyi yazın... (Örn: arı, dağ evi, spor araba)";
     } else {
       btn.classList.remove("active");
       btn.textContent = "🎨 Görsel: Kapalı";
@@ -868,7 +863,7 @@ Mayıs, 130</textarea>
     }
   }
 
-  async function ingilizcePromptUret(turkceMetin) {
+  async function ingilizceAnahtarUret(turkceMetin) {
     try {
       const res = await fetch(OLLAMA_API, {
         method: "POST",
@@ -876,7 +871,7 @@ Mayıs, 130</textarea>
         body: JSON.stringify({
           model: seciliModel,
           messages: [
-            { role: "system", content: "Translate the user's Turkish image request into a vivid English image generation prompt (max 20 words). Output ONLY the English prompt." },
+            { role: "system", content: "Translate the user's Turkish words into 1 to 3 simple English nouns for image search (e.g. 'arı çiz' -> 'bee', 'ormanda ev' -> 'forest,cabin'). Output ONLY the English words separated by commas." },
             { role: "user", content: turkceMetin }
           ],
           stream: false
@@ -884,13 +879,12 @@ Mayıs, 130</textarea>
       });
       const data = await res.json();
       if (data && data.message && data.message.content) {
-        return data.message.content.replace(/["\n]/g, " ").trim() + ", " + seciliStil;
+        return data.message.content.replace(/[^a-zA-Z, ]/g, "").trim().replace(/\s+/g, ",");
       }
     } catch {}
-    return turkceMetin + ", " + seciliStil;
+    return "nature";
   }
 
-  // ==================== CANLI SESLİ GÖRÜŞME & DİKTE ====================
   let tanimaAktif = false, recognition = null;
   function canliGorusmeDegistir() {
     canliGorusmeAktif = !canliGorusmeAktif;
@@ -910,7 +904,7 @@ Mayıs, 130</textarea>
 
   function sesliSoruBaslat() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) return alert("Tarayıcınız sesli dikteyi desteklemiyor. Edge veya Chrome kullanın.");
+    if (!SpeechRec) return alert("Tarayıcınız sesli dikteyi desteklemiyor.");
     const micBtn = document.getElementById("micBtn");
     if (tanimaAktif && recognition) { recognition.stop(); return; }
     recognition = new SpeechRec();
@@ -947,16 +941,14 @@ Mayıs, 130</textarea>
     window.speechSynthesis.speak(utter);
   }
 
-  // ==================== RPG MACERA OYUNU ====================
   function rpgModalAc() { document.getElementById("rpgModal").style.display = "flex"; }
   function rpgBaslat(senaryo) {
     document.getElementById("rpgModal").style.display = "none";
     yeniSohbet();
-    document.getElementById("promptInput").value = `Sen bir interaktif RPG Oyun Yöneticisisin (Dungeon Master). Şu senaryoyu başlat, atmosferi betimle ve bana ne yapacağımı soran 3 seçenek (A, B, C) sun: ${senaryo}`;
+    document.getElementById("promptInput").value = `Sen bir interaktif RPG Oyun Yöneticisisin. Şu senaryoyu başlat, atmosferi betimle ve bana 3 seçenek (A, B, C) sun: ${senaryo}`;
     mesajGonder();
   }
 
-  // ==================== SYNTHESIZER & LO-FI MÜZİK ====================
   let audioCtx = null, lofiTimer = null, lofiCalisiyor = false;
   function synthModalAc() { document.getElementById("synthModal").style.display = "flex"; }
   function notaCal(freq, sure = 0.5, tip = "triangle") {
@@ -985,7 +977,6 @@ Mayıs, 130</textarea>
     }
   }
 
-  // ==================== VERİ & GRAFİK STÜDYOSU ====================
   function grafikModalAc() { document.getElementById("chartModal").style.display = "flex"; grafikCiz("bar"); }
   function grafikCiz(tip) {
     const canvas = document.getElementById("studioChartCanvas");
@@ -1027,7 +1018,6 @@ Mayıs, 130</textarea>
     a.click();
   }
 
-  // ==================== AKILLI SINAV & FLASHCARD ====================
   let kartlar = [], kartIndex = 0, kartArka = false;
   function sinavModalAc() { document.getElementById("quizModal").style.display = "flex"; }
   async function flashcardUret() {
@@ -1066,7 +1056,6 @@ Mayıs, 130</textarea>
   function flashcardCevir() { kartArka = !kartArka; flashcardGoster(); }
   function flashcardDegistir(yon) { kartIndex = (kartIndex + yon + kartlar.length) % kartlar.length; kartArka = false; flashcardGoster(); }
 
-  // ==================== AES-256 ŞİFRELİ GİZLİ KASA ====================
   function kasaModalAc() { document.getElementById("vaultModal").style.display = "flex"; }
   async function aesAnahtarTuret(parola) {
     const enc = new TextEncoder();
@@ -1095,7 +1084,6 @@ Mayıs, 130</textarea>
     } catch { alert("❌ Hatalı ana parola!"); }
   }
 
-  // ==================== POMODORO MERKEZİ ====================
   let pomoSaniye = 1500, pomoTimer = null, pomoAktif = false;
   function pomodoroModalAc() { document.getElementById("pomoModal").style.display = "flex"; }
   function pomoSifirla(dk) { clearInterval(pomoTimer); pomoAktif = false; pomoSaniye = dk * 60; document.getElementById("pomoStartBtn").textContent = "▶️ Başlat"; pomoEkranGuncelle(); }
@@ -1116,7 +1104,6 @@ Mayıs, 130</textarea>
     }
   }
 
-  // ==================== PDF / WORD / TXT RAPOR ÇIKTISI ====================
   function raporModalAc() { document.getElementById("exportModal").style.display = "flex"; }
   function wordIndir() {
     const aktif = sohbetler.find(s => s.id === aktifSohbetId);
@@ -1137,7 +1124,6 @@ Mayıs, 130</textarea>
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${aktif.baslik || "sohbet"}.txt`; a.click();
   }
 
-  // ==================== RAG, HAFIZA, MARKDOWN & SOHBET MOTORU ====================
   async function bilgiPaketiSenkronizeEt(bildirim) {
     try {
       const res = await fetch(GITHUB_RAG_URL + "?t=" + Date.now());
@@ -1289,7 +1275,7 @@ Mayıs, 130</textarea>
 
     if (genImageUrl) {
       const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-      imgBox.innerHTML = `<img src="${genImageUrl}" alt="Yapay Zeka Görseli"><div class="gen-image-footer"><span>🎨 Yapay Zeka Stüdyo</span><a href="${genImageUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+      imgBox.innerHTML = `<img src="${genImageUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${genImageUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
       div.appendChild(imgBox);
     }
 
@@ -1334,11 +1320,15 @@ Mayıs, 130</textarea>
     let sistemKomutu = PERSONA_PROMPTS[seciliPersona];
     if (kisiselHafiza) sistemKomutu += `\n\n[KULLANICI HAKKINDA KALICI HAFIZA]:\n${kisiselHafiza}`;
     if (eslesenBilgi) sistemKomutu += `\n\n[GÜNCEL HAZIR BİLGİ PAKETİ]:\nBaşlık: ${eslesenBilgi.baslik}\nBilgi: ${eslesenBilgi.icerik}\nYanıtında bu güncel bilgiyi temel al.`;
+    if (gorselCizilsinMi) {
+      sistemKomutu = `Sen bir görsel stüdyo asistanısın. Kullanıcı senden bir görsel istedi. KESİNLİKLE ASCII sanat, karakter çizimi veya kod bloğu kullanma. Sadece kullanıcının istediği sahneyi 1-2 cümleyle Türkçe olarak betimle ve görselinin hemen aşağıda oluşturulduğunu söyle.`;
+    }
 
     const apiMesajlari = [{ role: "system", content: sistemKomutu }];
     aktif.mesajlar.forEach((m, i) => {
       let icerik = m.content;
       if (i === aktif.mesajlar.length - 1 && belgeIcerik) icerik = `Ekli dosya (${belgeAd}) içeriği:\n"""\n${belgeIcerik}\n"""\n\nSoru: ${metin || "Bu dosyayı özetle ve analiz et."}`;
+      if (i === aktif.mesajlar.length - 1 && gorselCizilsinMi) icerik = `Şu sahneyi sadece betimle (asla karakter çizimi yapma): ${metin}`;
       const msgObj = { role: m.role === "ai" ? "assistant" : "user", content: icerik };
       if (m.image) msgObj.images = [m.image];
       apiMesajlari.push(msgObj);
@@ -1382,13 +1372,15 @@ Mayıs, 130</textarea>
     if (gorselCizilsinMi) {
       const skeleton = document.createElement("div");
       skeleton.className = "img-loading-skeleton";
-      skeleton.textContent = "🎨 Seçili sanat stilinde görsel çiziliyor...";
+      skeleton.textContent = "🎨 Stüdyo görseli oluşturuluyor...";
       aiElemanlar.div.appendChild(skeleton);
-      const enPrompt = await ingilizcePromptUret(metin);
-      uretilenGorselUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enPrompt)}?width=768&height=512&nologo=true&seed=${Date.now()}`;
+
+      const anahtarKelimeler = await ingilizceAnahtarUret(metin);
+      uretilenGorselUrl = `https://loremflickr.com/768/512/${encodeURIComponent(anahtarKelimeler)}?lock=${Date.now() % 10000}`;
+
       skeleton.remove();
       const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-      imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Yapay Zeka Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+      imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
       aiElemanlar.div.appendChild(imgBox);
       xpGuncelle(20);
     }
@@ -1400,7 +1392,6 @@ Mayıs, 130</textarea>
 
   function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-  // ==================== 6 MİNİ OYUN MOTORU ====================
   let activeGameInterval = null, activeKeyHandler = null;
   function oyunModalAc() { document.getElementById("gamesModal").style.display = "flex"; oyunMenuyeDon(); xpGuncelle(15); }
   function oyunModalKapat() { oyunTemizle(); document.getElementById("gamesModal").style.display = "none"; }
