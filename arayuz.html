@@ -45,7 +45,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; transition: background 0.25s, color 0.25s; }
 
-  /* Sol Menü */
   .sidebar { width: 280px; background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px; transition: background 0.25s; }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .brand-logo { width: 36px; height: 36px; object-fit: contain; filter: var(--logo-filter); }
@@ -54,7 +53,6 @@
   .version-badge { background: #10b981; color: #064e3b; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
   .brand-sub { font-size: 11px; color: var(--text-muted); }
 
-  /* Seviye & Rozet Kartı */
   .xp-card { background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 9px; cursor: pointer; transition: 0.2s; }
   .xp-card:hover { border-color: var(--accent); }
   .xp-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; margin-bottom: 5px; }
@@ -82,13 +80,11 @@
   .dev-credit { font-size: 12px; font-weight: 700; color: var(--text-main); }
   .offline-note { font-size: 10.5px; color: var(--text-muted); }
 
-  /* Ana Ekran ve Üst Bar */
   .main { flex: 1; display: flex; flex-direction: column; height: 100vh; }
   .live-call-banner { background: linear-gradient(135deg, #065f46, #047857); color: #ecfdf5; padding: 9px 18px; display: none; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; border-bottom: 1px solid #10b981; }
   .topbar { background: var(--bg-sidebar); border-bottom: 1px solid var(--border); padding: 9px 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
   .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-  /* Modern Özel Açılır Menüler */
   .custom-dropdown { position: relative; user-select: none; }
   .dropdown-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
   .dropdown-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
@@ -102,7 +98,6 @@
   .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
   @keyframes fadeDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Görsel Stüdyo Anahtarı */
   .img-gen-group { display: flex; align-items: center; gap: 4px; }
   .img-gen-toggle { background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px; }
   .img-gen-toggle:hover { border-color: var(--accent); color: var(--text-main); }
@@ -115,7 +110,6 @@
   .rpg-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; border: none; font-weight: 600; }
   .call-btn.live { background: #10b981; color: #064e3b; border-color: #10b981; font-weight: 700; }
 
-  /* Sohbet Alanı */
   .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
   .welcome-screen { margin: auto; max-width: 740px; text-align: center; }
   .welcome-screen h2 { font-size: 24px; margin-bottom: 8px; }
@@ -134,15 +128,13 @@
   .msg.user { background: var(--user-msg); color: #ffffff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
   .msg.ai { background: var(--ai-msg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
 
-  /* Üretilen Görsel Kutusu */
   .gen-image-box { margin-top: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 10px; display: inline-flex; flex-direction: column; gap: 8px; max-width: 440px; }
   .gen-image-box img { width: 100%; max-width: 420px; border-radius: 10px; display: block; object-fit: cover; }
-  .gen-image-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); }
+  .gen-image-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); gap: 8px; }
   .dl-img-btn { background: var(--accent); color: #ffffff; border: none; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; }
   .img-loading-skeleton { width: 310px; height: 200px; border-radius: 12px; background: linear-gradient(90deg, var(--bg-main) 25%, var(--bg-hover) 50%, var(--bg-main) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; display: flex; align-items: center; justify-content: center; font-size: 12.5px; color: var(--text-muted); margin-top: 10px; border: 1px solid var(--border); }
   @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-  /* Markdown & Kod Blokları */
   .msg.ai h1, .msg.ai h2, .msg.ai h3 { margin: 10px 0 6px; font-weight: 700; color: var(--accent); }
   .msg.ai h1 { font-size: 18px; } .msg.ai h2 { font-size: 16px; } .msg.ai h3 { font-size: 15px; }
   .msg.ai p { margin-bottom: 8px; } .msg.ai p:last-child { margin-bottom: 0; }
@@ -161,7 +153,6 @@
   .msg-attachment { font-size: 12px; background: rgba(0,0,0,0.2); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; display: inline-block; }
   .msg img.user-upload { max-width: 260px; border-radius: 10px; display: block; margin-bottom: 8px; }
 
-  /* Alt Giriş Alanı */
   .input-area { background: var(--bg-sidebar); border-top: 1px solid var(--border); padding: 12px 18px; }
   .preview-bar { display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; max-width: 1000px; margin-left: auto; margin-right: auto; }
   .preview-chip { background: var(--bg-hover); padding: 6px 12px; border-radius: 10px; font-size: 12px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
@@ -176,7 +167,6 @@
   .send-btn:hover { background: var(--accent-hover); }
   .send-btn.stop-mode { background: #ef4444; }
 
-  /* Bildirim & Modallar */
   .update-toast { position: fixed; bottom: 80px; right: 20px; background: #065f46; border: 1px solid #10b981; color: #ecfdf5; padding: 13px 16px; border-radius: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); max-width: 350px; z-index: 999; display: none; }
   .update-toast h4 { font-size: 13.5px; margin-bottom: 4px; display: flex; justify-content: space-between; }
   .update-toast p { font-size: 12px; line-height: 1.4; }
@@ -190,7 +180,6 @@
   .modal-input { width: 100%; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; font-size: 13px; outline: none; }
   .modal-textarea { width: 100%; height: 115px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 11px; padding: 11px; font-size: 13px; resize: vertical; }
 
-  /* Özel Stiller: Piyano, Rozet, Oyunlar, Flashcard */
   .piano-keys { display: flex; gap: 4px; justify-content: center; margin: 8px 0; }
   .p-key { width: 40px; height: 120px; background: #f8fafc; color: #0f172a; border: 1px solid #94a3b8; border-radius: 0 0 8px 8px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; user-select: none; }
   .p-key:active { background: #3b82f6; color: #fff; }
@@ -218,7 +207,6 @@
 </head>
 <body>
 
-  <!-- Sol Menü -->
   <div class="sidebar">
     <div class="brand">
       <img id="brandLogoImg" class="brand-logo" alt="İnternet Elinde Logo">
@@ -228,7 +216,6 @@
       </div>
     </div>
 
-    <!-- Seviye & Rozet Kartı -->
     <div class="xp-card" onclick="rozetModalAc()" title="Başarım Rozetlerini ve Seviyeni Gör">
       <div class="xp-top">
         <span class="xp-rank" id="xpRankText">🏆 Seviye 1: Çırak Kaşif</span>
@@ -256,7 +243,6 @@
     </div>
   </div>
 
-  <!-- Ana İçerik -->
   <div class="main">
     <div class="live-call-banner" id="liveCallBanner">
       <span>📞 Canlı Sesli Görüşme Aktif — Konuşmanız bitince otomatik yanıtlanır ve okunur.</span>
@@ -265,7 +251,6 @@
 
     <div class="topbar">
       <div class="controls">
-        <!-- Model Seçici -->
         <div class="custom-dropdown" id="modelDropdown">
           <button class="dropdown-btn" onclick="toggleDropdown('modelDropdown')">
             <span id="modelLabel">⚡ Gemma 3 4B</span>
@@ -278,7 +263,6 @@
           </div>
         </div>
 
-        <!-- Uzmanlık Modu -->
         <div class="custom-dropdown" id="personaDropdown">
           <button class="dropdown-btn" onclick="toggleDropdown('personaDropdown')">
             <span id="personaLabel">🧠 Genel</span>
@@ -292,7 +276,6 @@
           </div>
         </div>
 
-        <!-- Tema Seçici -->
         <div class="custom-dropdown" id="themeDropdown">
           <button class="dropdown-btn" onclick="toggleDropdown('themeDropdown')">
             <span id="themeLabel">🎨 Tema</span>
@@ -308,7 +291,6 @@
           </div>
         </div>
 
-        <!-- Görsel Stüdyo Anahtarı + Stil -->
         <div class="img-gen-group">
           <button class="img-gen-toggle" id="imgGenToggleBtn" onclick="gorselUretimDegistir()">🎨 Görsel: Kapalı</button>
           <div class="custom-dropdown" id="styleDropdown" style="display:none;">
@@ -356,21 +338,18 @@
       </div>
     </div>
   </div>
-<!-- Güncelleme Bildirimi -->
+
   <div class="update-toast" id="updateToast">
     <h4><span>🎉 İnternet Elinde v1.4 Yüklendi!</span> <button onclick="bildirimiKapat()">✕</button></h4>
-    <p>Görsel Stüdyo, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa, Çok Oyunculu Oyun ve %10 Arkadaş İndirimi eklendi!</p>
+    <p>Yerel Görsel Üretimi (SD CLI), Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa ve Oyunlar hazır!</p>
   </div>
 
-  <!-- 1. Arkadaşlar, Çok Oyunculu Düello & %10 İndirim Modalı -->
   <div class="modal-overlay" id="friendModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🌐 Arkadaş Ağı, Çok Oyunculu Oyun & %10 İndirim</h3>
         <button class="close-modal" onclick="document.getElementById('friendModal').style.display='none'">✕</button>
       </div>
-
-      <!-- %10 İndirim Kampanya Kartı -->
       <div class="promo-banner">
         <div style="font-weight:800; font-size:14px; color:#f59e0b; margin-bottom:4px;">🎁 Arkadaşını Getirene 1 Kereliğe Mahsus %10 İndirim!</div>
         <p style="font-size:12.5px; line-height:1.45; margin-bottom:8px;">Arkadaşına <strong>İnternet Elinde</strong> flash belleği aldıran mevcut kullanıcılara 1 kereliğe mahsus <strong>%10 indirim</strong> tanımlanır. Senin kişisel davet kodun:</p>
@@ -379,8 +358,6 @@
           <button class="action-btn" onclick="davetKoduKopyala()">📋 Davet Mesajını Kopyala</button>
         </div>
       </div>
-
-      <!-- Kendi Profil Kartın (Çevrimdışı / Çevrimiçi) -->
       <div style="background:var(--bg-main); border:1px solid var(--border); padding:12px; border-radius:12px;">
         <div style="font-size:13px; font-weight:700; margin-bottom:6px;">🪪 Senin Oyuncu & Arkadaş Kimliğin</div>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
@@ -389,15 +366,11 @@
         </div>
         <div style="font-size:11.5px; color:var(--text-muted);">İnternetsiz ortamda bile Kart Kodunu WhatsApp/USB ile arkadaşına atarak skorlarını ve rozetlerini kıyaslayabilirsin.</div>
       </div>
-
-      <!-- Arkadaş Kartı Ekle & Liderlik Tablosu -->
       <div style="display:flex; gap:8px;">
         <input type="text" id="friendCodeInput" class="modal-input" placeholder="Arkadaşının Kart Kodunu (IE-KART-...) buraya yapıştır...">
         <button class="new-chat-btn" style="width:auto; margin:0; padding:0 16px;" onclick="arkadasKartEkle()">+ Ekle</button>
       </div>
       <div id="friendsLeaderboard" style="max-height:170px; overflow-y:auto;"></div>
-
-      <!-- Çok Oyunculu Karşılıklı XOX Düellosu -->
       <div style="background:var(--bg-main); border:1px solid var(--accent); padding:12px; border-radius:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span style="font-weight:700; font-size:13.5px;">⚔️ Arkadaşınla Karşılıklı XOX Düellosu (Hamle Kodlu)</span>
@@ -419,14 +392,13 @@
     </div>
   </div>
 
-  <!-- 2. İnteraktif RPG Macera Oyunu Modalı -->
   <div class="modal-overlay" id="rpgModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🎭 Yapay Zeka İle İnteraktif RPG Macera</h3>
         <button class="close-modal" onclick="document.getElementById('rpgModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted);">Bir evren seçin; yapay zeka hikâyeyi başlatsın ve her adımda vereceğiniz kararlarla macerayı şekillendirin. (Üst menüden <strong>Görsel: Açık</strong> yaparsanız sahneleri de çizer!)</p>
+      <p style="font-size:13px; color:var(--text-muted);">Bir evren seçin; yapay zeka hikâyeyi başlatsın ve her adımda vereceğiniz kararlarla macerayı şekillendirin.</p>
       <div class="game-grid">
         <div class="game-card" onclick="rpgBaslat('Zombi Kıyameti: Terk edilmiş bir hastanede uyanıyorsun ve dışarıdan sesler geliyor.')"><span class="g-icon">🧟</span><h4>Zombi Kıyameti</h4><p>Hayatta kalma ve kaynak yönetimi</p></div>
         <div class="game-card" onclick="rpgBaslat('Osmanlı Casusluk Görevi: 16. yüzyıl İstanbulunda gizli bir fermanın peşindesin.')"><span class="g-icon">🗡️</span><h4>Tarihi Casusluk</h4><p>Entrika, zeka ve gizli görevler</p></div>
@@ -435,7 +407,6 @@
     </div>
   </div>
 
-  <!-- 3. Synthesizer & Lo-Fi Müzik Üreticisi Modalı -->
   <div class="modal-overlay" id="synthModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -465,14 +436,13 @@
     </div>
   </div>
 
-  <!-- 4. Yerel Veri & Grafik Stüdyosu Modalı -->
   <div class="modal-overlay" id="chartModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>📊 Yerel Veri & Grafik Stüdyosu</h3>
         <button class="close-modal" onclick="document.getElementById('chartModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-muted);">Her satıra <strong>Etiket, Değer</strong> şeklinde veri girin (Örn: <code>Ocak, 120</code>) veya CSV yapıştırın; anında grafik çizip PNG olarak indirin.</p>
+      <p style="font-size:12.5px; color:var(--text-muted);">Her satıra <strong>Etiket, Değer</strong> şeklinde veri girin (Örn: <code>Ocak, 120</code>).</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:8px;">
           <input type="text" id="chartTitleInput" class="modal-input" value="Aylık Satış Grafiği">
@@ -494,7 +464,6 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 5. Akıllı Sınav & 3D Flashcard Modalı -->
   <div class="modal-overlay" id="quizModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -502,7 +471,7 @@ Mayıs, 130</textarea>
         <button class="close-modal" onclick="document.getElementById('quizModal').style.display='none'">✕</button>
       </div>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="quizTopicInput" class="modal-input" placeholder="Konu yazın (Örn: Osmanlı Kuruluş Dönemi, C++ Pointerlar, İngilizce Fiiller)">
+        <input type="text" id="quizTopicInput" class="modal-input" placeholder="Konu yazın (Örn: Osmanlı Kuruluş Dönemi, C++ Pointerlar)">
         <button class="new-chat-btn" id="genQuizBtn" style="width:auto; margin:0; padding:0 16px;" onclick="flashcardUret()">✨ Kart Üret</button>
       </div>
       <div id="flashcardStage" style="display:none; flex-direction:column; gap:10px;">
@@ -519,16 +488,15 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 6. AES-256 Şifreli Gizli Kasa Modalı -->
   <div class="modal-overlay" id="vaultModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🔐 AES-256 Şifreli Çevrimdışı Gizli Kasa</h3>
         <button class="close-modal" onclick="document.getElementById('vaultModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-muted);">Metinleriniz tarayıcının Web Crypto AES-GCM motoruyla belirlediğiniz ana parolaya göre şifrelenir. Parola olmadan çözülemez.</p>
+      <p style="font-size:12.5px; color:var(--text-muted);">Metinleriniz tarayıcının Web Crypto AES-GCM motoruyla belirlediğiniz ana parolaya göre şifrelenir.</p>
       <input type="password" id="vaultPassInput" class="modal-input" placeholder="Ana Kasa Parolanızı Girin...">
-      <textarea id="vaultTextInput" class="modal-textarea" placeholder="Şifrelenecek gizli notlarınız, hesap bilgileriniz..."></textarea>
+      <textarea id="vaultTextInput" class="modal-textarea" placeholder="Şifrelenecek gizli notlarınız..."></textarea>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="action-btn" onclick="kasaCoz()">🔓 Kasayı Aç (Çöz)</button>
         <button class="new-chat-btn" style="width:auto; margin:0; padding:9px 18px;" onclick="kasaSifreleKaydet()">🔒 Şifrele ve Kaydet</button>
@@ -536,7 +504,6 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 7. Odaklanma & Pomodoro Modalı -->
   <div class="modal-overlay" id="pomoModal">
     <div class="modal-box" style="max-width:460px; text-align:center;">
       <div class="modal-header">
@@ -549,18 +516,16 @@ Mayıs, 130</textarea>
         <button class="action-btn" onclick="pomoSifirla(25)">25 Dk Çalışma</button>
         <button class="action-btn" onclick="pomoSifirla(5)">5 Dk Mola</button>
       </div>
-      <input type="text" id="pomoGoalInput" class="modal-input" placeholder="Bu oturumdaki hedefin nedir? (Örn: Algoritma ödevini bitir)">
+      <input type="text" id="pomoGoalInput" class="modal-input" placeholder="Bu oturumdaki hedefin nedir?">
     </div>
   </div>
 
-  <!-- 8. Profesyonel PDF / Word Rapor Dışa Aktarma Modalı -->
   <div class="modal-overlay" id="exportModal">
     <div class="modal-box" style="max-width:460px;">
       <div class="modal-header">
         <h3>📑 Profesyonel Belge Dışa Aktar</h3>
         <button class="close-modal" onclick="document.getElementById('exportModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted);">Aktif sohbetinizi kurumsal başlık ve sayfa düzeniyle istediğiniz formatta kaydedin:</p>
       <div style="display:flex; flex-direction:column; gap:9px;">
         <button class="new-chat-btn" style="margin:0;" onclick="pdfYazdirCikti()">🖨️ PDF Belgesi Olarak Kaydet / Yazdır</button>
         <button class="action-btn" style="justify-content:center; padding:11px;" onclick="wordIndir()">📘 Microsoft Word (.doc) Olarak İndir</button>
@@ -569,7 +534,6 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 9. Başarım Rozetleri Modalı -->
   <div class="modal-overlay" id="badgeModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -580,14 +544,13 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 10. Kişisel Hafıza Modalı -->
   <div class="modal-overlay" id="memoryModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🧠 Uzun Vadeli Kişisel Hafıza & Profil</h3>
         <button class="close-modal" onclick="document.getElementById('memoryModal').style.display='none'">✕</button>
       </div>
-      <textarea id="memoryInput" class="modal-textarea" placeholder="Örnek: Benim adım Ahmet, yanıtları kısa ve maddeler halinde ver."></textarea>
+      <textarea id="memoryInput" class="modal-textarea" placeholder="Örnek: Benim adım Yavuz, yanıtları kısa ve maddeler halinde ver."></textarea>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="action-btn" onclick="hafizaTemizle()">🗑️ Temizle</button>
         <button class="new-chat-btn" style="width:auto; margin:0; padding:10px 20px;" onclick="hafizaKaydet()">💾 Kaydet</button>
@@ -595,7 +558,6 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 11. Hazır Bilgi Paketi Modalı -->
   <div class="modal-overlay" id="ragModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -615,7 +577,6 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 12. 6 Mini Oyun Penceresi -->
   <div class="modal-overlay" id="gamesModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -639,6 +600,7 @@ Mayıs, 130</textarea>
       </div>
     </div>
   </div>
+
 <script>
   const OLLAMA_API = "http://127.0.0.1:11434/api/chat";
   const GITHUB_RAG_URL = "https://raw.githubusercontent.com/yakca1695-ui/offline-ai-guncelleme/main/bilgi_paketi.json";
@@ -850,11 +812,10 @@ Mayıs, 130</textarea>
     const styleDrop = document.getElementById("styleDropdown");
     const input = document.getElementById("promptInput");
     if (gorselUretimAktif) {
-      if (!navigator.onLine) alert("⚠️ Görsel üretimi için internet bağlantısı gereklidir.");
       btn.classList.add("active");
       btn.textContent = "🎨 Görsel: Açık";
       styleDrop.style.display = "block";
-      input.placeholder = "Görselini görmek istediğiniz sahneyi yazın... (Örn: arı, dağ evi, spor araba)";
+      input.placeholder = "Yerel modelle çizilecek sahneyi yazın... (Örn: köpek, arı, dağ evi)";
     } else {
       btn.classList.remove("active");
       btn.textContent = "🎨 Görsel: Kapalı";
@@ -863,37 +824,24 @@ Mayıs, 130</textarea>
     }
   }
 
-  async function wikimediaGorselBul(turkceMetin) {
-    try {
-      let aramaTerimi = turkceMetin;
-      try {
-        const trRes = await fetch(OLLAMA_API, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model: seciliModel,
-            messages: [
-              { role: "system", content: "Translate the Turkish subject into 1 or 2 English nouns (e.g. 'arı çiz' -> 'honey bee', 'dağ evi' -> 'mountain cabin'). Output ONLY the English words." },
-              { role: "user", content: turkceMetin }
-            ],
-            stream: false
-          })
-        });
-        const trData = await trRes.json();
-        if (trData?.message?.content) aramaTerimi = trData.message.content.replace(/[^a-zA-Z0-9 ]/g, "").trim();
-      } catch {}
+  async function yerelSdGorselUret(turkceMetin) {
+    let sdPrompt = turkceMetin;
+    if (/köpek/i.test(turkceMetin)) sdPrompt = "a cute happy dog running, high detail";
+    else if (/kedi/i.test(turkceMetin)) sdPrompt = "a cute cat, high detail";
+    else if (/arı/i.test(turkceMetin)) sdPrompt = "a cute yellow bee on a flower";
+    else if (/dağ evi/i.test(turkceMetin)) sdPrompt = "cozy mountain cabin in nature";
+    else if (/araba|spor araba/i.test(turkceMetin)) sdPrompt = "modern sports car on road";
 
-      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(aramaTerimi + " filetype:bitmap")}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=768&format=json&origin=*`;
-      const res = await fetch(apiUrl);
+    if (seciliStil) sdPrompt = `${sdPrompt}, ${seciliStil}`;
+
+    try {
+      const res = await fetch("/gorsel-uret", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: sdPrompt })
+      });
       const data = await res.json();
-      const pages = data?.query?.pages;
-      if (pages) {
-        const list = Object.values(pages).filter(p => p.imageinfo && p.imageinfo[0]?.thumburl);
-        if (list.length > 0) {
-          const secilen = list[Math.floor(Math.random() * list.length)];
-          return secilen.imageinfo[0].thumburl;
-        }
-      }
+      if (data && data.ok && data.url) return data.url;
     } catch {}
     return null;
   }
@@ -1232,9 +1180,9 @@ Mayıs, 130</textarea>
     const chatBox = document.getElementById("chatBox");
     chatBox.innerHTML = "";
     if (!aktif || aktif.mesajlar.length === 0) {
-      chatBox.innerHTML = `<div class="welcome-screen"><h2>İnternet Elinde v1.4</h2><p>Görsel Stüdyo, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa ve Çok Oyunculu Oyun İstasyonu</p>
+      chatBox.innerHTML = `<div class="welcome-screen"><h2>İnternet Elinde v1.4</h2><p>Yerel Görsel Üretimi, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa ve Oyun İstasyonu</p>
         <div class="prompt-grid">
-          <div class="prompt-card" onclick="hazirSoru('Bana günümüz teknolojisiyle ilgili çarpıcı bir bilgi ver.')"><h4>⚡ Hızlı Bilgi</h4><span>Çevrimdışı yapay zekaya soru sor</span></div>
+          <div class="prompt-card" onclick="hazirSoru('Bana köpek çiz')"><h4>🎨 Yerel Görsel Çiz</h4><span>İnternetsiz sd-cli ile görsel üret</span></div>
           <div class="prompt-card" onclick="rpgModalAc()"><h4>🎭 RPG Macera Oyna</h4><span>Seçenekli hikâye dünyasına gir</span></div>
           <div class="prompt-card" onclick="arkadasModalAc()"><h4>🎁 %10 İndirim & Arkadaşlar</h4><span>Davet kodunu paylaş, arkadaş ekle</span></div>
           <div class="prompt-card" onclick="sinavModalAc()"><h4>🎓 Akıllı Sınav & Kartlar</h4><span>İstediğin konudan test kartı üret</span></div>
@@ -1288,7 +1236,7 @@ Mayıs, 130</textarea>
 
     if (genImageUrl) {
       const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-      imgBox.innerHTML = `<img src="${genImageUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${genImageUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+      imgBox.innerHTML = `<img src="${genImageUrl}" alt="Yerel Görsel"><div class="gen-image-footer"><span>🎨 Yerel Görsel (sd-cli)</span><a href="${genImageUrl}" target="_blank" download="sonuc.png" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
       div.appendChild(imgBox);
     }
 
@@ -1320,7 +1268,8 @@ Mayıs, 130</textarea>
     if (aktif.mesajlar.length === 0) aktif.baslik = (metin || seciliBelgeAd || "Görsel Analizi").slice(0, 28);
 
     const gorselB64 = seciliGorselBase64, belgeIcerik = seciliBelgeIcerik, belgeAd = seciliBelgeAd;
-    const gorselCizilsinMi = gorselUretimAktif && navigator.onLine && metin.length > 0;
+    const gorselIsteniyor = /çiz|görsel|resim/i.test(metin);
+    const gorselCizilsinMi = (gorselUretimAktif || gorselIsteniyor) && metin.length > 0;
 
     aktif.mesajlar.push({ role: "user", content: metin, image: gorselB64, docName: belgeAd });
     baloncukEkle("user", metin, gorselB64, belgeAd);
@@ -1334,21 +1283,21 @@ Mayıs, 130</textarea>
     if (kisiselHafiza) sistemKomutu += `\n\n[KULLANICI HAKKINDA KALICI HAFIZA]:\n${kisiselHafiza}`;
     if (eslesenBilgi) sistemKomutu += `\n\n[GÜNCEL HAZIR BİLGİ PAKETİ]:\nBaşlık: ${eslesenBilgi.baslik}\nBilgi: ${eslesenBilgi.icerik}\nYanıtında bu güncel bilgiyi temel al.`;
     if (gorselCizilsinMi) {
-      sistemKomutu = `Sen bir görsel stüdyo asistanısın. Kullanıcı senden bir görsel istedi. KESİNLİKLE ASCII sanat, karakter çizimi veya kod bloğu kullanma. Sadece kullanıcının istediği sahneyi 1-2 cümleyle Türkçe olarak betimle ve görselinin hemen aşağıda oluşturulduğunu söyle.`;
+      sistemKomutu = `Sen yerel görsel üretim asistanısın. KESİNLİKLE ASCII sanat veya kod bloğu kullanma. İstediğin sahnenin yerel Stable Diffusion motoruyla oluşturulduğunu kısaca yaz.`;
     }
 
     const apiMesajlari = [{ role: "system", content: sistemKomutu }];
     aktif.mesajlar.forEach((m, i) => {
       let icerik = m.content;
       if (i === aktif.mesajlar.length - 1 && belgeIcerik) icerik = `Ekli dosya (${belgeAd}) içeriği:\n"""\n${belgeIcerik}\n"""\n\nSoru: ${metin || "Bu dosyayı özetle ve analiz et."}`;
-      if (i === aktif.mesajlar.length - 1 && gorselCizilsinMi) icerik = `Şu sahneyi sadece betimle (asla karakter çizimi yapma): ${metin}`;
+      if (i === aktif.mesajlar.length - 1 && gorselCizilsinMi) icerik = `Şu görsel isteğine kısa yanıt ver: ${metin}`;
       const msgObj = { role: m.role === "ai" ? "assistant" : "user", content: icerik };
       if (m.image) msgObj.images = [m.image];
       apiMesajlari.push(msgObj);
     });
 
     const yeniAiIndeks = aktif.mesajlar.length;
-    const aiElemanlar = baloncukEkle("ai", "⏳ Düşünüyor...", null, null, yeniAiIndeks, eslesenBilgi ? eslesenBilgi.baslik : null);
+    const aiElemanlar = baloncukEkle("ai", gorselCizilsinMi ? "🎨 Yerel görsel hazırlanıyor..." : "⏳ Düşünüyor...", null, null, yeniAiIndeks, eslesenBilgi ? eslesenBilgi.baslik : null);
     let tamYanit = "";
     aktifController = new AbortController();
 
@@ -1377,23 +1326,30 @@ Mayıs, 130</textarea>
       }
     } catch (err) {
       if (err.name === "AbortError") tamYanit += "\n\n*(Durduruldu)*";
-      else tamYanit = "⚠️ Yerel yapay zeka servisi başlatılıyor. 5 saniye bekleyip tekrar Gönder'e basın.";
-      aiElemanlar.contentDiv.innerHTML = markdownCevir(tamYanit);
+      else if (!gorselCizilsinMi) {
+        tamYanit = "⚠️ Yerel yapay zeka servisi başlatılıyor. 5 saniye bekleyip tekrar Gönder'e basın.";
+        aiElemanlar.contentDiv.innerHTML = markdownCevir(tamYanit);
+      }
     }
 
     let uretilenGorselUrl = null;
     if (gorselCizilsinMi) {
       const skeleton = document.createElement("div");
       skeleton.className = "img-loading-skeleton";
-      skeleton.textContent = "🎨 Stüdyo görseli aranıyor...";
+      skeleton.textContent = "🎨 sd-cli ile yerel görsel üretiliyor...";
       aiElemanlar.div.appendChild(skeleton);
 
-      uretilenGorselUrl = await wikimediaGorselBul(metin);
+      uretilenGorselUrl = await yerelSdGorselUret(metin);
 
       skeleton.remove();
+      if (!tamYanit.trim()) {
+        tamYanit = uretilenGorselUrl ? "İstediğin görsel yerel olarak oluşturuldu:" : "⚠️ Yerel görsel üretilemedi; köprü veya model yolunu kontrol et.";
+        aiElemanlar.contentDiv.innerHTML = markdownCevir(tamYanit);
+      }
+
       if (uretilenGorselUrl) {
         const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-        imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
+        imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Yerel Görsel"><div class="gen-image-footer"><span>🎨 Yerel Görsel (sd-cli)</span><a href="${uretilenGorselUrl}" target="_blank" download="sonuc.png" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
         aiElemanlar.div.appendChild(imgBox);
         xpGuncelle(20);
       }
@@ -1530,23 +1486,5 @@ Mayıs, 130</textarea>
     };
   }
 </script>
-<img id="resim" style="display:none; max-width:100%; margin-top:12px;" />
-
-<script>
-async function gorselUret(promptMetni) {
-  const r = await fetch("/gorsel-uret", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt: promptMetni })
-  });
-  const d = await r.json();
-  if (d.ok) {
-    const img = document.getElementById("resim");
-    img.src = d.url;
-    img.style.display = "block";
-  }
-}
-</script>
-</body>
 </body>
 </html>
