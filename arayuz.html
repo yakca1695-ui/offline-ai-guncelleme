@@ -1530,5 +1530,23 @@ Mayıs, 130</textarea>
     };
   }
 </script>
+<img id="resim" style="display:none; max-width:100%; margin-top:12px;" />
+
+<script>
+async function gorselUret(promptMetni) {
+  const r = await fetch("/gorsel-uret", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: promptMetni })
+  });
+  const d = await r.json();
+  if (d.ok) {
+    const img = document.getElementById("resim");
+    img.src = d.url;
+    img.style.display = "block";
+  }
+}
+</script>
+</body>
 </body>
 </html>
