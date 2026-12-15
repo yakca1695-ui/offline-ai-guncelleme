@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>İnternet Elinde — Taşınabilir Yapay Zeka v1.4</title>
+<title>İnternet Elinde — Taşınabilir Yapay Zeka v1.6</title>
 <style>
   :root {
     --bg-main: #0f172a; --bg-sidebar: #1e293b; --bg-card: #1e293b;
     --bg-hover: #334155; --border: #334155; --text-main: #f8fafc;
     --text-muted: #94a3b8; --accent: #3b82f6; --accent-hover: #2563eb;
     --user-msg: #2563eb; --ai-msg: #1e293b; --code-bg: #0b1120; --logo-filter: invert(0);
+    --chat-font-size: 14.5px;
   }
   [data-theme="amoled"] {
     --bg-main: #000000; --bg-sidebar: #0a0a0a; --bg-card: #121212;
@@ -44,9 +45,10 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body { background: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; transition: background 0.25s, color 0.25s; }
+  body.zen-mode .sidebar { display: none; }
 
   /* Sol Menü */
-  .sidebar { width: 280px; background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px; transition: background 0.25s; }
+  .sidebar { width: 285px; background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px; transition: background 0.25s; }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .brand-logo { width: 36px; height: 36px; object-fit: contain; filter: var(--logo-filter); }
   .brand-info { display: flex; flex-direction: column; }
@@ -66,11 +68,14 @@
   .new-chat-btn { width: 100%; background: var(--accent); color: #ffffff; border: none; padding: 9px; border-radius: 11px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: 0.2s; }
   .new-chat-btn:hover { background: var(--accent-hover); }
 
-  .sidebar-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 10px; }
+  .sidebar-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px; }
   .side-mini-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 7px 6px; border-radius: 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
   .side-mini-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
   .side-mini-btn.active-rag { border-color: #10b981; color: #10b981; }
-  .side-mini-btn.friend-btn { border-color: #f59e0b; color: #f59e0b; grid-column: span 2; }
+  .side-mini-btn.friend-btn { border-color: #f59e0b; color: #f59e0b; }
+
+  .search-chat-input { width: 100%; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px; font-size: 12px; margin-bottom: 7px; outline: none; }
+  .search-chat-input:focus { border-color: var(--accent); }
 
   .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 2px; }
   .history-item { padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; justify-content: space-between; align-items: center; transition: 0.15s; }
@@ -85,6 +90,8 @@
   /* Ana Ekran ve Üst Bar */
   .main { flex: 1; display: flex; flex-direction: column; height: 100vh; }
   .live-call-banner { background: linear-gradient(135deg, #065f46, #047857); color: #ecfdf5; padding: 9px 18px; display: none; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; border-bottom: 1px solid #10b981; }
+  .rpg-hud-banner { background: linear-gradient(135deg, #451a03, #78350f); color: #fef3c7; padding: 8px 18px; display: none; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; border-bottom: 1px solid #f59e0b; flex-wrap: wrap; gap: 8px; }
+  .rpg-stats { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   .topbar { background: var(--bg-sidebar); border-bottom: 1px solid var(--border); padding: 9px 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
   .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
@@ -102,14 +109,8 @@
   .color-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
   @keyframes fadeDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Görsel Stüdyo Anahtarı */
-  .img-gen-group { display: flex; align-items: center; gap: 4px; }
-  .img-gen-toggle { background: var(--bg-main); color: var(--text-muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px; }
-  .img-gen-toggle:hover { border-color: var(--accent); color: var(--text-main); }
-  .img-gen-toggle.active { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; border-color: transparent; }
-
   .top-actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-  .action-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 4px; }
+  .action-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 6px 9px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 4px; }
   .action-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
   .games-btn { background: linear-gradient(135deg, var(--accent), #8b5cf6); color: #ffffff; border: none; font-weight: 600; }
   .rpg-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; border: none; font-weight: 600; }
@@ -117,7 +118,7 @@
 
   /* Sohbet Alanı */
   .chat-box { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
-  .welcome-screen { margin: auto; max-width: 740px; text-align: center; }
+  .welcome-screen { margin: auto; max-width: 760px; text-align: center; }
   .welcome-screen h2 { font-size: 24px; margin-bottom: 8px; }
   .welcome-screen p { color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px; }
   .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; text-align: left; }
@@ -130,17 +131,9 @@
   .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
   .msg-wrap.ai { align-self: flex-start; align-items: flex-start; }
 
-  .msg { padding: 13px 17px; border-radius: 16px; line-height: 1.65; font-size: 14.5px; word-wrap: break-word; width: 100%; }
+  .msg { padding: 13px 17px; border-radius: 16px; line-height: 1.65; font-size: var(--chat-font-size); word-wrap: break-word; width: 100%; }
   .msg.user { background: var(--user-msg); color: #ffffff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
   .msg.ai { background: var(--ai-msg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-
-  /* Üretilen Görsel Kutusu */
-  .gen-image-box { margin-top: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px; padding: 10px; display: inline-flex; flex-direction: column; gap: 8px; max-width: 440px; }
-  .gen-image-box img { width: 100%; max-width: 420px; border-radius: 10px; display: block; object-fit: cover; }
-  .gen-image-footer { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); }
-  .dl-img-btn { background: var(--accent); color: #ffffff; border: none; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; }
-  .img-loading-skeleton { width: 310px; height: 200px; border-radius: 12px; background: linear-gradient(90deg, var(--bg-main) 25%, var(--bg-hover) 50%, var(--bg-main) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; display: flex; align-items: center; justify-content: center; font-size: 12.5px; color: var(--text-muted); margin-top: 10px; border: 1px solid var(--border); }
-  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
   /* Markdown & Kod Blokları */
   .msg.ai h1, .msg.ai h2, .msg.ai h3 { margin: 10px 0 6px; font-weight: 700; color: var(--accent); }
@@ -156,6 +149,7 @@
   .msg-actions { display: flex; gap: 6px; margin-top: 6px; padding-left: 4px; align-items: center; flex-wrap: wrap; }
   .mini-tool-btn { background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 9px; border-radius: 8px; font-size: 11px; cursor: pointer; transition: 0.15s; display: flex; align-items: center; gap: 4px; }
   .mini-tool-btn:hover { border-color: var(--accent); color: var(--text-main); background: var(--bg-hover); }
+  .mini-tool-btn.fav-active { border-color: #f59e0b; color: #f59e0b; }
   .rag-badge { font-size: 11px; color: #10b981; background: rgba(16,185,129,0.12); padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); }
 
   .msg-attachment { font-size: 12px; background: rgba(0,0,0,0.2); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; display: inline-block; }
@@ -166,8 +160,8 @@
   .preview-bar { display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; max-width: 1000px; margin-left: auto; margin-right: auto; }
   .preview-chip { background: var(--bg-hover); padding: 6px 12px; border-radius: 10px; font-size: 12px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
   .preview-chip button { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; }
-  .input-row { display: flex; gap: 8px; align-items: flex-end; max-width: 1000px; margin: 0 auto; }
-  .attach-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 10px 12px; border-radius: 11px; cursor: pointer; font-size: 13px; white-space: nowrap; transition: 0.2s; }
+  .input-row { display: flex; gap: 7px; align-items: flex-end; max-width: 1000px; margin: 0 auto; }
+  .attach-btn { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 10px 11px; border-radius: 11px; cursor: pointer; font-size: 13px; white-space: nowrap; transition: 0.2s; }
   .attach-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
   .mic-btn.recording { background: #ef4444; color: #ffffff; border-color: #ef4444; }
   textarea { flex: 1; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 11px; padding: 10px 14px; font-size: 14px; resize: none; height: 42px; max-height: 150px; outline: none; }
@@ -177,43 +171,51 @@
   .send-btn.stop-mode { background: #ef4444; }
 
   /* Bildirim & Modallar */
-  .update-toast { position: fixed; bottom: 80px; right: 20px; background: #065f46; border: 1px solid #10b981; color: #ecfdf5; padding: 13px 16px; border-radius: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); max-width: 350px; z-index: 999; display: none; }
+  .update-toast { position: fixed; bottom: 80px; right: 20px; background: #065f46; border: 1px solid #10b981; color: #ecfdf5; padding: 13px 16px; border-radius: 13px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); max-width: 360px; z-index: 999; display: none; }
   .update-toast h4 { font-size: 13.5px; margin-bottom: 4px; display: flex; justify-content: space-between; }
   .update-toast p { font-size: 12px; line-height: 1.4; }
   .update-toast button { background: none; border: none; color: #a7f3d0; cursor: pointer; font-weight: bold; }
 
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 14px; }
-  .modal-box { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 720px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto; }
+  .modal-box { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 740px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 14px; max-height: 90vh; overflow-y: auto; }
   .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
   .modal-header h3 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
   .close-modal { background: var(--bg-hover); border: none; color: var(--text-main); width: 30px; height: 30px; border-radius: 9px; cursor: pointer; font-weight: bold; }
   .modal-input { width: 100%; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; font-size: 13px; outline: none; }
   .modal-textarea { width: 100%; height: 115px; background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border); border-radius: 11px; padding: 11px; font-size: 13px; resize: vertical; }
 
-  /* Özel Stiller: Piyano, Rozet, Oyunlar, Flashcard */
+  /* Özel Stiller */
   .piano-keys { display: flex; gap: 4px; justify-content: center; margin: 8px 0; }
   .p-key { width: 40px; height: 120px; background: #f8fafc; color: #0f172a; border: 1px solid #94a3b8; border-radius: 0 0 8px 8px; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; user-select: none; }
   .p-key:active { background: #3b82f6; color: #fff; }
   .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 9px; }
   .badge-card { background: var(--bg-main); border: 1px solid var(--border); padding: 11px; border-radius: 11px; text-align: center; opacity: 0.45; }
   .badge-card.unlocked { opacity: 1; border-color: #f59e0b; }
-  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
   .game-card { background: var(--bg-main); border: 1px solid var(--border); padding: 14px; border-radius: 13px; cursor: pointer; transition: 0.2s; text-align: center; }
   .game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .game-card .g-icon { font-size: 26px; margin-bottom: 5px; display: block; }
+  .game-card .g-best { font-size: 11px; color: #f59e0b; font-weight: 700; margin-top: 5px; }
   .game-stage { display: none; flex-direction: column; align-items: center; gap: 10px; }
-  .game-toolbar { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-  canvas.game-canvas { background: #090d16; border: 2px solid var(--border); border-radius: 12px; }
-  .ttt-grid { display: grid; grid-template-columns: repeat(3, 82px); gap: 8px; }
-  .ttt-cell { width: 82px; height: 82px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 11px; font-size: 30px; font-weight: 800; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .mem-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; }
-  .mem-card { width: 66px; height: 66px; background: var(--accent); border-radius: 11px; font-size: 25px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
-  .mem-card.open { background: var(--bg-main); border: 1px solid var(--border); }
-  .g2048-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; background: var(--bg-main); padding: 10px; border-radius: 13px; border: 1px solid var(--border); }
-  .g2048-cell { width: 66px; height: 66px; border-radius: 9px; background: var(--bg-hover); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; }
-  .reflex-box { width: 100%; height: 200px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; cursor: pointer; user-select: none; text-align: center; padding: 18px; color: white; }
+  .game-toolbar { width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  canvas.game-canvas { background: #070b14; border: 2px solid var(--border); border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.45); }
+  .ttt-grid { display: grid; grid-template-columns: repeat(3, 86px); gap: 8px; }
+  .ttt-cell { width: 86px; height: 86px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; font-size: 32px; font-weight: 800; color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
+  .ttt-cell:hover { border-color: var(--accent); }
+  .ttt-cell.win-cell { background: rgba(16,185,129,0.2); border-color: #10b981; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 70px); gap: 8px; }
+  .mem-card { width: 70px; height: 70px; background: linear-gradient(135deg, var(--accent), #6366f1); border-radius: 11px; font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; transition: transform 0.2s; }
+  .mem-card.open { background: var(--bg-main); border: 1px solid var(--accent); transform: scale(1.03); }
+  .g2048-grid { display: grid; grid-template-columns: repeat(4, 70px); gap: 8px; background: var(--bg-main); padding: 10px; border-radius: 13px; border: 1px solid var(--border); }
+  .g2048-cell { width: 70px; height: 70px; border-radius: 9px; background: var(--bg-hover); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; transition: 0.12s; }
+  .reflex-box { width: 100%; height: 210px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; cursor: pointer; user-select: none; text-align: center; padding: 18px; color: white; flex-direction: column; gap: 8px; }
   .flashcard-box { background: var(--bg-main); border: 2px solid var(--accent); border-radius: 15px; padding: 26px; text-align: center; cursor: pointer; min-height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.2s; }
   .promo-banner { background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(16,185,129,0.18)); border: 1px solid #f59e0b; border-radius: 13px; padding: 12px 14px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .calc-btn { background: var(--bg-main); border: 1px solid var(--border); color: var(--text-main); padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .calc-btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+  .calc-btn.op { color: var(--accent); }
+  .calc-btn.eq { background: var(--accent); color: #fff; border: none; }
 </style>
 </head>
 <body>
@@ -223,7 +225,7 @@
     <div class="brand">
       <img id="brandLogoImg" class="brand-logo" alt="İnternet Elinde Logo">
       <div class="brand-info">
-        <div class="brand-title">İnternet Elinde <span class="version-badge">v1.4</span></div>
+        <div class="brand-title">İnternet Elinde <span class="version-badge">v1.6</span></div>
         <span class="brand-sub">Taşınabilir Yapay Zeka</span>
       </div>
     </div>
@@ -245,8 +247,11 @@
       <button class="side-mini-btn active-rag" onclick="bilgiPaketiModalAc()">📦 Bilgi Paketi</button>
       <button class="side-mini-btn" onclick="kasaModalAc()">🔐 Gizli Kasa</button>
       <button class="side-mini-btn" onclick="pomodoroModalAc()">⏱️ Pomodoro</button>
-      <button class="side-mini-btn friend-btn" onclick="arkadasModalAc()">🌐 Arkadaşlar & %10 İndirim</button>
+      <button class="side-mini-btn" onclick="favorilerModalAc()">⭐ Favoriler</button>
+      <button class="side-mini-btn friend-btn" onclick="arkadasModalAc()">🌐 Arkadaş & %10</button>
     </div>
+
+    <input type="text" class="search-chat-input" id="chatSearchInput" placeholder="🔍 Sohbetlerde ara..." oninput="gecmisiCiz()">
 
     <div class="history-list" id="historyList"></div>
 
@@ -263,6 +268,16 @@
       <button class="action-btn" style="background:#ef4444; color:#fff; border:none;" onclick="canliGorusmeDegistir()">⏹ Görüşmeyi Bitir</button>
     </div>
 
+    <!-- RPG Durum Çubuğu -->
+    <div class="rpg-hud-banner" id="rpgHudBanner">
+      <div class="rpg-stats">
+        <span>❤️ Can: <strong id="rpgHpVal">100</strong></span>
+        <span>⚡ Enerji: <strong id="rpgEnergyVal">100</strong></span>
+        <span>🎒 Envanter: <strong id="rpgInvVal">Boş</strong></span>
+      </div>
+      <button class="action-btn" style="background:#ef4444; color:#fff; border:none;" onclick="rpgKapat()">⏹ RPG Modundan Çık</button>
+    </div>
+
     <div class="topbar">
       <div class="controls">
         <!-- Model Seçici -->
@@ -272,9 +287,9 @@
             <span class="dropdown-arrow">▼</span>
           </button>
           <div class="dropdown-menu">
-            <div class="dropdown-option selected" onclick="selectOption('model', 'gemma3:4b', '⚡ Gemma 3 4B', this)">⚡ Gemma 3 4B (Hızlı + Görsel)</div>
+            <div class="dropdown-option selected" onclick="selectOption('model', 'gemma3:4b', '⚡ Gemma 3 4B', this)">⚡ Gemma 3 4B (Hızlı)</div>
             <div class="dropdown-option" onclick="selectOption('model', 'gemma2:9b', '⚖️ Gemma 2 9B', this)">⚖️ Gemma 2 9B (Dengeli)</div>
-            <div class="dropdown-option" onclick="selectOption('model', 'gemma3:12b', '🚀 Gemma 3 12B', this)">🚀 Gemma 3 12B (Pro + Görsel)</div>
+            <div class="dropdown-option" onclick="selectOption('model', 'gemma3:12b', '🚀 Gemma 3 12B', this)">🚀 Gemma 3 12B (Pro)</div>
           </div>
         </div>
 
@@ -308,23 +323,9 @@
           </div>
         </div>
 
-        <!-- Görsel Stüdyo Anahtarı + Stil -->
+        <!-- Görsel Stüdyo Anahtarı (Kalıcı Olarak Gizli) -->
         <div class="img-gen-group" style="display:none;">
-          <button class="img-gen-toggle" id="imgGenToggleBtn" onclick="gorselUretimDegistir()">🎨 Görsel: Kapalı</button>
-          <div class="custom-dropdown" id="styleDropdown" style="display:none;">
-            <button class="dropdown-btn" onclick="toggleDropdown('styleDropdown')">
-              <span id="styleLabel">🎬 Sinematik</span>
-              <span class="dropdown-arrow">▼</span>
-            </button>
-            <div class="dropdown-menu">
-              <div class="dropdown-option selected" onclick="selectOption('style', 'cinematic photorealistic 8k', '🎬 Sinematik', this)">🎬 Sinematik Gerçekçi</div>
-              <div class="dropdown-option" onclick="selectOption('style', 'anime studio ghibli vibrant art', '🎌 Anime', this)">🎌 Anime / Çizgi Roman</div>
-              <div class="dropdown-option" onclick="selectOption('style', 'cyberpunk neon futuristic city', '🌃 Siberpunk', this)">🌃 Siberpunk Neon</div>
-              <div class="dropdown-option" onclick="selectOption('style', 'classic oil painting masterpiece', '🖼️ Yağlı Boya', this)">🖼️ Yağlı Boya Tablo</div>
-              <div class="dropdown-option" onclick="selectOption('style', '3d pixar disney animation style', '🧸 3D Pixar', this)">🧸 3D Pixar Tarzı</div>
-              <div class="dropdown-option" onclick="selectOption('style', 'detailed pencil charcoal sketch', '✏️ Kara Kalem', this)">✏️ Kara Kalem Çizim</div>
-            </div>
-          </div>
+          <button class="img-gen-toggle" id="imgGenToggleBtn">🎨 Görsel: Kapalı</button>
         </div>
       </div>
 
@@ -334,8 +335,12 @@
         <button class="action-btn" onclick="synthModalAc()">🎹 Müzik</button>
         <button class="action-btn" onclick="grafikModalAc()">📊 Grafik</button>
         <button class="action-btn" onclick="sinavModalAc()">🎓 Sınav</button>
+        <button class="action-btn" onclick="hesapModalAc()">🧮 Hesap</button>
         <button class="action-btn games-btn" onclick="oyunModalAc()">🎮 Oyunlar</button>
-        <button class="action-btn" onclick="raporModalAc()">📑 Dışa Aktar</button>
+        <button class="action-btn" onclick="raporModalAc()">📑 Aktar</button>
+        <button class="action-btn" onclick="yaziBoyutuDegistir(-1)" title="Yazıyı Küçült">A-</button>
+        <button class="action-btn" onclick="yaziBoyutuDegistir(1)" title="Yazıyı Büyüt">A+</button>
+        <button class="action-btn" id="zenModeBtn" onclick="zenModuDegistir()" title="Odak Modu (Sol Menüyü Gizle)">🖥️</button>
       </div>
     </div>
 
@@ -350,67 +355,60 @@
         <button class="attach-btn" onclick="document.getElementById('imgInput').click()" title="Görsel Yükle">📷</button>
         <button class="attach-btn" onclick="document.getElementById('docInput').click()" title="Dosya Yükle">📄</button>
         <button class="attach-btn mic-btn" id="micBtn" onclick="sesliSoruBaslat()" title="Sesli Soru Sor">🎤</button>
+        <button class="attach-btn" id="magicPromptBtn" onclick="istemGelistir()" title="Sihirli Değnek: Yazdığın komutu profesyonelleştir">✨</button>
 
-        <textarea id="promptInput" placeholder="Mesajınızı yazın veya mikrofona tıklayıp konuşun..." onkeydown="tusKontrol(event)"></textarea>
+        <textarea id="promptInput" placeholder="Mesajınızı yazın, ✨ ile geliştirin veya mikrofona tıklayıp konuşun..." onkeydown="tusKontrol(event)"></textarea>
         <button class="send-btn" id="sendBtn" onclick="aksiyonButonu()">Gönder</button>
       </div>
     </div>
   </div>
-<!-- Güncelleme Bildirimi -->
+
+  <!-- Güncelleme Bildirimi -->
   <div class="update-toast" id="updateToast">
-    <h4><span>🎉 İnternet Elinde v1.4 Yüklendi!</span> <button onclick="bildirimiKapat()">✕</button></h4>
-    <p>Görsel Stüdyo, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa, Çok Oyunculu Oyun ve %10 Arkadaş İndirimi eklendi!</p>
+    <h4><span>🎉 İnternet Elinde v1.6 Yüklendi!</span> <button onclick="bildirimiKapat()">✕</button></h4>
+    <p>✨ İstem Geliştirici, Zihin Haritası Çizici, Favori Mesajlar, Bilimsel Hesap Makinesi, RPG Can/Envanter Sistemi ve Geliştirilmiş 6 Oyun eklendi!</p>
   </div>
 
-  <!-- 1. Arkadaşlar, Çok Oyunculu Düello & %10 İndirim Modalı -->
+  <!-- 1. Arkadaşlar & %10 İndirim Modalı -->
   <div class="modal-overlay" id="friendModal">
     <div class="modal-box">
       <div class="modal-header">
         <h3>🌐 Arkadaş Ağı, Çok Oyunculu Oyun & %10 İndirim</h3>
         <button class="close-modal" onclick="document.getElementById('friendModal').style.display='none'">✕</button>
       </div>
-
-      <!-- %10 İndirim Kampanya Kartı -->
       <div class="promo-banner">
         <div style="font-weight:800; font-size:14px; color:#f59e0b; margin-bottom:4px;">🎁 Arkadaşını Getirene 1 Kereliğe Mahsus %10 İndirim!</div>
-        <p style="font-size:12.5px; line-height:1.45; margin-bottom:8px;">Arkadaşına <strong>İnternet Elinde</strong> flash belleği aldıran mevcut kullanıcılara 1 kereliğe mahsus <strong>%10 indirim</strong> tanımlanır. Senin kişisel davet kodun:</p>
+        <p style="font-size:12.5px; line-height:1.45; margin-bottom:8px;">Arkadaşına <strong>İnternet Elinde</strong> flash belleği aldıran mevcut kullanıcılara davet kodlarını paylaşmaları halinde 1 kereliğe mahsus <strong>%10 indirim</strong> tanımlanır:</p>
         <div style="display:flex; gap:8px; align-items:center;">
           <input type="text" id="myInviteCode" class="modal-input" readonly style="font-weight:800; color:#10b981; max-width:210px;">
           <button class="action-btn" onclick="davetKoduKopyala()">📋 Davet Mesajını Kopyala</button>
         </div>
       </div>
-
-      <!-- Kendi Profil Kartın (Çevrimdışı / Çevrimiçi) -->
       <div style="background:var(--bg-main); border:1px solid var(--border); padding:12px; border-radius:12px;">
         <div style="font-size:13px; font-weight:700; margin-bottom:6px;">🪪 Senin Oyuncu & Arkadaş Kimliğin</div>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
-          <input type="text" id="myNicknameInput" class="modal-input" placeholder="Takma Adın (Örn: Yavuz)" onchange="takmaAdKaydet()">
+          <input type="text" id="myNicknameInput" class="modal-input" placeholder="Takma Adın" onchange="takmaAdKaydet()">
           <button class="action-btn" onclick="arkadasKartiKopyala()">📤 Kart Kodumu Kopyala</button>
         </div>
-        <div style="font-size:11.5px; color:var(--text-muted);">İnternetsiz ortamda bile Kart Kodunu WhatsApp/USB ile arkadaşına atarak skorlarını ve rozetlerini kıyaslayabilirsin.</div>
       </div>
-
-      <!-- Arkadaş Kartı Ekle & Liderlik Tablosu -->
       <div style="display:flex; gap:8px;">
         <input type="text" id="friendCodeInput" class="modal-input" placeholder="Arkadaşının Kart Kodunu (IE-KART-...) buraya yapıştır...">
         <button class="new-chat-btn" style="width:auto; margin:0; padding:0 16px;" onclick="arkadasKartEkle()">+ Ekle</button>
       </div>
-      <div id="friendsLeaderboard" style="max-height:170px; overflow-y:auto;"></div>
-
-      <!-- Çok Oyunculu Karşılıklı XOX Düellosu -->
+      <div id="friendsLeaderboard" style="max-height:160px; overflow-y:auto;"></div>
       <div style="background:var(--bg-main); border:1px solid var(--accent); padding:12px; border-radius:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-weight:700; font-size:13.5px;">⚔️ Arkadaşınla Karşılıklı XOX Düellosu (Hamle Kodlu)</span>
+          <span style="font-weight:700; font-size:13.5px;">⚔️ Arkadaşınla Karşılıklı XOX Düellosu</span>
           <button class="action-btn" onclick="mpXoxSifirla()">🔄 Yeni Maç</button>
         </div>
         <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; justify-content:center;">
           <div class="ttt-grid" id="mpXoxGrid"></div>
           <div style="flex:1; min-width:210px; display:flex; flex-direction:column; gap:7px;">
-            <div id="mpXoxStatus" style="font-size:13px; font-weight:700; color:#10b981;">Hamleni yap ve oluşan kodu arkadaşına gönder!</div>
-            <input type="text" id="mpMoveOut" class="modal-input" readonly placeholder="Hamle yaptığında kod burada oluşur...">
+            <div id="mpXoxStatus" style="font-size:13px; font-weight:700; color:#10b981;">Hamleni yap ve kodu arkadaşına gönder!</div>
+            <input type="text" id="mpMoveOut" class="modal-input" readonly placeholder="Hamle kodu...">
             <button class="action-btn" onclick="mpHamleKopyala()">📋 Hamle Kodunu Kopyala</button>
             <div style="display:flex; gap:5px;">
-              <input type="text" id="mpMoveIn" class="modal-input" placeholder="Arkadaşının hamle kodunu yapıştır...">
+              <input type="text" id="mpMoveIn" class="modal-input" placeholder="Arkadaşının hamle kodu...">
               <button class="action-btn" onclick="mpHamleYukle()">📥 Uygula</button>
             </div>
           </div>
@@ -423,14 +421,14 @@
   <div class="modal-overlay" id="rpgModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🎭 Yapay Zeka İle İnteraktif RPG Macera</h3>
+        <h3>🎭 Yapay Zeka İle İnteraktif RPG Macera (Can & Envanter Sistemli)</h3>
         <button class="close-modal" onclick="document.getElementById('rpgModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted);">Bir evren seçin; yapay zeka hikâyeyi başlatsın ve her adımda vereceğiniz kararlarla macerayı şekillendirin. (Üst menüden <strong>Görsel: Açık</strong> yaparsanız sahneleri de çizer!)</p>
+      <p style="font-size:13px; color:var(--text-muted);">Bir evren seçin; üst panelde canlı <strong>Can, Enerji ve Envanter</strong> çubuğu aktifleşir ve her hamlenizde güncellenir.</p>
       <div class="game-grid">
-        <div class="game-card" onclick="rpgBaslat('Zombi Kıyameti: Terk edilmiş bir hastanede uyanıyorsun ve dışarıdan sesler geliyor.')"><span class="g-icon">🧟</span><h4>Zombi Kıyameti</h4><p>Hayatta kalma ve kaynak yönetimi</p></div>
-        <div class="game-card" onclick="rpgBaslat('Osmanlı Casusluk Görevi: 16. yüzyıl İstanbulunda gizli bir fermanın peşindesin.')"><span class="g-icon">🗡️</span><h4>Tarihi Casusluk</h4><p>Entrika, zeka ve gizli görevler</p></div>
-        <div class="game-card" onclick="rpgBaslat('Derin Uzay İstasyonu: Mürettebat kayıp ve yapay zeka çekirdeği alarm veriyor.')"><span class="g-icon">🚀</span><h4>Uzay İstasyonu</h4><p>Bilim kurgu ve gizem çözme</p></div>
+        <div class="game-card" onclick="rpgBaslat('Zombi Kıyameti: Terk edilmiş bir hastanede uyanıyorsun ve dışarıdan sesler geliyor.', 'El Feneri, Bandaj')"><span class="g-icon">🧟</span><h4>Zombi Kıyameti</h4><p>Hayatta kalma ve kaynak yönetimi</p></div>
+        <div class="game-card" onclick="rpgBaslat('Osmanlı Casusluk Görevi: 16. yüzyıl İstanbulunda gizli bir fermanın peşindesin.', 'Mühürlü Zarf, Hançer')"><span class="g-icon">🗡️</span><h4>Tarihi Casusluk</h4><p>Entrika, zeka ve gizli görevler</p></div>
+        <div class="game-card" onclick="rpgBaslat('Derin Uzay İstasyonu: Mürettebat kayıp ve yapay zeka çekirdeği alarm veriyor.', 'Lazer Kesici, Veri Kartı')"><span class="g-icon">🚀</span><h4>Uzay İstasyonu</h4><p>Bilim kurgu ve gizem çözme</p></div>
       </div>
     </div>
   </div>
@@ -445,12 +443,11 @@
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; background:var(--bg-main); padding:12px; border-radius:12px; border:1px solid var(--border);">
         <div>
           <div style="font-weight:700; font-size:14px;">🎧 Odaklanma & Lo-Fi Arka Plan Melodisi</div>
-          <div style="font-size:12px; color:var(--text-muted);">Harici dosya gerektirmeden tarayıcı ses motoruyla canlı üretilir.</div>
+          <div style="font-size:12px; color:var(--text-muted);">Tarayıcı ses motoruyla canlı üretilir.</div>
         </div>
         <button class="new-chat-btn" id="lofiToggleBtn" style="width:auto; margin:0; padding:9px 16px;" onclick="lofiDegistir()">▶️ Lo-Fi Başlat</button>
       </div>
       <div style="text-align:center;">
-        <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">Dijital Piyano Tuşları (Tıklayarak Çal)</div>
         <div class="piano-keys">
           <div class="p-key" onclick="notaCal(261.63)">DO</div>
           <div class="p-key" onclick="notaCal(293.66)">RE</div>
@@ -465,36 +462,37 @@
     </div>
   </div>
 
-  <!-- 4. Yerel Veri & Grafik Stüdyosu Modalı -->
+  <!-- 4. Yerel Veri, Grafik & Zihin Haritası Stüdyosu Modalı -->
   <div class="modal-overlay" id="chartModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📊 Yerel Veri & Grafik Stüdyosu</h3>
+        <h3>📊 Grafik & 🧠 Zihin Haritası Stüdyosu</h3>
         <button class="close-modal" onclick="document.getElementById('chartModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-muted);">Her satıra <strong>Etiket, Değer</strong> şeklinde veri girin (Örn: <code>Ocak, 120</code>) veya CSV yapıştırın; anında grafik çizip PNG olarak indirin.</p>
+      <p style="font-size:12.5px; color:var(--text-muted);">Grafik için <code>Etiket, Değer</code> girin. <strong>Zihin Haritası</strong> için ise her satıra bir alt başlık/kavram yazın.</p>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:8px;">
-          <input type="text" id="chartTitleInput" class="modal-input" value="Aylık Satış Grafiği">
-          <textarea id="chartDataInput" class="modal-textarea" style="height:150px;">Ocak, 45
-Şubat, 72
-Mart, 60
-Nisan, 95
-Mayıs, 130</textarea>
-          <div style="display:flex; gap:6px;">
-            <button class="new-chat-btn" style="margin:0;" onclick="grafikCiz('bar')">📊 Sütun Çiz</button>
+          <input type="text" id="chartTitleInput" class="modal-input" value="Proje Planı">
+          <textarea id="chartDataInput" class="modal-textarea" style="height:150px;">Araştırma, 45
+Tasarım, 72
+Kodlama, 95
+Test, 60
+Yayın, 110</textarea>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="new-chat-btn" style="margin:0; width:auto; padding:8px 12px;" onclick="grafikCiz('bar')">📊 Sütun</button>
             <button class="action-btn" onclick="grafikCiz('line')">📈 Çizgi</button>
-            <button class="action-btn" onclick="grafikIndir()">💾 PNG İndir</button>
+            <button class="action-btn" style="border-color:#10b981; color:#10b981;" onclick="zihinHaritasiCiz()">🧠 Zihin Haritası</button>
+            <button class="action-btn" onclick="grafikIndir()">💾 PNG</button>
           </div>
         </div>
-        <div style="flex:1; min-width:260px; display:flex; align-items:center; justify-content:center; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:10px;">
-          <canvas id="studioChartCanvas" width="320" height="230"></canvas>
+        <div style="flex:1; min-width:280px; display:flex; align-items:center; justify-content:center; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:10px;">
+          <canvas id="studioChartCanvas" width="350" height="250"></canvas>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 5. Akıllı Sınav & 3D Flashcard Modalı -->
+  <!-- 5. Akıllı Sınav & Flashcard Modalı -->
   <div class="modal-overlay" id="quizModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -502,7 +500,7 @@ Mayıs, 130</textarea>
         <button class="close-modal" onclick="document.getElementById('quizModal').style.display='none'">✕</button>
       </div>
       <div style="display:flex; gap:8px;">
-        <input type="text" id="quizTopicInput" class="modal-input" placeholder="Konu yazın (Örn: Osmanlı Kuruluş Dönemi, C++ Pointerlar, İngilizce Fiiller)">
+        <input type="text" id="quizTopicInput" class="modal-input" placeholder="Konu yazın (Örn: Osmanlı Kuruluş Dönemi, C++ Pointerlar)">
         <button class="new-chat-btn" id="genQuizBtn" style="width:auto; margin:0; padding:0 16px;" onclick="flashcardUret()">✨ Kart Üret</button>
       </div>
       <div id="flashcardStage" style="display:none; flex-direction:column; gap:10px;">
@@ -526,11 +524,10 @@ Mayıs, 130</textarea>
         <h3>🔐 AES-256 Şifreli Çevrimdışı Gizli Kasa</h3>
         <button class="close-modal" onclick="document.getElementById('vaultModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--text-muted);">Metinleriniz tarayıcının Web Crypto AES-GCM motoruyla belirlediğiniz ana parolaya göre şifrelenir. Parola olmadan çözülemez.</p>
       <input type="password" id="vaultPassInput" class="modal-input" placeholder="Ana Kasa Parolanızı Girin...">
-      <textarea id="vaultTextInput" class="modal-textarea" placeholder="Şifrelenecek gizli notlarınız, hesap bilgileriniz..."></textarea>
+      <textarea id="vaultTextInput" class="modal-textarea" placeholder="Şifrelenecek gizli notlarınız..."></textarea>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="action-btn" onclick="kasaCoz()">🔓 Kasayı Aç (Çöz)</button>
+        <button class="action-btn" onclick="kasaCoz()">🔓 Kasayı Aç</button>
         <button class="new-chat-btn" style="width:auto; margin:0; padding:9px 18px;" onclick="kasaSifreleKaydet()">🔒 Şifrele ve Kaydet</button>
       </div>
     </div>
@@ -549,18 +546,16 @@ Mayıs, 130</textarea>
         <button class="action-btn" onclick="pomoSifirla(25)">25 Dk Çalışma</button>
         <button class="action-btn" onclick="pomoSifirla(5)">5 Dk Mola</button>
       </div>
-      <input type="text" id="pomoGoalInput" class="modal-input" placeholder="Bu oturumdaki hedefin nedir? (Örn: Algoritma ödevini bitir)">
     </div>
   </div>
 
-  <!-- 8. Profesyonel PDF / Word Rapor Dışa Aktarma Modalı -->
+  <!-- 8. Rapor Dışa Aktarma Modalı -->
   <div class="modal-overlay" id="exportModal">
     <div class="modal-box" style="max-width:460px;">
       <div class="modal-header">
         <h3>📑 Profesyonel Belge Dışa Aktar</h3>
         <button class="close-modal" onclick="document.getElementById('exportModal').style.display='none'">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted);">Aktif sohbetinizi kurumsal başlık ve sayfa düzeniyle istediğiniz formatta kaydedin:</p>
       <div style="display:flex; flex-direction:column; gap:9px;">
         <button class="new-chat-btn" style="margin:0;" onclick="pdfYazdirCikti()">🖨️ PDF Belgesi Olarak Kaydet / Yazdır</button>
         <button class="action-btn" style="justify-content:center; padding:11px;" onclick="wordIndir()">📘 Microsoft Word (.doc) Olarak İndir</button>
@@ -615,34 +610,81 @@ Mayıs, 130</textarea>
     </div>
   </div>
 
-  <!-- 12. 6 Mini Oyun Penceresi -->
+  <!-- 12. Favori Mesajlar Modalı -->
+  <div class="modal-overlay" id="favModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⭐ Favori Yanıtlarım</h3>
+        <button class="close-modal" onclick="document.getElementById('favModal').style.display='none'">✕</button>
+      </div>
+      <div id="favListContainer" style="display:flex; flex-direction:column; gap:10px; max-height:400px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- 13. Bilimsel Hesap Makinesi & Birim Dönüştürücü Modalı -->
+  <div class="modal-overlay" id="calcModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h3>🧮 Bilimsel Hesap & Birim Dönüştürücü</h3>
+        <button class="close-modal" onclick="document.getElementById('calcModal').style.display='none'">✕</button>
+      </div>
+      <input type="text" id="calcDisplay" class="modal-input" style="font-size:20px; font-weight:800; text-align:right; letter-spacing:1px;" placeholder="0">
+      <div class="calc-grid">
+        <button class="calc-btn op" onclick="calcEkle('Math.sqrt(')">√</button>
+        <button class="calc-btn op" onclick="calcEkle('**2')">x²</button>
+        <button class="calc-btn op" onclick="calcEkle('Math.PI')">π</button>
+        <button class="calc-btn op" style="color:#ef4444;" onclick="document.getElementById('calcDisplay').value=''">C</button>
+        <button class="calc-btn" onclick="calcEkle('7')">7</button>
+        <button class="calc-btn" onclick="calcEkle('8')">8</button>
+        <button class="calc-btn" onclick="calcEkle('9')">9</button>
+        <button class="calc-btn op" onclick="calcEkle('/')">÷</button>
+        <button class="calc-btn" onclick="calcEkle('4')">4</button>
+        <button class="calc-btn" onclick="calcEkle('5')">5</button>
+        <button class="calc-btn" onclick="calcEkle('6')">6</button>
+        <button class="calc-btn op" onclick="calcEkle('*')">×</button>
+        <button class="calc-btn" onclick="calcEkle('1')">1</button>
+        <button class="calc-btn" onclick="calcEkle('2')">2</button>
+        <button class="calc-btn" onclick="calcEkle('3')">3</button>
+        <button class="calc-btn op" onclick="calcEkle('-')">−</button>
+        <button class="calc-btn" onclick="calcEkle('0')">0</button>
+        <button class="calc-btn" onclick="calcEkle('.')">.</button>
+        <button class="calc-btn eq" onclick="calcHesapla()">=</button>
+        <button class="calc-btn op" onclick="calcEkle('+')">+</button>
+      </div>
+      <button class="action-btn" style="justify-content:center;" onclick="calcSohbeteAktar()">📤 Sonucu Yapay Zekaya Yorumlat</button>
+    </div>
+  </div>
+
+  <!-- 14. Geliştirilmiş 6 Mini Oyun Penceresi -->
   <div class="modal-overlay" id="gamesModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="modalTitle">🎮 Çevrimdışı Oyun Merkezi (6 Oyun)</h3>
+        <h3 id="modalTitle">🎮 Çevrimdışı Oyun Merkezi (Gelişmiş Grafik & Rekorlu)</h3>
         <button class="close-modal" onclick="oyunModalKapat()">✕</button>
       </div>
       <div class="game-grid" id="gameMenu">
-        <div class="game-card" onclick="oyunBaslat('snake')"><span class="g-icon">🐍</span><h4>Neon Yılan</h4><p>Yön tuşlarıyla yemleri topla</p></div>
-        <div class="game-card" onclick="oyunBaslat('ttt')"><span class="g-icon">❌⭕</span><h4>Yapay Zeka XOX</h4><p>Bilgisayara karşı strateji</p></div>
-        <div class="game-card" onclick="oyunBaslat('breakout')"><span class="g-icon">🧱</span><h4>Blok Kırma</h4><p>Fare ile topu sektir</p></div>
-        <div class="game-card" onclick="oyunBaslat('memory')"><span class="g-icon">🧠</span><h4>Hafıza Kartları</h4><p>Eşleşen sembolleri bul</p></div>
-        <div class="game-card" onclick="oyunBaslat('g2048')"><span class="g-icon">🔢</span><h4>2048 Bulmaca</h4><p>Sayıları birleştir</p></div>
-        <div class="game-card" onclick="oyunBaslat('reflex')"><span class="g-icon">⚡</span><h4>Refleks Testi</h4><p>Yeşil olduğu an tıkla</p></div>
+        <div class="game-card" onclick="oyunBaslat('snake')"><span class="g-icon">🐍</span><h4>Neon Yılan Pro</h4><p>Altın yemler, hız artışı ve parçacık efekti</p><div class="g-best" id="best_snake">🏆 Rekor: 0</div></div>
+        <div class="game-card" onclick="oyunBaslat('ttt')"><span class="g-icon">❌⭕</span><h4>Akıllı AI XOX</h4><p>Stratejik Minimax yapay zeka rakibi</p><div class="g-best" id="best_ttt">🏆 Galibiyet: 0</div></div>
+        <div class="game-card" onclick="oyunBaslat('breakout')"><span class="g-icon">🧱</span><h4>Neon Blok Kırma</h4><p>3 can, çoklu seviye ve genişleyen raket</p><div class="g-best" id="best_breakout">🏆 Rekor: 0</div></div>
+        <div class="game-card" onclick="oyunBaslat('memory')"><span class="g-icon">🧠</span><h4>Hafıza Kartları</h4><p>En az hamleyle tüm çiftleri bul</p><div class="g-best" id="best_memory">🏆 En İyi: -</div></div>
+        <div class="game-card" onclick="oyunBaslat('g2048')"><span class="g-icon">🔢</span><h4>2048 Bulmaca</h4><p>Dinamik renkli taşlarla 2048'e ulaş</p><div class="g-best" id="best_g2048">🏆 Rekor: 0</div></div>
+        <div class="game-card" onclick="oyunBaslat('reflex')"><span class="g-icon">⚡</span><h4>Refleks Arenası</h4><p>3 turluk ortalama tepki süresi ölçümü</p><div class="g-best" id="best_reflex">🏆 En Hızlı: -</div></div>
       </div>
       <div class="game-stage" id="gameStage">
         <div class="game-toolbar">
           <button class="action-btn" onclick="oyunMenuyeDon()">← Oyunlara Dön</button>
-          <span id="gameStatus" style="font-weight:700; font-size:14px;"></span>
+          <span id="gameStatus" style="font-weight:700; font-size:14px; color:#10b981;"></span>
+          <span id="gameBestBadge" style="font-size:12px; color:#f59e0b; font-weight:700;"></span>
         </div>
         <div id="gameContainer" style="display:flex; justify-content:center; width:100%;"></div>
       </div>
     </div>
   </div>
+
 <script>
   const OLLAMA_API = "http://127.0.0.1:11434/api/chat";
   const GITHUB_RAG_URL = "https://raw.githubusercontent.com/yakca1695-ui/offline-ai-guncelleme/main/bilgi_paketi.json";
-  const SURUM = "1.4";
+  const SURUM = "1.6";
 
   function logoOlustur() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
@@ -680,7 +722,7 @@ Mayıs, 130</textarea>
 
   const ROZETLER = [
     { id: "ilk_mesaj", icon: "💬", ad: "İlk Kıvılcım", aciklama: "İlk yapay zeka sohbetini başlattın", hedefXp: 10 },
-    { id: "sanatci", icon: "🎨", ad: "Dijital Ressam", aciklama: "Görsel Stüdyo ile görsel ürettin", hedefXp: 40 },
+    { id: "kasif", icon: "✨", ad: "Usta İstemci", aciklama: "Gelişmiş araçları keşfettin", hedefXp: 40 },
     { id: "oyuncu", icon: "🎮", ad: "Çevrimdışı Oyuncu", aciklama: "Mini oyunları keşfettin", hedefXp: 80 },
     { id: "bilgin", icon: "🎓", ad: "Bilgi Avcısı", aciklama: "150 XP seviyesine ulaştın", hedefXp: 150 },
     { id: "usta", icon: "👑", ad: "Siber Usta", aciklama: "300 XP ile usta rütbesine eriştin", hedefXp: 300 }
@@ -688,11 +730,14 @@ Mayıs, 130</textarea>
 
   let seciliModel = "gemma3:4b";
   let seciliPersona = "genel";
-  let seciliStil = "cinematic photorealistic 8k";
-  let gorselUretimAktif = false;
   let canliGorusmeAktif = false;
+  let chatFontSize = parseFloat(localStorage.getItem("offline_ai_fontsize") || "14.5");
+
+  let rpgAktif = false, rpgHp = 100, rpgEnergy = 100, rpgInventory = [];
 
   let sohbetler = JSON.parse(localStorage.getItem("offline_ai_chats") || "[]");
+  let favoriler = JSON.parse(localStorage.getItem("offline_ai_favs") || "[]");
+  let oyunRekorlari = JSON.parse(localStorage.getItem("offline_ai_scores") || '{"snake":0,"ttt":0,"breakout":0,"memory":999,"g2048":0,"reflex":9999}');
   let kisiselHafiza = localStorage.getItem("offline_ai_memory") || "";
   let bilgiPaketi = JSON.parse(localStorage.getItem("offline_ai_rag") || "null") || VARSAYILAN_BILGI_PAKETI;
   let kullaniciXp = parseInt(localStorage.getItem("offline_ai_xp") || "0", 10);
@@ -711,6 +756,7 @@ Mayıs, 130</textarea>
 
   window.onload = () => {
     logoOlustur();
+    document.documentElement.style.setProperty("--chat-font-size", chatFontSize + "px");
     const kayitliTema = localStorage.getItem("offline_ai_theme") || "midnight";
     const temaAdlari = {
       midnight: "🎨 Gece Mavisi", amoled: "🎨 Saf Siyah", light: "🎨 Gün Işığı",
@@ -720,6 +766,7 @@ Mayıs, 130</textarea>
     document.getElementById("themeLabel").textContent = temaAdlari[kayitliTema] || "🎨 Tema";
 
     xpGuncelle(0);
+    rekorEtiketleriniGuncelle();
     bilgiPaketiSenkronizeEt(false);
     mpXoxCiz();
 
@@ -729,6 +776,105 @@ Mayıs, 130</textarea>
     if (sohbetler.length > 0) sohbetSec(sohbetler[0].id);
     else yeniSohbet();
   };
+
+  function yaziBoyutuDegistir(delta) {
+    chatFontSize = Math.max(12, Math.min(20, chatFontSize + delta));
+    document.documentElement.style.setProperty("--chat-font-size", chatFontSize + "px");
+    localStorage.setItem("offline_ai_fontsize", chatFontSize);
+  }
+
+  function zenModuDegistir() {
+    document.body.classList.toggle("zen-mode");
+    const btn = document.getElementById("zenModeBtn");
+    btn.style.borderColor = document.body.classList.contains("zen-mode") ? "#10b981" : "var(--border)";
+  }
+
+  /* İstem Geliştirici (Sihirli Değnek) */
+  async function istemGelistir() {
+    const input = document.getElementById("promptInput");
+    const ham = input.value.trim();
+    if (!ham) return alert("Önce kısaca ne istediğinizi yazın (Örn: bana cv yaz).");
+    const btn = document.getElementById("magicPromptBtn");
+    btn.textContent = "⏳"; btn.disabled = true;
+    try {
+      const res = await fetch(OLLAMA_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: seciliModel,
+          messages: [
+            { role: "system", content: "Sen bir Prompt Mühendisisin. Kullanıcının kısa cümlesini yapay zekadan en iyi sonucu alacak şekilde detaylı, açık ve profesyonel bir Türkçe komuta dönüştür. Sadece geliştirilmiş komutu yaz, başka açıklama ekleme." },
+            { role: "user", content: ham }
+          ],
+          stream: false
+        })
+      });
+      const data = await res.json();
+      if (data && data.message && data.message.content) {
+        input.value = data.message.content.trim();
+        xpGuncelle(5);
+      }
+    } catch { alert("⚠️ Yerel model şu an yanıt vermiyor."); }
+    btn.textContent = "✨"; btn.disabled = false;
+  }
+
+  /* Favoriler */
+  function favoriyeEkle(btn, msgIndex) {
+    const aktif = sohbetler.find(s => s.id === aktifSohbetId);
+    if (!aktif || !aktif.mesajlar[msgIndex]) return;
+    const metin = aktif.mesajlar[msgIndex].content;
+    const varMi = favoriler.findIndex(f => f.icerik === metin);
+    if (varMi > -1) {
+      favoriler.splice(varMi, 1);
+      btn.classList.remove("fav-active");
+      btn.textContent = "☆ Favori";
+    } else {
+      favoriler.unshift({ baslik: aktif.baslik, icerik: metin, tarih: new Date().toLocaleDateString("tr-TR") });
+      btn.classList.add("fav-active");
+      btn.textContent = "⭐ Favoride";
+      xpGuncelle(5);
+    }
+    localStorage.setItem("offline_ai_favs", JSON.stringify(favoriler));
+  }
+
+  function favorilerModalAc() {
+    const cont = document.getElementById("favListContainer");
+    if (favoriler.length === 0) {
+      cont.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:20px;">Henüz favori yanıt eklemediniz. Yapay zeka yanıtlarının altındaki <strong>☆ Favori</strong> butonunu kullanabilirsiniz.</div>`;
+    } else {
+      cont.innerHTML = favoriler.map((f, i) => `
+        <div style="background:var(--bg-main); border:1px solid var(--border); padding:12px; border-radius:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:12px; color:#f59e0b; font-weight:700;">
+            <span>📌 ${escapeHtml(f.baslik)} (${f.tarih})</span>
+            <button onclick="favoriSil(${i})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:bold;">✕ Sil</button>
+          </div>
+          <div style="font-size:13px; line-height:1.5; max-height:120px; overflow-y:auto;">${escapeHtml(f.icerik)}</div>
+        </div>`).join("");
+    }
+    document.getElementById("favModal").style.display = "flex";
+  }
+  function favoriSil(idx) {
+    favoriler.splice(idx, 1);
+    localStorage.setItem("offline_ai_favs", JSON.stringify(favoriler));
+    favorilerModalAc();
+  }
+
+  /* Bilimsel Hesap Makinesi */
+  function hesapModalAc() { document.getElementById("calcModal").style.display = "flex"; }
+  function calcEkle(val) { document.getElementById("calcDisplay").value += val; }
+  function calcHesapla() {
+    const disp = document.getElementById("calcDisplay");
+    try {
+      const sonuc = Function('"use strict";return (' + disp.value + ')')();
+      disp.value = Number.isFinite(sonuc) ? Number(sonuc.toFixed(6)) : "Hata";
+    } catch { disp.value = "Hata"; }
+  }
+  function calcSohbeteAktar() {
+    const val = document.getElementById("calcDisplay").value;
+    if (!val || val === "Hata") return;
+    document.getElementById("calcModal").style.display = "none";
+    document.getElementById("promptInput").value = `Hesap makinesinde şu sonucu buldum: ${val}. Bunu kısaca açıklar mısın?`;
+  }
 
   function xpGuncelle(eklenen) {
     kullaniciXp += eklenen;
@@ -744,6 +890,7 @@ Mayıs, 130</textarea>
       ? acilanlar.map(r => `<span title="${r.ad}">${r.icon}</span>`).join(" ") + ` (${acilanlar.length}/${ROZETLER.length} Rozet)`
       : "🔒 Rozet kazanmak için sohbet et veya oyun oyna!";
   }
+
   function rozetModalAc() {
     const grid = document.getElementById("badgeListGrid");
     grid.innerHTML = ROZETLER.map(r => {
@@ -844,47 +991,6 @@ Mayıs, 130</textarea>
     } catch { alert("⚠️ Hamle kodu çözülemedi."); }
   }
 
-  function gorselUretimDegistir() {
-    gorselUretimAktif = !gorselUretimAktif;
-    const btn = document.getElementById("imgGenToggleBtn");
-    const styleDrop = document.getElementById("styleDropdown");
-    const input = document.getElementById("promptInput");
-    if (gorselUretimAktif) {
-      if (!navigator.onLine) alert("⚠️ Görsel üretimi için internet bağlantısı gereklidir.");
-      btn.classList.add("active");
-      btn.textContent = "🎨 Görsel: Açık";
-      styleDrop.style.display = "block";
-      input.placeholder = "Çizilmesini istediğiniz sahneyi yazın... (Örn: arı, dağ evi, spor araba)";
-    } else {
-      btn.classList.remove("active");
-      btn.textContent = "🎨 Görsel: Kapalı";
-      styleDrop.style.display = "none";
-      input.placeholder = "Mesajınızı yazın veya mikrofona tıklayıp konuşun...";
-    }
-  }
-
-  async function ingilizceAnahtarUret(turkceMetin) {
-    try {
-      const res = await fetch(OLLAMA_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: seciliModel,
-          messages: [
-            { role: "system", content: "Translate the user's Turkish words into 1 to 3 simple English nouns for image search (e.g. 'arı çiz' -> 'bee', 'ormanda ev' -> 'forest,cabin'). Output ONLY the English words separated by commas." },
-            { role: "user", content: turkceMetin }
-          ],
-          stream: false
-        })
-      });
-      const data = await res.json();
-      if (data && data.message && data.message.content) {
-        return data.message.content.replace(/[^a-zA-Z, ]/g, "").trim().replace(/\s+/g, ",");
-      }
-    } catch {}
-    return "nature";
-  }
-
   let tanimaAktif = false, recognition = null;
   function canliGorusmeDegistir() {
     canliGorusmeAktif = !canliGorusmeAktif;
@@ -941,12 +1047,36 @@ Mayıs, 130</textarea>
     window.speechSynthesis.speak(utter);
   }
 
+  /* RPG Sistemi (Can, Enerji & Envanter HUD) */
   function rpgModalAc() { document.getElementById("rpgModal").style.display = "flex"; }
-  function rpgBaslat(senaryo) {
+  function rpgBaslat(senaryo, baslangicEsyalari) {
     document.getElementById("rpgModal").style.display = "none";
+    rpgAktif = true; rpgHp = 100; rpgEnergy = 100;
+    rpgInventory = baslangicEsyalari ? baslangicEsyalari.split(",").map(s => s.trim()) : [];
+    rpgHudGuncelle();
+    document.getElementById("rpgHudBanner").style.display = "flex";
     yeniSohbet();
-    document.getElementById("promptInput").value = `Sen bir interaktif RPG Oyun Yöneticisisin. Şu senaryoyu başlat, atmosferi betimle ve bana 3 seçenek (A, B, C) sun: ${senaryo}`;
+    document.getElementById("promptInput").value = `Sen bir interaktif RPG Oyun Yöneticisisin. Şu senaryoyu başlat, atmosferi betimle ve bana 3 seçenek (A, B, C) sun. Oyuncunun canı veya enerjisi değişirse yanıtın sonuna [CAN:-10] veya [ENERJI:-15], yeni eşya bulursa [ESYA:Eşya Adı] etiketi ekle: ${senaryo}`;
     mesajGonder();
+  }
+  function rpgKapat() {
+    rpgAktif = false;
+    document.getElementById("rpgHudBanner").style.display = "none";
+  }
+  function rpgHudGuncelle() {
+    document.getElementById("rpgHpVal").textContent = rpgHp;
+    document.getElementById("rpgEnergyVal").textContent = rpgEnergy;
+    document.getElementById("rpgInvVal").textContent = rpgInventory.length > 0 ? rpgInventory.join(", ") : "Boş";
+  }
+  function rpgEtiketIsle(metin) {
+    if (!rpgAktif) return;
+    const canMatch = metin.match(/\[CAN:([+-]?\d+)\]/i);
+    if (canMatch) rpgHp = Math.max(0, Math.min(100, rpgHp + parseInt(canMatch[1], 10)));
+    const enMatch = metin.match(/\[ENERJI:([+-]?\d+)\]/i);
+    if (enMatch) rpgEnergy = Math.max(0, Math.min(100, rpgEnergy + parseInt(enMatch[1], 10)));
+    const esyaMatch = metin.match(/\[ESYA:([^\]]+)\]/i);
+    if (esyaMatch && !rpgInventory.includes(esyaMatch[1].trim())) rpgInventory.push(esyaMatch[1].trim());
+    rpgHudGuncelle();
   }
 
   let audioCtx = null, lofiTimer = null, lofiCalisiyor = false;
@@ -977,6 +1107,7 @@ Mayıs, 130</textarea>
     }
   }
 
+  /* Grafik & Zihin Haritası Çizici */
   function grafikModalAc() { document.getElementById("chartModal").style.display = "flex"; grafikCiz("bar"); }
   function grafikCiz(tip) {
     const canvas = document.getElementById("studioChartCanvas");
@@ -993,27 +1124,58 @@ Mayıs, 130</textarea>
 
     satirlar.forEach((s, i) => {
       const val = parseFloat(s[1]) || 0;
-      const h = Math.round((val / maxVal) * 145);
+      const h = Math.round((val / maxVal) * 160);
       const x = 30 + i * (barW + 10);
-      const y = 195 - h;
+      const y = 215 - h;
       if (tip === "bar") {
         ctx.fillStyle = "#3b82f6"; ctx.fillRect(x, y, barW, h);
       } else {
         ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(x + barW / 2, y, 5, 0, Math.PI * 2); ctx.fill();
         if (i > 0) {
-          const prevH = Math.round(((parseFloat(satirlar[i - 1][1]) || 0) / maxVal) * 145);
+          const prevH = Math.round(((parseFloat(satirlar[i - 1][1]) || 0) / maxVal) * 160);
           ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(30 + (i - 1) * (barW + 10) + barW / 2, 195 - prevH); ctx.lineTo(x + barW / 2, y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(30 + (i - 1) * (barW + 10) + barW / 2, 215 - prevH); ctx.lineTo(x + barW / 2, y); ctx.stroke();
         }
       }
       ctx.fillStyle = "#94a3b8"; ctx.font = "10px sans-serif";
-      ctx.fillText(s[0].trim().slice(0, 6), x, 212);
+      ctx.fillText(s[0].trim().slice(0, 7), x, 232);
       ctx.fillStyle = "#ffffff"; ctx.fillText(val, x, y - 5);
     });
   }
+
+  function zihinHaritasiCiz() {
+    const canvas = document.getElementById("studioChartCanvas");
+    const ctx = canvas.getContext("2d");
+    const merkezBaslik = document.getElementById("chartTitleInput").value || "Ana Fikir";
+    const dallar = document.getElementById("chartDataInput").value.trim().split("\n").map(s => s.split(",")[0].trim()).filter(Boolean).slice(0, 8);
+    ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const r = 88;
+    dallar.forEach((dal, i) => {
+      const angle = (i / dallar.length) * Math.PI * 2 - Math.PI / 2;
+      const nx = cx + Math.cos(angle) * r;
+      const ny = cy + Math.sin(angle) * r;
+
+      ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
+
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(nx - 38, ny - 14, 76, 28, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(dal.slice(0, 11), nx, ny + 4);
+    });
+
+    ctx.fillStyle = "#2563eb";
+    ctx.beginPath(); ctx.roundRect(cx - 48, cy - 18, 96, 36, 12); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(merkezBaslik.slice(0, 14), cx, cy + 4);
+    ctx.textAlign = "left";
+  }
+
   function grafikIndir() {
     const a = document.createElement("a");
-    a.download = "internet-elinde-grafik.png";
+    a.download = "internet-elinde-diyagram.png";
     a.href = document.getElementById("studioChartCanvas").toDataURL("image/png");
     a.click();
   }
@@ -1142,10 +1304,10 @@ Mayıs, 130</textarea>
   function bilgiPaketiListele() {
     document.getElementById("ragStatusText").textContent = `Bilgi Paketi Aktif (${bilgiPaketi.length} Kayıt)`;
     document.getElementById("ragListContainer").innerHTML = bilgiPaketi.map((item, idx) => `
-      <div class="rag-item">
-        <div style="display:flex; justify-content:space-between;"><h4>${escapeHtml(item.baslik)}</h4>
+      <div style="background:var(--bg-main); border:1px solid var(--border); padding:9px; border-radius:10px; margin-bottom:6px;">
+        <div style="display:flex; justify-content:space-between;"><h4 style="font-size:13px;">${escapeHtml(item.baslik)}</h4>
         ${item.ozel ? `<button onclick="ozelBilgiSil(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>` : ''}</div>
-        <p>${escapeHtml(item.icerik)}</p>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">${escapeHtml(item.icerik)}</p>
       </div>`).join("");
   }
   function ozelBilgiEkle() {
@@ -1192,7 +1354,6 @@ Mayıs, 130</textarea>
   function selectOption(type, val, label, el) {
     if (type === "model") { seciliModel = val; document.getElementById("modelLabel").textContent = label; }
     else if (type === "persona") { seciliPersona = val; document.getElementById("personaLabel").textContent = label; }
-    else if (type === "style") { seciliStil = val; document.getElementById("styleLabel").textContent = label; }
     el.parentElement.querySelectorAll(".dropdown-option").forEach(opt => opt.classList.remove("selected"));
     el.classList.add("selected");
     el.closest(".custom-dropdown").classList.remove("open");
@@ -1219,21 +1380,22 @@ Mayıs, 130</textarea>
     const chatBox = document.getElementById("chatBox");
     chatBox.innerHTML = "";
     if (!aktif || aktif.mesajlar.length === 0) {
-      chatBox.innerHTML = `<div class="welcome-screen"><h2>İnternet Elinde v1.4</h2><p>Görsel Stüdyo, Canlı Sesli Görüşme, RPG, Müzik, Grafik, Sınav, Gizli Kasa ve Çok Oyunculu Oyun İstasyonu</p>
+      chatBox.innerHTML = `<div class="welcome-screen"><h2>İnternet Elinde v1.6</h2><p>Tamamen Çevrimdışı Yapay Zeka İstasyonu — Sohbet, RPG, Müzik, Zihin Haritası, Sınav ve Oyun Merkezi</p>
         <div class="prompt-grid">
           <div class="prompt-card" onclick="hazirSoru('Bana günümüz teknolojisiyle ilgili çarpıcı bir bilgi ver.')"><h4>⚡ Hızlı Bilgi</h4><span>Çevrimdışı yapay zekaya soru sor</span></div>
-          <div class="prompt-card" onclick="rpgModalAc()"><h4>🎭 RPG Macera Oyna</h4><span>Seçenekli hikâye dünyasına gir</span></div>
+          <div class="prompt-card" onclick="rpgModalAc()"><h4>🎭 RPG Macera Oyna</h4><span>Can & envanter sistemli hikâye</span></div>
           <div class="prompt-card" onclick="arkadasModalAc()"><h4>🎁 %10 İndirim & Arkadaşlar</h4><span>Davet kodunu paylaş, arkadaş ekle</span></div>
           <div class="prompt-card" onclick="sinavModalAc()"><h4>🎓 Akıllı Sınav & Kartlar</h4><span>İstediğin konudan test kartı üret</span></div>
         </div></div>`;
       return;
     }
-    aktif.mesajlar.forEach((m, idx) => baloncukEkle(m.role, m.content, m.image, m.docName, idx, m.ragSource, m.genImageUrl));
+    aktif.mesajlar.forEach((m, idx) => baloncukEkle(m.role, m.content, m.image, m.docName, idx, m.ragSource));
   }
   function sohbetSil(e, id) { e.stopPropagation(); sohbetler = sohbetler.filter(s => s.id !== id); kaydet(); if (sohbetler.length > 0) sohbetSec(sohbetler[0].id); else yeniSohbet(); }
   function gecmisiCiz() {
     const list = document.getElementById("historyList"); list.innerHTML = "";
-    sohbetler.forEach(s => {
+    const arama = (document.getElementById("chatSearchInput")?.value || "").toLowerCase();
+    sohbetler.filter(s => s.baslik.toLowerCase().includes(arama) || s.mesajlar.some(m => m.content.toLowerCase().includes(arama))).forEach(s => {
       const div = document.createElement("div");
       div.className = "history-item" + (s.id === aktifSohbetId ? " active" : "");
       div.onclick = () => sohbetSec(s.id);
@@ -1262,7 +1424,7 @@ Mayıs, 130</textarea>
     if (seciliBelgeAd) bar.innerHTML += `<div class="preview-chip">📄 ${escapeHtml(seciliBelgeAd)} <button onclick="seciliBelgeAd=null;seciliBelgeIcerik=null;onizlemeGuncelle()">✕</button></div>`;
   }
 
-  function baloncukEkle(role, text, imgBase64 = null, docName = null, msgIndex = null, ragSource = null, genImageUrl = null) {
+  function baloncukEkle(role, text, imgBase64 = null, docName = null, msgIndex = null, ragSource = null) {
     const chatBox = document.getElementById("chatBox");
     const welcome = chatBox.querySelector(".welcome-screen"); if (welcome) welcome.remove();
     const wrap = document.createElement("div"); wrap.className = "msg-wrap " + role;
@@ -1273,16 +1435,11 @@ Mayıs, 130</textarea>
     if (role === "ai") contentDiv.innerHTML = markdownCevir(text); else contentDiv.textContent = text;
     div.appendChild(contentDiv);
 
-    if (genImageUrl) {
-      const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-      imgBox.innerHTML = `<img src="${genImageUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${genImageUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
-      div.appendChild(imgBox);
-    }
-
     wrap.appendChild(div);
     if (role === "ai") {
       const actions = document.createElement("div"); actions.className = "msg-actions";
-      actions.innerHTML = `<button class="mini-tool-btn tts-btn" onclick="yanitiSesliOku(this, ${msgIndex})">🔊 Dinle</button><button class="mini-tool-btn" onclick="yanitiKopyala(this, ${msgIndex})">📋 Kopyala</button>${ragSource ? `<span class="rag-badge">📦 Bilgi Paketi: ${escapeHtml(ragSource)}</span>` : ''}`;
+      const favMi = favoriler.some(f => f.icerik === text);
+      actions.innerHTML = `<button class="mini-tool-btn tts-btn" onclick="yanitiSesliOku(this, ${msgIndex})">🔊 Dinle</button><button class="mini-tool-btn" onclick="yanitiKopyala(this, ${msgIndex})">📋 Kopyala</button><button class="mini-tool-btn ${favMi ? 'fav-active' : ''}" onclick="favoriyeEkle(this, ${msgIndex})">${favMi ? '⭐ Favoride' : '☆ Favori'}</button>${ragSource ? `<span class="rag-badge">📦 Bilgi Paketi: ${escapeHtml(ragSource)}</span>` : ''}`;
       wrap.appendChild(actions);
     }
     chatBox.appendChild(wrap); chatBox.scrollTop = chatBox.scrollHeight;
@@ -1307,7 +1464,6 @@ Mayıs, 130</textarea>
     if (aktif.mesajlar.length === 0) aktif.baslik = (metin || seciliBelgeAd || "Görsel Analizi").slice(0, 28);
 
     const gorselB64 = seciliGorselBase64, belgeIcerik = seciliBelgeIcerik, belgeAd = seciliBelgeAd;
-    const gorselCizilsinMi = gorselUretimAktif && navigator.onLine && metin.length > 0;
 
     aktif.mesajlar.push({ role: "user", content: metin, image: gorselB64, docName: belgeAd });
     baloncukEkle("user", metin, gorselB64, belgeAd);
@@ -1320,15 +1476,11 @@ Mayıs, 130</textarea>
     let sistemKomutu = PERSONA_PROMPTS[seciliPersona];
     if (kisiselHafiza) sistemKomutu += `\n\n[KULLANICI HAKKINDA KALICI HAFIZA]:\n${kisiselHafiza}`;
     if (eslesenBilgi) sistemKomutu += `\n\n[GÜNCEL HAZIR BİLGİ PAKETİ]:\nBaşlık: ${eslesenBilgi.baslik}\nBilgi: ${eslesenBilgi.icerik}\nYanıtında bu güncel bilgiyi temel al.`;
-    if (gorselCizilsinMi) {
-      sistemKomutu = `Sen bir görsel stüdyo asistanısın. Kullanıcı senden bir görsel istedi. KESİNLİKLE ASCII sanat, karakter çizimi veya kod bloğu kullanma. Sadece kullanıcının istediği sahneyi 1-2 cümleyle Türkçe olarak betimle ve görselinin hemen aşağıda oluşturulduğunu söyle.`;
-    }
 
     const apiMesajlari = [{ role: "system", content: sistemKomutu }];
     aktif.mesajlar.forEach((m, i) => {
       let icerik = m.content;
       if (i === aktif.mesajlar.length - 1 && belgeIcerik) icerik = `Ekli dosya (${belgeAd}) içeriği:\n"""\n${belgeIcerik}\n"""\n\nSoru: ${metin || "Bu dosyayı özetle ve analiz et."}`;
-      if (i === aktif.mesajlar.length - 1 && gorselCizilsinMi) icerik = `Şu sahneyi sadece betimle (asla karakter çizimi yapma): ${metin}`;
       const msgObj = { role: m.role === "ai" ? "assistant" : "user", content: icerik };
       if (m.image) msgObj.images = [m.image];
       apiMesajlari.push(msgObj);
@@ -1368,45 +1520,63 @@ Mayıs, 130</textarea>
       aiElemanlar.contentDiv.innerHTML = markdownCevir(tamYanit);
     }
 
-    let uretilenGorselUrl = null;
-    if (gorselCizilsinMi) {
-      const skeleton = document.createElement("div");
-      skeleton.className = "img-loading-skeleton";
-      skeleton.textContent = "🎨 Stüdyo görseli oluşturuluyor...";
-      aiElemanlar.div.appendChild(skeleton);
-
-      const anahtarKelimeler = await ingilizceAnahtarUret(metin);
-      uretilenGorselUrl = `https://loremflickr.com/768/512/${encodeURIComponent(anahtarKelimeler)}?lock=${Date.now() % 10000}`;
-
-      skeleton.remove();
-      const imgBox = document.createElement("div"); imgBox.className = "gen-image-box";
-      imgBox.innerHTML = `<img src="${uretilenGorselUrl}" alt="Stüdyo Görseli"><div class="gen-image-footer"><span>🎨 Stüdyo Görseli</span><a href="${uretilenGorselUrl}" target="_blank" download="gorsel.jpg" class="dl-img-btn">⬇️ Görseli Aç / İndir</a></div>`;
-      aiElemanlar.div.appendChild(imgBox);
-      xpGuncelle(20);
-    }
-
-    aktif.mesajlar.push({ role: "ai", content: tamYanit, ragSource: eslesenBilgi ? eslesenBilgi.baslik : null, genImageUrl: uretilenGorselUrl });
+    rpgEtiketIsle(tamYanit);
+    aktif.mesajlar.push({ role: "ai", content: tamYanit, ragSource: eslesenBilgi ? eslesenBilgi.baslik : null });
     kaydet(); butonDurumuAyarla(false); aktifController = null;
     if (canliGorusmeAktif) yanitiSesliOku(null, yeniAiIndeks, true);
   }
 
   function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+  /* =========================================================
+     GELİŞTİRİLMİŞ 6 MİNİ OYUN + KALICI REKOR SİSTEMİ
+     ========================================================= */
   let activeGameInterval = null, activeKeyHandler = null;
-  function oyunModalAc() { document.getElementById("gamesModal").style.display = "flex"; oyunMenuyeDon(); xpGuncelle(15); }
+
+  function rekorKaydet(oyun, deger, dusukIyiMi = false) {
+    let guncellendi = false;
+    if (dusukIyiMi) {
+      if (deger < oyunRekorlari[oyun]) { oyunRekorlari[oyun] = deger; guncellendi = true; }
+    } else {
+      if (deger > oyunRekorlari[oyun]) { oyunRekorlari[oyun] = deger; guncellendi = true; }
+    }
+    if (guncellendi) {
+      localStorage.setItem("offline_ai_scores", JSON.stringify(oyunRekorlari));
+      rekorEtiketleriniGuncelle();
+      xpGuncelle(15);
+    }
+  }
+
+  function rekorEtiketleriniGuncelle() {
+    document.getElementById("best_snake").textContent = `🏆 Rekor: ${oyunRekorlari.snake}`;
+    document.getElementById("best_ttt").textContent = `🏆 Galibiyet: ${oyunRekorlari.ttt}`;
+    document.getElementById("best_breakout").textContent = `🏆 Rekor: ${oyunRekorlari.breakout}`;
+    document.getElementById("best_memory").textContent = `🏆 En İyi: ${oyunRekorlari.memory < 999 ? oyunRekorlari.memory + ' Hamle' : '-'}`;
+    document.getElementById("best_g2048").textContent = `🏆 Rekor: ${oyunRekorlari.g2048}`;
+    document.getElementById("best_reflex").textContent = `🏆 En Hızlı: ${oyunRekorlari.reflex < 9999 ? oyunRekorlari.reflex + ' ms' : '-'}`;
+  }
+
+  function oyunModalAc() { document.getElementById("gamesModal").style.display = "flex"; oyunMenuyeDon(); xpGuncelle(10); }
   function oyunModalKapat() { oyunTemizle(); document.getElementById("gamesModal").style.display = "none"; }
-  function oyunMenuyeDon() { oyunTemizle(); document.getElementById("gameStage").style.display = "none"; document.getElementById("gameMenu").style.display = "grid"; }
+  function oyunMenuyeDon() { oyunTemizle(); document.getElementById("gameStage").style.display = "none"; document.getElementById("gameMenu").style.display = "grid"; rekorEtiketleriniGuncelle(); }
   function oyunTemizle() { if (activeGameInterval) { clearInterval(activeGameInterval); activeGameInterval = null; } if (activeKeyHandler) { window.removeEventListener("keydown", activeKeyHandler); activeKeyHandler = null; } document.getElementById("gameContainer").innerHTML = ""; }
   function oyunBaslat(tur) {
     oyunTemizle(); document.getElementById("gameMenu").style.display = "none"; document.getElementById("gameStage").style.display = "flex";
     if (tur === "snake") baslatSnake(); else if (tur === "ttt") baslatTTT(); else if (tur === "breakout") baslatBreakout();
     else if (tur === "memory") baslatMemory(); else if (tur === "g2048") baslat2048(); else if (tur === "reflex") baslatReflex();
   }
+
+  /* 1. Neon Yılan Pro (Izgara, Parçacık Efekti, Altın Yem & Hız Artışı) */
   function baslatSnake() {
-    const c = document.createElement("canvas"); c.width = 340; c.height = 340; c.className = "game-canvas";
+    const c = document.createElement("canvas"); c.width = 360; c.height = 360; c.className = "game-canvas";
     document.getElementById("gameContainer").appendChild(c);
-    const ctx = c.getContext("2d"); let snake = [{ x: 160, y: 160 }], dx = 20, dy = 0, food = { x: 80, y: 80 }, score = 0;
+    const ctx = c.getContext("2d");
+    let snake = [{ x: 180, y: 180 }, { x: 160, y: 180 }], dx = 20, dy = 0, score = 0;
+    let food = { x: 80, y: 80, gold: false };
+    let particles = [];
     document.getElementById("gameStatus").textContent = "Skor: 0";
+    document.getElementById("gameBestBadge").textContent = `🏆 Rekor: ${oyunRekorlari.snake}`;
+
     activeKeyHandler = (e) => {
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) e.preventDefault();
       if (e.key === "ArrowUp" && dy === 0) { dx = 0; dy = -20; }
@@ -1415,83 +1585,196 @@ Mayıs, 130</textarea>
       if (e.key === "ArrowRight" && dx === 0) { dx = 20; dy = 0; }
     };
     window.addEventListener("keydown", activeKeyHandler);
+
     activeGameInterval = setInterval(() => {
       const head = { x: snake[0].x + dx, y: snake[0].y + dy };
-      if (head.x < 0 || head.x >= 340 || head.y < 0 || head.y >= 340 || snake.some(s => s.x === head.x && s.y === head.y)) {
-        clearInterval(activeGameInterval); document.getElementById("gameStatus").textContent = "Oyun Bitti! Skor: " + score; return;
+      if (head.x < 0 || head.x >= 360 || head.y < 0 || head.y >= 360 || snake.some(s => s.x === head.x && s.y === head.y)) {
+        clearInterval(activeGameInterval);
+        rekorKaydet("snake", score);
+        document.getElementById("gameStatus").textContent = `💥 Oyun Bitti! Skor: ${score}`;
+        document.getElementById("gameBestBadge").textContent = `🏆 Rekor: ${oyunRekorlari.snake}`;
+        return;
       }
       snake.unshift(head);
-      if (head.x === food.x && head.y === food.y) { score += 10; document.getElementById("gameStatus").textContent = "Skor: " + score; food = { x: Math.floor(Math.random() * 17) * 20, y: Math.floor(Math.random() * 17) * 20 }; }
-      else snake.pop();
-      ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 340, 340);
-      ctx.fillStyle = "#ef4444"; ctx.fillRect(food.x + 2, food.y + 2, 16, 16);
-      snake.forEach((s, i) => { ctx.fillStyle = i === 0 ? "#10b981" : "#34d399"; ctx.fillRect(s.x + 1, s.y + 1, 18, 18); });
-    }, 115);
+      if (head.x === food.x && head.y === food.y) {
+        score += food.gold ? 30 : 10;
+        notaCal(food.gold ? 659 : 440, 0.15, "sine");
+        for (let p = 0; p < 10; p++) particles.push({ x: food.x + 10, y: food.y + 10, vx: (Math.random() - 0.5) * 6, vy: (Math.random() - 0.5) * 6, life: 12, color: food.gold ? "#f59e0b" : "#ef4444" });
+        document.getElementById("gameStatus").textContent = `Skor: ${score}`;
+        food = { x: Math.floor(Math.random() * 18) * 20, y: Math.floor(Math.random() * 18) * 20, gold: Math.random() < 0.25 };
+      } else snake.pop();
+
+      ctx.fillStyle = "#070b14"; ctx.fillRect(0, 0, 360, 360);
+      ctx.strokeStyle = "rgba(255,255,255,0.03)";
+      for (let g = 0; g < 360; g += 20) { ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 360); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(360, g); ctx.stroke(); }
+
+      ctx.fillStyle = food.gold ? "#f59e0b" : "#ef4444";
+      ctx.beginPath(); ctx.arc(food.x + 10, food.y + 10, food.gold ? 9 : 7, 0, Math.PI * 2); ctx.fill();
+
+      snake.forEach((s, i) => {
+        ctx.fillStyle = i === 0 ? "#10b981" : `rgba(52, 211, 153, ${Math.max(0.35, 1 - i * 0.04)})`;
+        ctx.beginPath(); ctx.roundRect(s.x + 1, s.y + 1, 18, 18, 5); ctx.fill();
+      });
+
+      particles.forEach(pt => {
+        ctx.fillStyle = pt.color; ctx.fillRect(pt.x, pt.y, 3, 3);
+        pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+      });
+      particles = particles.filter(pt => pt.life > 0);
+    }, 105);
   }
+
+  /* 2. Akıllı AI XOX (Stratejik Savunma + Kazanma Çizgisi) */
   function baslatTTT() {
     let board = ["", "", "", "", "", "", "", "", ""], over = false;
     document.getElementById("gameStatus").textContent = "Sıra Sende (X)";
+    document.getElementById("gameBestBadge").textContent = `🏆 Galibiyet: ${oyunRekorlari.ttt}`;
     const grid = document.createElement("div"); grid.className = "ttt-grid"; document.getElementById("gameContainer").appendChild(grid);
     const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    const check = (p) => wins.some(w => w.every(i => board[i] === p));
-    const render = () => {
+    const getWinLine = (p) => wins.find(w => w.every(i => board[i] === p));
+
+    const bestMove = () => {
+      for (let i = 0; i < 9; i++) { if (!board[i]) { board[i] = "O"; if (getWinLine("O")) { board[i] = ""; return i; } board[i] = ""; } }
+      for (let i = 0; i < 9; i++) { if (!board[i]) { board[i] = "X"; if (getWinLine("X")) { board[i] = ""; return i; } board[i] = ""; } }
+      if (!board[4]) return 4;
+      const empty = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+      return empty[Math.floor(Math.random() * empty.length)];
+    };
+
+    const render = (winLine = []) => {
       grid.innerHTML = "";
       board.forEach((val, idx) => {
-        const cell = document.createElement("div"); cell.className = "ttt-cell"; cell.textContent = val; cell.style.color = val === "X" ? "#3b82f6" : "#f59e0b";
+        const cell = document.createElement("div");
+        cell.className = "ttt-cell" + (winLine.includes(idx) ? " win-cell" : "");
+        cell.textContent = val; cell.style.color = val === "X" ? "#3b82f6" : "#f59e0b";
         cell.onclick = () => {
           if (over || board[idx]) return;
-          board[idx] = "X"; render();
-          if (check("X")) { over = true; document.getElementById("gameStatus").textContent = "🎉 Kazandın!"; return; }
-          if (!board.includes("")) { over = true; document.getElementById("gameStatus").textContent = "🤝 Berabere!"; return; }
-          const empty = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
-          board[empty[Math.floor(Math.random() * empty.length)]] = "O"; render();
-          if (check("O")) { over = true; document.getElementById("gameStatus").textContent = "🤖 Yapay Zeka Kazandı!"; }
+          board[idx] = "X";
+          const wX = getWinLine("X");
+          if (wX) { over = true; render(wX); oyunRekorlari.ttt++; localStorage.setItem("offline_ai_scores", JSON.stringify(oyunRekorlari)); xpGuncelle(20); document.getElementById("gameStatus").textContent = "🎉 Tebrikler, Kazandın!"; document.getElementById("gameBestBadge").textContent = `🏆 Galibiyet: ${oyunRekorlari.ttt}`; return; }
+          if (!board.includes("")) { over = true; render(); document.getElementById("gameStatus").textContent = "🤝 Berabere!"; return; }
+          board[bestMove()] = "O";
+          const wO = getWinLine("O");
+          if (wO) { over = true; render(wO); document.getElementById("gameStatus").textContent = "🤖 Yapay Zeka Kazandı!"; return; }
+          render();
         };
         grid.appendChild(cell);
       });
     };
     render();
   }
+
+  /* 3. Neon Blok Kırma (3 Can, Çoklu Seviye & Bonus Güçlendirme) */
   function baslatBreakout() {
-    const c = document.createElement("canvas"); c.width = 360; c.height = 300; c.className = "game-canvas"; document.getElementById("gameContainer").appendChild(c);
-    const ctx = c.getContext("2d"); let x = 180, y = 240, dx = 2.5, dy = -2.5, paddleX = 140, score = 0;
-    const bricks = []; for (let r = 0; r < 3; r++) for (let col = 0; col < 5; col++) bricks.push({ x: col * 68 + 14, y: r * 24 + 28, alive: true });
-    c.onmousemove = (e) => { const rect = c.getBoundingClientRect(); paddleX = Math.max(0, Math.min(280, e.clientX - rect.left - 40)); };
-    document.getElementById("gameStatus").textContent = "Skor: 0";
+    const c = document.createElement("canvas"); c.width = 380; c.height = 320; c.className = "game-canvas"; document.getElementById("gameContainer").appendChild(c);
+    const ctx = c.getContext("2d");
+    let x = 190, y = 260, dx = 2.8, dy = -2.8, paddleX = 145, paddleW = 90, score = 0, lives = 3, level = 1;
+    const colors = ["#ec4899", "#8b5cf6", "#3b82f6", "#10b981"];
+    let bricks = [];
+    const buildBricks = () => {
+      bricks = [];
+      for (let r = 0; r < 4; r++) for (let col = 0; col < 5; col++) bricks.push({ x: col * 72 + 12, y: r * 24 + 32, alive: true, color: colors[r % colors.length] });
+    };
+    buildBricks();
+
+    c.onmousemove = (e) => { const rect = c.getBoundingClientRect(); paddleX = Math.max(0, Math.min(380 - paddleW, e.clientX - rect.left - paddleW / 2)); };
+    document.getElementById("gameBestBadge").textContent = `🏆 Rekor: ${oyunRekorlari.breakout}`;
+
     activeGameInterval = setInterval(() => {
-      ctx.fillStyle = "#090d16"; ctx.fillRect(0, 0, 360, 300);
-      bricks.forEach(b => { if (b.alive) { ctx.fillStyle = "#8b5cf6"; ctx.fillRect(b.x, b.y, 60, 16); if (x > b.x && x < b.x + 60 && y > b.y && y < b.y + 16) { dy = -dy; b.alive = false; score += 10; document.getElementById("gameStatus").textContent = "Skor: " + score; } } });
-      ctx.fillStyle = "#3b82f6"; ctx.fillRect(paddleX, 280, 80, 10);
+      ctx.fillStyle = "#070b14"; ctx.fillRect(0, 0, 380, 320);
+      document.getElementById("gameStatus").textContent = `Seviye ${level} | Skor: ${score} | ❤️ ${lives}`;
+
+      let remaining = 0;
+      bricks.forEach(b => {
+        if (b.alive) {
+          remaining++;
+          ctx.fillStyle = b.color;
+          ctx.beginPath(); ctx.roundRect(b.x, b.y, 64, 16, 4); ctx.fill();
+          if (x > b.x && x < b.x + 64 && y > b.y && y < b.y + 16) {
+            dy = -dy; b.alive = false; score += 15; notaCal(523, 0.08, "sine");
+          }
+        }
+      });
+
+      if (remaining === 0) { level++; dx *= 1.15; dy = -Math.abs(dy) * 1.15; buildBricks(); }
+
+      ctx.fillStyle = "#3b82f6"; ctx.beginPath(); ctx.roundRect(paddleX, 298, paddleW, 10, 5); ctx.fill();
       ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
-      if (x + dx > 353 || x + dx < 7) dx = -dx;
+
+      if (x + dx > 373 || x + dx < 7) dx = -dx;
       if (y + dy < 7) dy = -dy;
-      else if (y + dy > 274) { if (x > paddleX && x < paddleX + 80) dy = -dy; else { clearInterval(activeGameInterval); document.getElementById("gameStatus").textContent = "Bitti! Skor: " + score; } }
+      else if (y + dy > 292) {
+        if (x > paddleX && x < paddleX + paddleW) {
+          const hitPos = (x - (paddleX + paddleW / 2)) / (paddleW / 2);
+          dx = hitPos * 4.2; dy = -Math.abs(dy);
+        } else {
+          lives--;
+          if (lives <= 0) {
+            clearInterval(activeGameInterval);
+            rekorKaydet("breakout", score);
+            document.getElementById("gameStatus").textContent = `💥 Bitti! Final Skor: ${score}`;
+            document.getElementById("gameBestBadge").textContent = `🏆 Rekor: ${oyunRekorlari.breakout}`;
+            return;
+          }
+          x = 190; y = 250; dy = -2.8;
+        }
+      }
       x += dx; y += dy;
     }, 16);
   }
+
+  /* 4. Hafıza Kartları (Hamle Sayacı + En İyi Skor) */
   function baslatMemory() {
     const icons = ["🚀","🚀","🧠","🧠","⚡","⚡","💎","💎","🔥","🔥","🎯","🎯","🛸","🛸","🎲","🎲"].sort(() => Math.random() - 0.5);
     const grid = document.createElement("div"); grid.className = "mem-grid"; document.getElementById("gameContainer").appendChild(grid);
-    let openCards = [], matched = 0; document.getElementById("gameStatus").textContent = "Eşleşen: 0 / 8";
+    let openCards = [], matched = 0, moves = 0;
+    document.getElementById("gameStatus").textContent = "Eşleşen: 0/8 | Hamle: 0";
+    document.getElementById("gameBestBadge").textContent = `🏆 En İyi: ${oyunRekorlari.memory < 999 ? oyunRekorlari.memory + ' Hamle' : '-'}`;
+
     icons.forEach((icon) => {
       const card = document.createElement("div"); card.className = "mem-card"; card.textContent = "?";
       card.onclick = () => {
         if (card.classList.contains("open") || openCards.length === 2) return;
         card.classList.add("open"); card.textContent = icon; openCards.push({ card, icon });
         if (openCards.length === 2) {
-          if (openCards[0].icon === openCards[1].icon) { matched++; document.getElementById("gameStatus").textContent = `Eşleşen: ${matched} / 8`; openCards = []; }
-          else { setTimeout(() => { openCards.forEach(o => { o.card.classList.remove("open"); o.card.textContent = "?"; }); openCards = []; }, 600); }
+          moves++;
+          if (openCards[0].icon === openCards[1].icon) {
+            matched++; notaCal(587, 0.12, "sine"); openCards = [];
+            document.getElementById("gameStatus").textContent = `Eşleşen: ${matched}/8 | Hamle: ${moves}`;
+            if (matched === 8) {
+              rekorKaydet("memory", moves, true);
+              document.getElementById("gameStatus").textContent = `🎉 Tamamlandı! Toplam ${moves} Hamle`;
+            }
+          } else {
+            document.getElementById("gameStatus").textContent = `Eşleşen: ${matched}/8 | Hamle: ${moves}`;
+            setTimeout(() => { openCards.forEach(o => { o.card.classList.remove("open"); o.card.textContent = "?"; }); openCards = []; }, 550);
+          }
         }
       };
       grid.appendChild(card);
     });
   }
+
+  /* 5. 2048 Bulmaca (Dinamik Renk Paleti + Rekor) */
   function baslat2048() {
     let board = Array(16).fill(0);
+    const tileColors = { 2: "#334155", 4: "#475569", 8: "#2563eb", 16: "#7c3aed", 32: "#db2777", 64: "#ea580c", 128: "#d97706", 256: "#059669", 512: "#0d9488", 1024: "#dc2626", 2048: "#f59e0b" };
     const addTile = () => { const empty = board.map((v, i) => v === 0 ? i : null).filter(v => v !== null); if (empty.length) board[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4; };
     addTile(); addTile();
     const grid = document.createElement("div"); grid.className = "g2048-grid"; document.getElementById("gameContainer").appendChild(grid);
-    const draw = () => { grid.innerHTML = ""; board.forEach(v => { const cell = document.createElement("div"); cell.className = "g2048-cell"; cell.textContent = v || ""; if (v) cell.style.background = v >= 64 ? "#f59e0b" : "#3b82f6"; grid.appendChild(cell); }); document.getElementById("gameStatus").textContent = "En Yüksek: " + Math.max(...board); };
+    document.getElementById("gameBestBadge").textContent = `🏆 Rekor: ${oyunRekorlari.g2048}`;
+
+    const draw = () => {
+      grid.innerHTML = "";
+      board.forEach(v => {
+        const cell = document.createElement("div"); cell.className = "g2048-cell"; cell.textContent = v || "";
+        if (v) { cell.style.background = tileColors[v] || "#f59e0b"; cell.style.color = "#ffffff"; }
+        grid.appendChild(cell);
+      });
+      const maxTile = Math.max(...board);
+      rekorKaydet("g2048", maxTile);
+      document.getElementById("gameStatus").textContent = `En Yüksek Taş: ${maxTile}`;
+    };
     draw();
     const slide = (row) => { let arr = row.filter(v => v); for (let i = 0; i < arr.length - 1; i++) if (arr[i] === arr[i + 1]) { arr[i] *= 2; arr[i + 1] = 0; } arr = arr.filter(v => v); while (arr.length < 4) arr.push(0); return arr; };
     activeKeyHandler = (e) => {
@@ -1505,15 +1788,51 @@ Mayıs, 130</textarea>
     };
     window.addEventListener("keydown", activeKeyHandler);
   }
+
+  /* 6. Refleks Arenası (3 Turluk Ortalama Ölçüm) */
   function baslatReflex() {
-    const box = document.createElement("div"); box.className = "reflex-box"; box.style.background = "#dc2626"; box.textContent = "Kırmızı... Yeşil Olmasını Bekle!";
-    document.getElementById("gameContainer").appendChild(box); document.getElementById("gameStatus").textContent = "Hazırlan...";
-    let ready = false, startTime = 0;
-    const t = setTimeout(() => { ready = true; startTime = Date.now(); box.style.background = "#10b981"; box.textContent = "ŞİMDİ TIKLA!"; }, 1500 + Math.random() * 2500);
-    box.onclick = () => {
-      if (!ready) { clearTimeout(t); box.style.background = "#f59e0b"; box.textContent = "Çok Erken Tıkladın! Tekrar Dene."; }
-      else { const ms = Date.now() - startTime; box.style.background = "#3b82f6"; box.textContent = `⚡ Tepki Süren: ${ms} ms`; document.getElementById("gameStatus").textContent = `Sonuç: ${ms} ms`; ready = false; }
+    const box = document.createElement("div"); box.className = "reflex-box";
+    document.getElementById("gameContainer").appendChild(box);
+    document.getElementById("gameBestBadge").textContent = `🏆 En Hızlı: ${oyunRekorlari.reflex < 9999 ? oyunRekorlari.reflex + ' ms' : '-'}`;
+    let round = 1, results = [], ready = false, waiting = false, startTime = 0, timer = null;
+
+    const startRound = () => {
+      ready = false; waiting = true;
+      box.style.background = "#dc2626";
+      box.innerHTML = `<div>Tur ${round} / 3</div><div style="font-size:15px; font-weight:500;">Kırmızı... Yeşil Olmasını Bekle!</div>`;
+      document.getElementById("gameStatus").textContent = `Tur ${round}/3 Bekleniyor...`;
+      timer = setTimeout(() => {
+        ready = true; waiting = false; startTime = Date.now();
+        box.style.background = "#10b981";
+        box.innerHTML = `<div>ŞİMDİ TIKLA!</div>`;
+      }, 1200 + Math.random() * 2200);
     };
+
+    box.onclick = () => {
+      if (waiting) {
+        clearTimeout(timer); waiting = false;
+        box.style.background = "#f59e0b";
+        box.innerHTML = `<div>⚠️ Çok Erken Tıkladın!</div><div style="font-size:14px;">Tekrar denemek için tıkla</div>`;
+      } else if (ready) {
+        const ms = Date.now() - startTime;
+        ready = false; results.push(ms);
+        if (round < 3) {
+          round++;
+          box.style.background = "#2563eb";
+          box.innerHTML = `<div>⚡ ${ms} ms!</div><div style="font-size:14px;">Sonraki tur için tıkla</div>`;
+        } else {
+          const avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
+          rekorKaydet("reflex", avg, true);
+          box.style.background = "#059669";
+          box.innerHTML = `<div>🏆 3 Tur Ortalaman: ${avg} ms</div><div style="font-size:13px;">(${results.join(" ms, ")} ms)</div>`;
+          document.getElementById("gameStatus").textContent = `Ortalama: ${avg} ms`;
+          document.getElementById("gameBestBadge").textContent = `🏆 En Hızlı: ${oyunRekorlari.reflex} ms`;
+        }
+      } else if (round <= 3 && results.length < 3) {
+        startRound();
+      }
+    };
+    startRound();
   }
 </script>
 </body>
